@@ -9,7 +9,7 @@ on:
     inputs:
       action:
         type: choice
-        options: [publish, reschedule, withdraw, hide, show]
+        options: [publish, reschedule, withdraw, force, unforce, hide, show]
         default: publish
       app:
         type: choice
@@ -20,6 +20,10 @@ on:
         description: Vanaf wanneer, bv. 2027-01-01T09:00:00+01:00. Leeg is nu.
       notes:
         description: Wat is er nieuw?
+      forced:
+        type: boolean
+        default: false
+        description: Verplicht (alleen bij publish). Wie een oudere versie heeft, moet eerst bijwerken.
 
 permissions:
   contents: write
@@ -43,6 +47,7 @@ jobs:
           VERSION: ${{ inputs.version }}
           FROM: ${{ inputs.from }}
           NOTES: ${{ inputs.notes }}
+          FORCED: ${{ inputs.forced }}
           GH_TOKEN: ${{ github.token }}
           SOURCE_TOKEN: ${{ secrets.SOURCE_TOKEN }}
           SIGNING_KEY: ${{ secrets.SIGNING_KEY }}

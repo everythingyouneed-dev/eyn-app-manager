@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { checkApk, checkCert, checkVersion, find, publish, reschedule, Stop, when, withdraw } from './catalog.mjs';
+import { checkApk, checkCert, checkVersion, find, force, publish, reschedule, Stop, when, withdraw } from './catalog.mjs';
 
 const real = JSON.parse(readFileSync(new URL('../catalog/catalog.json', import.meta.url), 'utf8'));
 const app = () => ({ id: 'x', name: 'X', package: 'a.b', cert: '', releases: [{ version: '1.0.0', code: 10000, from: 1 }] });
@@ -32,6 +32,9 @@ test('online zetten, verschuiven en intrekken', () => {
   publish(a, { version: '1.1.0', code: 10100, from: 5 });
   assert.equal(a.releases[0].version, '1.1.0');
   reschedule(a, '1.1.0', 9); assert.equal(a.releases[0].from, 9);
+  force(a, '1.1.0', true); assert.equal(a.releases[0].forced, true);
+  force(a, '1.1.0', false); assert.ok(!('forced' in a.releases[0]));
+  assert.throws(() => force(a, '9.9.9', true), Stop);
   withdraw(a, '1.1.0'); assert.equal(a.releases.length, 1);
   assert.throws(() => withdraw(a, '1.1.0'), Stop);
   assert.throws(() => find({ apps: [] }, 'x'), Stop);

@@ -19,7 +19,8 @@
   const detail = $derived(store.apps.find((a) => a.id === store.detail));
 
   if (isAndroid) void Native.addListener('backButton', () => {
-    if (store.detail) store.detail = '';
+    if (store.blocked) void Native.minimizeApp();
+    else if (store.detail) store.detail = '';
     else if (settings) settings = false;
     else void Native.minimizeApp();
   });
@@ -63,6 +64,11 @@
 </div>
 {#if settings}<Settings close={() => (settings = false)} />{/if}
 {#if detail}<Detail app={detail} close={() => (store.detail = '')} />{/if}
+{#if store.blocked}
+  <div class="full" role="alertdialog" aria-modal="true" aria-labelledby="must">
+    <div class="stack must"><img src={store.blocked.icon} alt="" width="92" height="92" /><h1 id="must">{t('forced')}</h1><p>{t('forced_self', { v: store.blocked.latest.version })}</p><Action app={store.blocked} /></div>
+  </div>
+{/if}
 {#if store.toast}<div class="toast" role="status" transition:fly={{ y: 40, duration: 260 }}>{store.toast}</div>{/if}
 
 <style>
@@ -83,5 +89,6 @@
   .ghost { height: 168px; animation: ghost 1s ease-in-out infinite alternate; }
   @keyframes ghost { to { opacity: .45; } }
   .empty { text-align: center; padding: 44px 0; }
+  .must { justify-items: start; padding-top: 18vh; }
   .toast { position: fixed; left: 14px; right: 14px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 9; max-width: 560px; margin: 0 auto; padding: 13px 18px; border-radius: 16px; background: var(--ink); color: var(--bg); font-weight: 600; overflow-wrap: anywhere; }
 </style>

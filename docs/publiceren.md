@@ -13,9 +13,16 @@ De workflow haalt de APK op, controleert de pakketnaam, de versie en de versionC
 | `publish` | Online zetten, nu of vanaf een tijdstip (`from`). |
 | `reschedule` | Een ander tijdstip voor een versie. |
 | `withdraw` | Een versie intrekken. De release wordt een concept op GitHub. Wie ze al heeft, houdt ze. |
+| `force`, `unforce` | Een versie verplicht maken, of niet meer. Bij `publish` kan het meteen, met het vinkje `forced`. |
 | `hide`, `show` | Een hele app verbergen of tonen. |
 
 Een geplande versie toont de App Manager pas vanaf haar tijdstip. De release staat wel meteen op GitHub, dus wie daar kijkt ziet ze eerder.
+
+## Updates en verplichte versies
+
+De apps werken zichzelf niet bij. Ze lezen `catalog.json`, melden dat er een nieuwe versie is en openen de App Manager (`eyn-apps://<app>`), die downloadt en installeert. Staat de App Manager niet op de gsm, dan openen ze https://everythingyouneed.dev/app/.
+
+Is een versie verplicht (`"forced": true`), dan blokkeert de app haar schermen voor wie een oudere versie heeft, tot die bijgewerkt is. Dat geldt ook als er daarna nog een gewone versie komt. Zet het weer uit met `unforce` of trek de versie in, en de app gaat weer open.
 
 ## Eenmalig instellen
 

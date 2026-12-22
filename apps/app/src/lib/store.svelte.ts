@@ -2,7 +2,7 @@ import { host, type Have, type Info } from './host';
 import { LANG, t, type Lang } from './texts';
 
 export interface Release {
-  version: string; code: number; tag: string; from: number; published: number; notes: string; minSdk: number;
+  version: string; code: number; tag: string; from: number; published: number; notes: string; minSdk: number; forced?: boolean;
   file: { name: string; url: string; size: number; sha256: string };
 }
 interface Entry {
@@ -12,7 +12,7 @@ interface Entry {
 /** Wat er met een app kan. 'conflict': andere sleutel, dus eerst verwijderen. 'old': deze Android is te oud. */
 export type State = 'install' | 'update' | 'ok' | 'conflict' | 'old';
 export interface Job { step: 'waiting' | 'downloading' | 'installing'; p: number }
-export interface App extends Omit<Entry, 'text' | 'icon'> { icon: string; short: string; long: string; latest: Release; have?: Have; state: State }
+export interface App extends Omit<Entry, 'text' | 'icon'> { icon: string; short: string; long: string; latest: Release; have?: Have; state: State; forced: boolean }
 interface Prefs { theme: 'system' | 'light' | 'dark'; sort: 'name' | 'date'; stars: string[] }
 
 const REPO = 'klaasvm/eyn-app-manager';
@@ -41,9 +41,13 @@ class Store {
     if (e.hidden || !latest) return [];
     const have = this.have[e.package];
     const state: State = have && have.code >= latest.code ? 'ok' : latest.minSdk > this.info.sdk ? 'old' : !have ? 'install' : have.cert && e.cert && have.cert !== e.cert ? 'conflict' : 'update';
-    return [{ ...e, ...e.text[LANG], releases, latest, have, state, icon: this.icons[e.icon] ?? '' }];
+    // Ook als er na de verplichte versie nog een gewone kwam.
+    const forced = state === 'update' && releases.some((r) => r.forced && r.code > have!.code && r.minSdk <= this.info.sdk);
+    return [{ ...e, ...e.text[LANG], releases, latest, have, state, forced, icon: this.icons[e.icon] ?? '' }];
   }).sort((a, b) => Number(this.starred(b.id)) - Number(this.starred(a.id)) || Number(a.package === SELF) - Number(b.package === SELF)
     || (this.prefs.sort === 'date' ? b.latest.from - a.latest.from : a.name.localeCompare(b.name))));
+  /** De App Manager zelf moet eerst bijgewerkt worden. */
+  blocked = $derived(this.apps.find((a) => this.isSelf(a) && a.forced));
   updates = $derived(this.apps.filter((a) => a.state === 'update'));
 
   isSelf(a: App): boolean { return a.package === SELF; }
@@ -72,7 +76,7 @@ class Store {
       if (e.ok) this.say(t('done', { name })); else if (!e.aborted) this.say(t('failed', { e: e.message }));
       void this.look();
     });
-    await host.addListener('open', (e) => { this.detail = e.id; });
+    await host.addListener('open', (e) => { this.detail = e.id; void this.refresh(); });
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { this.now = Date.now(); void this.look(); } });
     await this.look();
     void this.refresh();

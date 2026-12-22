@@ -3,6 +3,7 @@
  *   publish     haalt de APK uit de (privé) repo van de app, controleert en ondertekent hem, en zet hem online
  *   reschedule  andere datum voor een versie
  *   withdraw    een versie weghalen (de release op GitHub wordt een concept)
+ *   force, unforce  een versie verplicht maken of niet meer
  *   hide, show  een hele app verbergen of tonen
  */
 import { createHash } from 'node:crypto';
@@ -10,9 +11,9 @@ import { execFileSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdtempSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { checkApk, checkCert, checkVersion, find, publish, reschedule, Stop, when, withdraw } from './catalog.mjs';
+import { checkApk, checkCert, checkVersion, find, force, publish, reschedule, Stop, when, withdraw } from './catalog.mjs';
 
-const { ACTION, APP, VERSION = '', FROM = '', NOTES = '', GITHUB_REPOSITORY, GH_TOKEN, SOURCE_TOKEN, SIGNING_KEY, PHONE_FLOWS_KEY, KEY_PASSWORD, KEY_ALIAS, ANDROID_HOME, GITHUB_STEP_SUMMARY } = process.env;
+const { ACTION, APP, VERSION = '', FROM = '', NOTES = '', FORCED = '', GITHUB_REPOSITORY, GH_TOKEN, SOURCE_TOKEN, SIGNING_KEY, PHONE_FLOWS_KEY, KEY_PASSWORD, KEY_ALIAS, ANDROID_HOME, GITHUB_STEP_SUMMARY } = process.env;
 const FILE = 'catalog/catalog.json';
 /** Phone Flows 1.0.x is ondertekend met een oudere sleutel. Met een andere kunnen gebruikers niet bijwerken. */
 const FLOWS_CERT = /^695557bf[0-9a-f]{48}6366c770$/;
@@ -96,7 +97,7 @@ function online(app, version) {
 
   app.cert = cert.sha;
   publish(app, {
-    version, code: info.code, tag, from, published: Date.now(), notes: NOTES.trim(), minSdk: info.minSdk,
+    version, code: info.code, tag, from, published: Date.now(), notes: NOTES.trim(), minSdk: info.minSdk, ...(FORCED === 'true' && { forced: true }),
     file: { name, url: `https://github.com/${GITHUB_REPOSITORY}/releases/download/${tag}/${name}`, size: statSync(file).size, sha256: createHash('sha256').update(data).digest('hex') },
   });
   return from > Date.now() ? `${app.name} ${version} komt online op ${new Date(from).toISOString()}.` : `${app.name} ${version} staat online.`;
@@ -114,6 +115,7 @@ try {
     if (ACTION === 'publish') done = online(app, version);
     else if (ACTION === 'reschedule') { reschedule(app, version, when(FROM)); done = `${app.name} ${version} is verschoven.`; }
     else if (ACTION === 'withdraw') { gh('release', 'edit', withdraw(app, version).tag, '--draft'); done = `${app.name} ${version} is ingetrokken.`; }
+    else if (ACTION === 'force' || ACTION === 'unforce') { force(app, version, ACTION === 'force'); done = `${app.name} ${version} is ${ACTION === 'force' ? 'nu verplicht' : 'niet meer verplicht'}.`; }
     else throw new Stop(`Onbekende actie: ${ACTION}`);
   }
   writeFileSync(FILE, `${JSON.stringify(catalog, null, 2)}\n`);

@@ -46,3 +46,8 @@ export function withdraw(app, version) {
 }
 export function reschedule(app, version, from) { release(app, version).from = from; }
 export function setNotes(app, version, notes) { release(app, version).notes = notes; }
+/** Verplicht: wie een oudere versie heeft, moet eerst bijwerken. De apps lezen dit zelf uit de catalogus. */
+export function force(app, version, on) {
+  const r = release(app, version);
+  if (on) r.forced = true; else delete r.forced;
+}
