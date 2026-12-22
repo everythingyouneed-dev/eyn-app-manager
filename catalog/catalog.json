@@ -297,6 +297,21 @@
       "cert": "be9cebe4431e1d67df1fd6b2c8e9ffa850a37114c46f259c0b4df64de3d4c109",
       "releases": [
         {
+          "version": "0.1.4",
+          "code": 104,
+          "tag": "listen-together-v0.1.4",
+          "from": 1797964145687,
+          "published": 1797964149553,
+          "notes": "The app is now in English only. New versions now come through the EYN App Manager.",
+          "minSdk": 26,
+          "file": {
+            "name": "Listen-Together-0.1.4.apk",
+            "url": "https://github.com/klaasvm/eyn-app-manager/releases/download/listen-together-v0.1.4/Listen-Together-0.1.4.apk",
+            "size": 1321619,
+            "sha256": "72ac7c860c22698499803cfe8373dcfd83df4ea2d90d5067a30e09ea00bac73c"
+          }
+        },
+        {
           "version": "0.1.3",
           "code": 103,
           "tag": "listen-together-v0.1.3",
