@@ -1,0 +1,6 @@
+{
+  "appId": "dev.everythingyouneed.manager",
+  "appName": "EYN App Manager",
+  "webDir": "../app/dist",
+  "android": { "backgroundColor": "#0f1512" }
+}

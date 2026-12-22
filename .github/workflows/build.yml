@@ -1,0 +1,38 @@
+name: Build
+
+# Bouwt de EYN App Manager zelf. De APK staat daarna onder Artifacts, nog zonder de echte sleutel.
+# Online zetten doet de workflow Publish (app: manager).
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['catalog/catalog.json', '**.md']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - run: npm ci
+      - run: npm test
+      - run: npm run check
+      - run: |
+          npm run apk -w @manager/android
+          version=$(node -p "require('./apps/android/package.json').version")
+          mkdir -p out
+          cp apps/android/android/app/build/outputs/apk/release/app-release.apk "out/EYN-App-Manager-$version.apk"
+          echo "NAME=EYN-App-Manager-$version" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ env.NAME }}", path: out/*.apk, retention-days: 90 }

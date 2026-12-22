@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="updates"><item quantity="one">1 update available</item><item quantity="other">%d updates available</item></plurals>
+</resources>

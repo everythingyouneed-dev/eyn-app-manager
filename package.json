@@ -1,0 +1,12 @@
+{
+  "name": "eyn-app-manager",
+  "private": true,
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "dev": "npm run dev -w @manager/app",
+    "build": "npm run build -w @manager/app",
+    "apk": "npm run apk -w @manager/android",
+    "test": "node --test scripts/*.test.mjs",
+    "check": "npm run check -w @manager/app"
+  }
+}
