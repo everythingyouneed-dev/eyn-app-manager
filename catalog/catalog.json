@@ -144,8 +144,24 @@
         }
       },
       "hidden": false,
-      "cert": "",
-      "releases": []
+      "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
+      "releases": [
+        {
+          "version": "2.0.2",
+          "code": 20002,
+          "tag": "phone-flows-v2.0.2",
+          "from": 1797952259602,
+          "published": 1797952264006,
+          "notes": "Helemaal vernieuwd: sneller en kleiner. Had je versie 1.0? Verwijder die eerst; je flows op die gsm ben je dan kwijt.",
+          "minSdk": 26,
+          "file": {
+            "name": "Phone-Flows-2.0.2.apk",
+            "url": "https://github.com/klaasvm/eyn-app-manager/releases/download/phone-flows-v2.0.2/Phone-Flows-2.0.2.apk",
+            "size": 4657421,
+            "sha256": "5505e891da171b544332cccd83a1270093f5d01eb1f5672c4d77276ac8d49a1a"
+          }
+        }
+      ]
     },
     {
       "id": "discipline",
