@@ -267,7 +267,7 @@
       "package": "io.github.klaasvm.listentogether",
       "name": "Listen Together",
       "repo": "klaasvm/listen-together",
-      "asset": "^Listen-Together-.+-android\\.apk$",
+      "artifact": "Listen-Together-{version}-android",
       "sign": "keep",
       "icon": "icons/listen-together.svg",
       "web": "https://klaasvm.github.io/listen-together/",
