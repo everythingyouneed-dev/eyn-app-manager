@@ -297,8 +297,7 @@
     },
     {
       "id": "listen-together",
-      "package": "io.github.klaasvm.listentogether",
-      "nextPackage": "dev.everythingyouneed.listentogether",
+      "package": "dev.everythingyouneed.listentogether",
       "name": "Listen Together",
       "repo": "everythingyouneed-dev/listen-together",
       "artifact": "Listen-Together-{version}-android",
@@ -331,33 +330,18 @@
       "cert": "be9cebe4431e1d67df1fd6b2c8e9ffa850a37114c46f259c0b4df64de3d4c109",
       "releases": [
         {
-          "version": "0.1.4",
-          "code": 104,
-          "tag": "listen-together-v0.1.4",
-          "from": 1797964145687,
-          "published": 1797964149553,
-          "notes": "The app is now in English only. New versions now come through the EYN App Manager.",
+          "version": "0.1.5",
+          "code": 105,
+          "tag": "listen-together-v0.1.5",
+          "from": 1797977767169,
+          "published": 1797977771191,
+          "notes": "",
           "minSdk": 26,
           "file": {
-            "name": "Listen-Together-0.1.4.apk",
-            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/listen-together-v0.1.4/Listen-Together-0.1.4.apk",
-            "size": 1321619,
-            "sha256": "72ac7c860c22698499803cfe8373dcfd83df4ea2d90d5067a30e09ea00bac73c"
-          }
-        },
-        {
-          "version": "0.1.3",
-          "code": 103,
-          "tag": "listen-together-v0.1.3",
-          "from": 1797941960852,
-          "published": 1797939722080,
-          "notes": "First version in the EYN App Manager.",
-          "minSdk": 26,
-          "file": {
-            "name": "Listen-Together-0.1.3.apk",
-            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/listen-together-v0.1.3/Listen-Together-0.1.3.apk",
-            "size": 1324395,
-            "sha256": "4cb033c797ab08f99513b021f4dd7b1c9ed535b7aec90f88e15ec2245fe467b8"
+            "name": "Listen-Together-0.1.5.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/listen-together-v0.1.5/Listen-Together-0.1.5.apk",
+            "size": 1321919,
+            "sha256": "1306a66ff7c6654bae69302d39dc1f6caa2b7373ef9d13e455fcf8eee8e5dcfb"
           }
         }
       ]
