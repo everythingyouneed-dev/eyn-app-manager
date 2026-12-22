@@ -33,8 +33,24 @@
         }
       },
       "hidden": false,
-      "cert": "",
-      "releases": []
+      "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
+      "releases": [
+        {
+          "version": "1.0.0",
+          "code": 10000,
+          "tag": "manager-v1.0.0",
+          "from": 1797942879716,
+          "published": 1797942883029,
+          "notes": "Eerste versie.",
+          "minSdk": 26,
+          "file": {
+            "name": "EYN-App-Manager-1.0.0.apk",
+            "url": "https://github.com/klaasvm/eyn-app-manager/releases/download/manager-v1.0.0/EYN-App-Manager-1.0.0.apk",
+            "size": 3509765,
+            "sha256": "ba8cc7c50916ab8a35c5793052cb01921c075063d60a571fdadaa3501b372e1b"
+          }
+        }
+      ]
     },
     {
       "id": "phone-flows",
