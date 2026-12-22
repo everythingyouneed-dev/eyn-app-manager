@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <plurals name="updates"><item quantity="one">1 actualización disponible</item><item quantity="many">%d actualizaciones disponibles</item><item quantity="other">%d actualizaciones disponibles</item></plurals>
-</resources>

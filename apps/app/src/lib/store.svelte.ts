@@ -1,5 +1,5 @@
 import { host, type Grant, type Have, type Info } from './host';
-import { LANG, t, type Lang } from './texts';
+import { t } from './texts';
 
 export interface Release {
   version: string; code: number; tag: string; from: number; published: number; notes: string; minSdk: number; forced?: boolean; lock?: string;
@@ -7,7 +7,8 @@ export interface Release {
 }
 interface Entry {
   id: string; package: string; name: string; icon: string; web: string | null; hidden: boolean; private?: boolean; cert: string;
-  text: Record<Lang, { short: string; long: string }>; releases: Release[];
+  /** In vijf talen, voor de website. De app gebruikt het Engels. */
+  text: { en: { short: string; long: string } }; releases: Release[];
 }
 /** Wat er met een app kan. 'conflict': andere sleutel, dus eerst verwijderen. 'old': deze Android is te oud. */
 export type State = 'install' | 'update' | 'ok' | 'conflict' | 'old';
@@ -49,7 +50,7 @@ class Store {
     const state: State = have && have.code >= latest.code ? 'ok' : latest.minSdk > this.info.sdk ? 'old' : !have ? 'install' : have.cert && e.cert && have.cert !== e.cert ? 'conflict' : 'update';
     // Ook als er na de verplichte versie nog een gewone kwam.
     const forced = state === 'update' && releases.some((r) => r.forced && r.code > have!.code && r.minSdk <= this.info.sdk);
-    return [{ ...e, ...e.text[LANG], releases, latest, have, state, forced, locked, icon: this.icons[e.icon] ?? '' }];
+    return [{ ...e, ...e.text.en, releases, latest, have, state, forced, locked, icon: this.icons[e.icon] ?? '' }];
   }).sort((a, b) => Number(this.starred(b.id)) - Number(this.starred(a.id)) || Number(a.package === SELF) - Number(b.package === SELF)
     || (this.prefs.sort === 'date' ? b.latest.from - a.latest.from : a.name.localeCompare(b.name))));
   /** De App Manager zelf moet eerst bijgewerkt worden. */
@@ -70,7 +71,6 @@ class Store {
   say(text: string): void { this.toast = text; clearTimeout(this.timer); this.timer = window.setTimeout(() => { this.toast = ''; }, 4500); }
 
   async start(): Promise<void> {
-    document.documentElement.lang = LANG;
     document.documentElement.dataset.theme = this.prefs.theme;
     this.info = await host.info();
     // Eerst wat we de vorige keer zagen, dan pas het internet.

@@ -29,24 +29,24 @@ const tools = () => {
 /** De APK van deze versie, uit een release van de app of (voor de App Manager zelf) uit de laatste build. */
 function fetchApk(app, version, dir) {
   const own = app.repo === GITHUB_REPOSITORY;
-  if (!own && app.sign !== 'keep' && !SOURCE_TOKEN) throw new Stop('Het geheim SOURCE_TOKEN ontbreekt: daarmee mag deze repo de privé-repo\'s lezen. Zie docs/publiceren.md.');
+  if (!own && app.sign !== 'keep' && !SOURCE_TOKEN) throw new Stop('The secret SOURCE_TOKEN is missing: this repo needs it to read the private repos. See docs/publiceren.md.');
   const env = { GH_TOKEN: own ? GH_TOKEN : SOURCE_TOKEN || GH_TOKEN };
   try {
     if (app.asset) {
       const names = JSON.parse(run('gh', ['release', 'view', `v${version}`, '-R', app.repo, '--json', 'assets'], env)).assets.map((a) => a.name);
       const name = names.find((n) => new RegExp(app.asset).test(n));
-      if (!name) throw new Stop(`In release v${version} van ${app.repo} zit geen APK.`);
+      if (!name) throw new Stop(`Release v${version} of ${app.repo} has no APK.`);
       run('gh', ['release', 'download', `v${version}`, '-R', app.repo, '-p', name, '-D', dir], env);
     } else {
       const name = app.artifact.replace('{version}', version);
       const { artifacts } = JSON.parse(run('gh', ['api', `repos/${app.repo}/actions/artifacts?name=${name}`], env));
       const a = artifacts.find((x) => !x.expired && x.workflow_run.head_branch === 'main');
-      if (!a) throw new Stop(`Er is geen build van ${app.name} ${version}. Start de workflow Build.`);
+      if (!a) throw new Stop(`There is no build of ${app.name} ${version}. Run the Build workflow.`);
       run('gh', ['run', 'download', String(a.workflow_run.id), '-R', app.repo, '-n', name, '-D', dir], env);
     }
   } catch (e) {
     if (e instanceof Stop) throw e;
-    throw new Stop(`${app.name} ${version} ophalen uit ${app.repo} lukte niet. Bestaat die versie, en mag SOURCE_TOKEN deze repo lezen?\n${e.stderr ?? e.message}`);
+    throw new Stop(`Could not get ${app.name} ${version} from ${app.repo}. Does that version exist, and can SOURCE_TOKEN read this repo?\n${e.stderr ?? e.message}`);
   }
   return join(dir, readdirSync(dir).find((f) => f.endsWith('.apk')));
 }
@@ -63,12 +63,12 @@ function certOf(tool, apk) {
 
 /** Met de sleutel van onze apps (SIGNING_KEY). */
 function sign(tool, apk, dir) {
-  if (!SIGNING_KEY) throw new Stop('Het geheim SIGNING_KEY ontbreekt: zonder die sleutel kan de app niet ondertekend worden. Zie docs/publiceren.md.');
+  if (!SIGNING_KEY) throw new Stop('The secret SIGNING_KEY is missing: the app cannot be signed without it. See docs/publiceren.md.');
   const key = join(dir, 'key.jks'), out = join(dir, 'signed.apk'), alias = KEY_ALIAS || 'androiddebugkey', pass = KEY_PASSWORD || 'android';
   writeFileSync(key, Buffer.from(SIGNING_KEY, 'base64'), { mode: 0o600 });
   try {
     run(tool('apksigner'), ['sign', '--ks', key, '--ks-key-alias', alias, '--ks-pass', 'env:KS_PASS', '--key-pass', 'env:KS_PASS', '--out', out, apk], { KS_PASS: pass });
-  } catch (e) { throw new Stop(`Ondertekenen lukte niet. Klopt het geheim met de sleutel?\n${e.stderr ?? e.message}`); }
+  } catch (e) { throw new Stop(`Signing failed. Is the secret with the key right?\n${e.stderr ?? e.message}`); }
   return out;
 }
 
@@ -79,10 +79,10 @@ async function lock(app, tag, apk, dir) {
   const { key, data } = encrypt(readFileSync(apk)), at = `p-${blindName()}`, name = `${blindName()}.bin`, file = join(dir, name);
   console.log(`::add-mask::${key}`);
   writeFileSync(file, data);
-  gh('release', 'create', at, file, '--title', 'Privé', '--notes', 'Versleuteld bestand.', '--latest=false');
+  gh('release', 'create', at, file, '--title', 'Private', '--notes', 'Encrypted file.', '--latest=false');
   try { await tell('register', { app: app.id, tag, url: publicUrl(at, name), key }); } catch (e) {
     unlock({ lock: at });
-    throw new Stop(`De sleutel bewaren lukte niet, dus er is niets veranderd. ${e.message}`);
+    throw new Stop(`Could not save the key, so nothing has changed. ${e.message}`);
   }
   return at;
 }
@@ -90,8 +90,8 @@ const unlock = (r) => gh('release', 'delete', r.lock, '--yes', '--cleanup-tag');
 
 /** Alle versies van een app achter een code. De gewone releases worden concepten: die ziet alleen de eigenaar. */
 async function makePrivate(app) {
-  if (app.id === 'manager') throw new Stop('De App Manager zelf kan niet privé zijn: daarin vul je de code in.');
-  if (app.private) throw new Stop(`${app.name} is al privé.`);
+  if (app.id === 'manager') throw new Stop('The App Manager itself cannot be private: that is where people enter the code.');
+  if (app.private) throw new Stop(`${app.name} is already private.`);
   const dir = mkdtempSync(join(tmpdir(), 'lock-')), locks = [];
   try {
     for (const r of app.releases) {
@@ -107,7 +107,7 @@ async function makePrivate(app) {
   app.private = true;
 }
 async function makePublic(app) {
-  if (!app.private) throw new Stop(`${app.name} is al voor iedereen.`);
+  if (!app.private) throw new Stop(`${app.name} is already public.`);
   for (const r of app.releases) {
     gh('release', 'edit', r.tag, '--draft=false', '--latest=false');
     r.file.url = publicUrl(r.tag, r.file.name);
@@ -123,7 +123,7 @@ async function online(app, version) {
   checkApk(app, version, info);
   if (app.sign !== 'keep') apk = sign(tool, apk, work);
   const cert = certOf(tool, apk);
-  if (app.sign === 'keep' && cert.debug) throw new Stop('Deze APK heeft een tijdelijke testsleutel. Onderteken hem eerst in zijn eigen repo.');
+  if (app.sign === 'keep' && cert.debug) throw new Stop('This APK has a temporary test key. Sign it in its own repo first.');
   checkCert(app, cert.sha);
 
   const name = `${app.name.replaceAll(' ', '-')}-${version}.apk`, tag = `${app.id}-v${version}`, file = join(work, name);
@@ -131,7 +131,7 @@ async function online(app, version) {
   const data = readFileSync(file), from = when(FROM);
   // Een eerder ingetrokken versie staat er nog als concept: die maakt plaats.
   const old = JSON.parse(gh('api', `repos/${GITHUB_REPOSITORY}/releases?per_page=100`)).find((r) => r.tag_name === tag);
-  if (old && !old.draft) throw new Stop(`Release ${tag} bestaat al.`);
+  if (old && !old.draft) throw new Stop(`Release ${tag} already exists.`);
   if (old) gh('api', '-X', 'DELETE', `repos/${GITHUB_REPOSITORY}/releases/${old.id}`);
   const notes = join(work, 'notes.md');
   writeFileSync(notes, NOTES.trim() || `${app.name} ${version}`);
@@ -143,30 +143,30 @@ async function online(app, version) {
     version, code: info.code, tag, from, published: Date.now(), notes: NOTES.trim(), minSdk: info.minSdk, ...(FORCED === 'true' && { forced: true }), ...(at && { lock: at }),
     file: { name, url: at ? '' : publicUrl(tag, name), size: statSync(file).size, sha256: createHash('sha256').update(data).digest('hex') },
   });
-  return from > Date.now() ? `${app.name} ${version} komt online op ${new Date(from).toISOString()}.` : `${app.name} ${version} staat online.`;
+  return from > Date.now() ? `${app.name} ${version} goes online at ${new Date(from).toISOString()}.` : `${app.name} ${version} is online.`;
 }
 
 try {
-  if (!existsSync(FILE)) throw new Stop(`${FILE} ontbreekt.`);
+  if (!existsSync(FILE)) throw new Stop(`${FILE} is missing.`);
   const catalog = JSON.parse(readFileSync(FILE, 'utf8')), app = find(catalog, APP);
   let done;
   if (ACTION === 'hide' || ACTION === 'show') {
     app.hidden = ACTION === 'hide';
-    done = `${app.name} is ${app.hidden ? 'verborgen' : 'zichtbaar'}.`;
+    done = `${app.name} is ${app.hidden ? 'hidden' : 'visible'}.`;
   } else if (ACTION === 'private' || ACTION === 'unprivate') {
     await (ACTION === 'private' ? makePrivate : makePublic)(app);
-    done = `${app.name} is nu ${app.private ? 'privé: alleen met een downloadcode' : 'voor iedereen'}.`;
+    done = `${app.name} is now ${app.private ? 'private: only with a download code' : 'public'}.`;
   } else {
     const version = checkVersion(VERSION);
     if (ACTION === 'publish') done = await online(app, version);
-    else if (ACTION === 'reschedule') { reschedule(app, version, when(FROM)); done = `${app.name} ${version} is verschoven.`; }
+    else if (ACTION === 'reschedule') { reschedule(app, version, when(FROM)); done = `${app.name} ${version} has been rescheduled.`; }
     else if (ACTION === 'withdraw') {
       const r = withdraw(app, version);
       if (r.lock) { unlock(r); await tell('forget', { tag: r.tag }); } else gh('release', 'edit', r.tag, '--draft');
-      done = `${app.name} ${version} is ingetrokken.`;
+      done = `${app.name} ${version} has been withdrawn.`;
     }
-    else if (ACTION === 'force' || ACTION === 'unforce') { force(app, version, ACTION === 'force'); done = `${app.name} ${version} is ${ACTION === 'force' ? 'nu verplicht' : 'niet meer verplicht'}.`; }
-    else throw new Stop(`Onbekende actie: ${ACTION}`);
+    else if (ACTION === 'force' || ACTION === 'unforce') { force(app, version, ACTION === 'force'); done = `${app.name} ${version} is ${ACTION === 'force' ? 'now required' : 'no longer required'}.`; }
+    else throw new Stop(`Unknown action: ${ACTION}`);
   }
   writeFileSync(FILE, `${JSON.stringify(catalog, null, 2)}\n`);
   console.log(done);
@@ -174,6 +174,6 @@ try {
 } catch (e) {
   if (!(e instanceof Stop)) throw e;
   console.log(`::error::${e.message.replaceAll('%', '%25').replaceAll('\r', '%0D').replaceAll('\n', '%0A')}`);
-  if (GITHUB_STEP_SUMMARY) appendFileSync(GITHUB_STEP_SUMMARY, `**Niet gelukt.** ${e.message}\n`);
+  if (GITHUB_STEP_SUMMARY) appendFileSync(GITHUB_STEP_SUMMARY, `**Failed.** ${e.message}\n`);
   process.exit(1);
 }

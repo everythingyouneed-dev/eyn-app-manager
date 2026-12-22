@@ -41,7 +41,7 @@
           "tag": "manager-v1.2.2",
           "from": 1797952226926,
           "published": 1797952231016,
-          "notes": "Opgeruimde instellingen.",
+          "notes": "Tidier settings.",
           "minSdk": 26,
           "file": {
             "name": "EYN-App-Manager-1.2.2.apk",
@@ -56,7 +56,7 @@
           "tag": "manager-v1.2.1",
           "from": 1797950778924,
           "published": 1797950782338,
-          "notes": "De lijst ververst vanzelf als je naar de app terugkeert.",
+          "notes": "The list refreshes by itself when you come back to the app.",
           "minSdk": 26,
           "file": {
             "name": "EYN-App-Manager-1.2.1.apk",
@@ -71,7 +71,7 @@
           "tag": "manager-v1.2.0",
           "from": 1797949144458,
           "published": 1797949147968,
-          "notes": "Kleine verbeteringen.",
+          "notes": "Small improvements.",
           "minSdk": 26,
           "file": {
             "name": "EYN-App-Manager-1.2.0.apk",
@@ -86,7 +86,7 @@
           "tag": "manager-v1.1.0",
           "from": 1797946817415,
           "published": 1797946820973,
-          "notes": "Updates van alle apps lopen nu via de App Manager. Een update kan ook verplicht zijn.",
+          "notes": "Updates of all apps now go through the App Manager. An update can also be required.",
           "minSdk": 26,
           "file": {
             "name": "EYN-App-Manager-1.1.0.apk",
@@ -101,7 +101,7 @@
           "tag": "manager-v1.0.0",
           "from": 1797942879716,
           "published": 1797942883029,
-          "notes": "Eerste versie.",
+          "notes": "First version.",
           "minSdk": 26,
           "file": {
             "name": "EYN-App-Manager-1.0.0.apk",
@@ -152,7 +152,7 @@
           "tag": "phone-flows-v2.0.2",
           "from": 1797952259602,
           "published": 1797952264006,
-          "notes": "Helemaal vernieuwd: sneller en kleiner. Had je versie 1.0? Verwijder die eerst; je flows op die gsm ben je dan kwijt.",
+          "notes": "Completely rebuilt: faster and smaller. Had version 1.0? Remove it first; the flows on that phone are lost.",
           "minSdk": 26,
           "file": {
             "name": "Phone-Flows-2.0.2.apk",
@@ -272,7 +272,7 @@
           "tag": "listen-together-v0.1.3",
           "from": 1797941960852,
           "published": 1797939722080,
-          "notes": "Eerste versie in de EYN App Manager.",
+          "notes": "First version in the EYN App Manager.",
           "minSdk": 26,
           "file": {
             "name": "Listen-Together-0.1.3.apk",

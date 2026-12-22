@@ -18,5 +18,5 @@ export const blindName = () => randomBytes(6).toString('hex');
 export async function tell(what, body, { ACTIONS_ID_TOKEN_REQUEST_URL: url, ACTIONS_ID_TOKEN_REQUEST_TOKEN: token, APPS_API = 'https://everythingyouneed.dev/api/apps/' } = process.env) {
   const id = await (await fetch(`${url}&audience=everythingyouneed.dev`, { headers: { Authorization: `Bearer ${token}` } })).json();
   const res = await fetch(APPS_API + what, { method: 'POST', headers: { Authorization: `Bearer ${id.value}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(20_000) });
-  if (!res.ok) throw new Error(`everythingyouneed.dev antwoordt met ${res.status}`);
+  if (!res.ok) throw new Error(`everythingyouneed.dev answered ${res.status}`);
 }

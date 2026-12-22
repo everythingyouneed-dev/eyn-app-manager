@@ -24,7 +24,7 @@ test('de catalogus klopt', () => {
 test('alleen een juiste APK mag online', () => {
   checkApk(app(), '1.1.0', apk());
   for (const bad of [{ package: 'c.d' }, { version: '1.0.9' }, { code: 10000 }]) assert.throws(() => checkApk(app(), '1.1.0', apk(bad)), Stop);
-  assert.throws(() => checkApk(app(), '1.0.0', apk({ version: '1.0.0' })), /al online/);
+  assert.throws(() => checkApk(app(), '1.0.0', apk({ version: '1.0.0' })), /already online/);
 });
 test('de sleutel blijft dezelfde', () => {
   checkCert(app(), 'aa'); checkCert({ ...app(), cert: 'aa' }, 'aa');

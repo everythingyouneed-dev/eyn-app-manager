@@ -58,7 +58,7 @@ Phone Flows 1.0 (nog met Flutter) had een andere sleutel. Wie die versie heeft, 
 
 ## Een app toevoegen
 
-1. Zet hem in `catalog/catalog.json` met een icoon in `catalog/icons/`, teksten in vijf talen en `"releases": []`.
+1. Zet hem in `catalog/catalog.json` met een icoon in `catalog/icons/`, teksten in vijf talen (voor de website; de app toont het Engels) en `"releases": []`.
 2. Zet zijn id bij `options` in `.github/workflows/publish.yml`.
 3. Geef `SOURCE_TOKEN` leesrechten op de repo.
 

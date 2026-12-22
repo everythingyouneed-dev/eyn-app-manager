@@ -7,7 +7,7 @@ De broncode van de apps staat in hun eigen repo's. Hier staan de App Manager zel
 | Map | Wat |
 | --- | --- |
 | `catalog/catalog.json` | De lijst: alle apps met hun versies, bestanden en checksums. De app en de website lezen dit bestand. |
-| `apps/app` | De schermen (Svelte 5), in vijf talen. |
+| `apps/app` | De schermen (Svelte 5), enkel in het Engels. |
 | `apps/android` | De Android-app (Capacitor): apps bekijken, downloaden, controleren en installeren. |
 | `scripts/publish.mjs` | Zet een versie online. Loopt in de workflow *Publish*. |
 
