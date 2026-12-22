@@ -15,7 +15,8 @@
   let query = $state('');
   let filter = $state<'all' | 'updates' | 'installed'>('all');
   let settings = $state(false);
-  const shown = $derived(store.apps.filter((a) => (filter === 'all' || (filter === 'updates' ? a.state === 'update' || a.state === 'conflict' : a.have))
+  // De App Manager zelf staat er alleen tussen als er een update voor is.
+  const shown = $derived(store.apps.filter((a) => (!store.isSelf(a) || a.state !== 'ok') && (filter === 'all' || (filter === 'updates' ? a.state === 'update' || a.state === 'conflict' : a.have))
     && `${a.name} ${a.short}`.toLowerCase().includes(query.trim().toLowerCase())));
   const detail = $derived(store.apps.find((a) => a.id === store.detail));
 

@@ -66,6 +66,8 @@ class Store {
     document.documentElement.dataset.theme = this.prefs.theme;
   }
   private timer = 0;
+  /** Wanneer de lijst het laatst opgehaald is. */
+  private fetched = 0;
   say(text: string): void { this.toast = text; clearTimeout(this.timer); this.timer = window.setTimeout(() => { this.toast = ''; }, 4500); }
 
   async start(): Promise<void> {
@@ -84,7 +86,7 @@ class Store {
       void this.look();
     });
     await host.addListener('open', (e) => { this.detail = e.id; void this.refresh(); });
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { this.now = Date.now(); void this.look(); } });
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { this.now = Date.now(); void this.look(); if (this.now - this.fetched > 60_000) void this.refresh(); } });
     await this.look();
     void this.refresh();
   }
@@ -110,7 +112,7 @@ class Store {
       const icons = Object.fromEntries(await Promise.all(entries.map(async (e) => [e.icon, `data:image/svg+xml,${encodeURIComponent(await this.file(e.icon))}`])));
       this.icons = icons;
       this.entries = entries;
-      this.now = Date.now();
+      this.now = this.fetched = Date.now();
       this.error = '';
       localStorage.setItem('catalog', JSON.stringify({ entries, icons }));
       await this.look();
