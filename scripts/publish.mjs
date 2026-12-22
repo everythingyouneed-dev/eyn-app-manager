@@ -15,10 +15,8 @@ import { join } from 'node:path';
 import { checkApk, checkCert, checkVersion, find, force, publish, reschedule, Stop, when, withdraw } from './catalog.mjs';
 import { blindName, encrypt, tell } from './private.mjs';
 
-const { ACTION, APP, VERSION = '', FROM = '', NOTES = '', FORCED = '', GITHUB_REPOSITORY, GH_TOKEN, SOURCE_TOKEN, SIGNING_KEY, PHONE_FLOWS_KEY, KEY_PASSWORD, KEY_ALIAS, ANDROID_HOME, GITHUB_STEP_SUMMARY } = process.env;
+const { ACTION, APP, VERSION = '', FROM = '', NOTES = '', FORCED = '', GITHUB_REPOSITORY, GH_TOKEN, SOURCE_TOKEN, SIGNING_KEY, KEY_PASSWORD, KEY_ALIAS, ANDROID_HOME, GITHUB_STEP_SUMMARY } = process.env;
 const FILE = 'catalog/catalog.json';
-/** Phone Flows 1.0.x is ondertekend met een oudere sleutel. Met een andere kunnen gebruikers niet bijwerken. */
-const FLOWS_CERT = /^695557bf[0-9a-f]{48}6366c770$/;
 
 const run = (cmd, args, env = {}) => execFileSync(cmd, args, { encoding: 'utf8', maxBuffer: 64e6, env: { ...process.env, ...env } });
 const gh = (...args) => run('gh', args);
@@ -63,12 +61,11 @@ function certOf(tool, apk) {
   return { sha: /certificate SHA-256 digest: ([0-9a-f]{64})/.exec(text)[1], debug: /CN=Android Debug/.test(text) };
 }
 
-/** 'eyn': de sleutel van onze apps (SIGNING_KEY). 'flows': de oudere van Phone Flows (PHONE_FLOWS_KEY). */
-function sign(tool, apk, dir, which) {
-  const flows = which === 'flows', secret = flows ? PHONE_FLOWS_KEY : SIGNING_KEY;
-  if (!secret) throw new Stop(`Het geheim ${flows ? 'PHONE_FLOWS_KEY' : 'SIGNING_KEY'} ontbreekt: zonder die sleutel kan de app niet ondertekend worden. Zie docs/publiceren.md.`);
-  const key = join(dir, 'key.jks'), out = join(dir, 'signed.apk'), alias = (!flows && KEY_ALIAS) || 'androiddebugkey', pass = (!flows && KEY_PASSWORD) || 'android';
-  writeFileSync(key, Buffer.from(secret, 'base64'), { mode: 0o600 });
+/** Met de sleutel van onze apps (SIGNING_KEY). */
+function sign(tool, apk, dir) {
+  if (!SIGNING_KEY) throw new Stop('Het geheim SIGNING_KEY ontbreekt: zonder die sleutel kan de app niet ondertekend worden. Zie docs/publiceren.md.');
+  const key = join(dir, 'key.jks'), out = join(dir, 'signed.apk'), alias = KEY_ALIAS || 'androiddebugkey', pass = KEY_PASSWORD || 'android';
+  writeFileSync(key, Buffer.from(SIGNING_KEY, 'base64'), { mode: 0o600 });
   try {
     run(tool('apksigner'), ['sign', '--ks', key, '--ks-key-alias', alias, '--ks-pass', 'env:KS_PASS', '--key-pass', 'env:KS_PASS', '--out', out, apk], { KS_PASS: pass });
   } catch (e) { throw new Stop(`Ondertekenen lukte niet. Klopt het geheim met de sleutel?\n${e.stderr ?? e.message}`); }
@@ -124,9 +121,8 @@ async function online(app, version) {
   let apk = fetchApk(app, version, dir);
   const info = inspect(tool, apk);
   checkApk(app, version, info);
-  if (app.sign !== 'keep') apk = sign(tool, apk, work, app.sign);
+  if (app.sign !== 'keep') apk = sign(tool, apk, work);
   const cert = certOf(tool, apk);
-  if (app.sign === 'flows' && !FLOWS_CERT.test(cert.sha)) throw new Stop(`Dit is niet de sleutel waarmee Phone Flows 1.0 ondertekend is (${cert.sha.slice(0, 8)} in plaats van 695557bf). Zet ~/eyn-release.jks in PHONE_FLOWS_KEY.`);
   if (app.sign === 'keep' && cert.debug) throw new Stop('Deze APK heeft een tijdelijke testsleutel. Onderteken hem eerst in zijn eigen repo.');
   checkCert(app, cert.sha);
 

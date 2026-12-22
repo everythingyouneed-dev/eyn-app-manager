@@ -103,7 +103,7 @@
       "name": "Phone Flows",
       "repo": "klaasvm/phone-flows",
       "asset": "^Phone-Flows-.+\\.apk$",
-      "sign": "flows",
+      "sign": "eyn",
       "icon": "icons/phone-flows.svg",
       "web": "https://everythingyouneed.dev/tools/phone-flows/",
       "text": {

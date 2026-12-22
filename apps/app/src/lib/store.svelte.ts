@@ -15,8 +15,7 @@ export interface Job { step: 'waiting' | 'downloading' | 'installing'; p: number
 export interface App extends Omit<Entry, 'text' | 'icon'> { icon: string; short: string; long: string; latest: Release; have?: Have; state: State; forced: boolean; locked: boolean }
 interface Prefs { theme: 'system' | 'light' | 'dark'; sort: 'name' | 'date'; stars: string[] }
 
-const REPO = 'klaasvm/eyn-app-manager';
-const RAW: string = import.meta.env.VITE_CATALOG ?? `https://raw.githubusercontent.com/${REPO}/main/catalog/`;
+const RAW: string = import.meta.env.VITE_CATALOG ?? 'https://raw.githubusercontent.com/klaasvm/eyn-app-manager/main/catalog/';
 /** Downloadcodes van privé-apps: appsApi in cloudflare/workers/multi-language.js van everythingyouneed. */
 const CODES: string = import.meta.env.VITE_CODES ?? 'https://everythingyouneed.dev/api/apps/';
 const SELF = 'dev.everythingyouneed.manager';
@@ -28,11 +27,11 @@ class Store {
   private icons = $state.raw<Record<string, string>>({});
   private have = $state.raw<Record<string, Have>>({});
   private now = $state(Date.now());
-  info = $state<Info>({ version: '', sdk: 0, token: '', notices: false, grants: [] });
+  info = $state<Info>({ version: '', sdk: 0, notices: false, grants: [] });
   jobs = $state<Record<string, Job>>({});
   prefs = $state<Prefs>(read<Prefs>('prefs', { theme: 'system', sort: 'name', stars: [] }));
   busy = $state(false);
-  error = $state<'' | 'offline' | 'closed'>('');
+  error = $state<'' | 'offline'>('');
   toast = $state('');
   /** De app waarvan de details open staan. */
   detail = $state('');
@@ -94,13 +93,9 @@ class Store {
   /** Wat staat er nu op de gsm? */
   async look(): Promise<void> { this.have = (await host.installed({ packages: this.entries.map((e) => e.package) })).apps; }
 
-  /** Een bestand uit catalog/. Met testtoegang loopt dat via de API van GitHub, want dan is de repo privé. */
+  /** Een bestand uit catalog/. */
   private async file(path: string): Promise<string> {
-    const token = this.info.token;
-    const r = await fetch(token ? `https://api.github.com/repos/${REPO}/contents/catalog/${path}` : RAW + path, {
-      cache: 'no-cache', signal: AbortSignal.timeout(15_000),
-      ...(token && { headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github.raw' } }),
-    });
+    const r = await fetch(RAW + path, { cache: 'no-cache', signal: AbortSignal.timeout(15_000) });
     if (!r.ok) throw new Error(String(r.status));
     return r.text();
   }
@@ -117,8 +112,8 @@ class Store {
       localStorage.setItem('catalog', JSON.stringify({ entries, icons }));
       await this.look();
       await this.checkGrants();
-    } catch (e) {
-      this.error = /^40[134]$/.test((e as Error).message) ? 'closed' : 'offline';
+    } catch {
+      this.error = 'offline';
     } finally { this.busy = false; }
   }
 
@@ -135,7 +130,7 @@ class Store {
     if (!job) return;
     try {
       job.step = 'downloading';
-      await host.download({ package: a.package, sha256: a.latest.file.sha256, ...(a.private ? await this.key(a) : this.info.token ? { url: await this.asset(a.latest), token: this.info.token } : { url: a.latest.file.url }) });
+      await host.download({ package: a.package, sha256: a.latest.file.sha256, ...(a.private ? await this.key(a) : { url: a.latest.file.url }) });
       job.step = 'installing';
       if ((await host.install({ package: a.package })).state === 'permission') { delete this.jobs[a.package]; this.say(t('allow')); }
     } catch (e) {
@@ -175,14 +170,6 @@ class Store {
       return '';
     } catch { return t('code_failed'); }
   }
-  private async asset(r: Release): Promise<string> {
-    const res = await fetch(`https://api.github.com/repos/${REPO}/releases/tags/${r.tag}`, { headers: { Authorization: `Bearer ${this.info.token}` } });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const { assets } = (await res.json()) as { assets: { name: string; url: string }[] };
-    return assets.find((x) => x.name === r.file.name)?.url ?? '';
-  }
-
-  async setToken(token: string): Promise<void> { await host.setToken({ token }); this.info.token = token; await this.refresh(); }
   async setNotices(on: boolean): Promise<void> { await host.notices({ on }); this.info.notices = on; }
 }
 export const store = new Store();

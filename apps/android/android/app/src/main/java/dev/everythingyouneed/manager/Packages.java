@@ -54,13 +54,12 @@ final class Packages {
         return new File(c.getCacheDir(), name + ".apk");
     }
 
-    static void download(Context c, String name, String address, String sha256, String token, String key, DoubleConsumer progress) throws Exception {
+    static void download(Context c, String name, String address, String sha256, String key, DoubleConsumer progress) throws Exception {
         // Alleen uit de releases van de App Manager zelf.
-        boolean open = address.startsWith("https://github.com/" + BuildConfig.REPO + "/releases/download/");
-        if (!open && !address.startsWith("https://api.github.com/repos/" + BuildConfig.REPO + "/releases/assets/")) throw new IOException("url");
+        if (!address.startsWith("https://github.com/" + BuildConfig.REPO + "/releases/download/")) throw new IOException("url");
         File apk = file(c, name), part = new File(apk.getPath() + ".part");
         MessageDigest md = MessageDigest.getInstance("SHA-256");
-        HttpURLConnection h = connect(address, open ? null : token);
+        HttpURLConnection h = connect(address);
         try (InputStream in = key == null ? h.getInputStream() : decrypt(h.getInputStream(), key); OutputStream out = new FileOutputStream(part)) {
             long total = h.getContentLengthLong(), done = 0;
             int shown = 0;
@@ -88,17 +87,13 @@ final class Packages {
         return new CipherInputStream(in, c);
     }
 
-    /** GitHub stuurt een download door naar een andere host. Het token gaat alleen naar api.github.com. */
-    static HttpURLConnection connect(String address, String token) throws IOException {
+    /** GitHub stuurt een download door naar een andere host. */
+    static HttpURLConnection connect(String address) throws IOException {
         for (int hops = 0; hops < 6; hops++) {
             HttpURLConnection h = (HttpURLConnection) new URL(address).openConnection();
             h.setInstanceFollowRedirects(false);
             h.setConnectTimeout(15_000);
             h.setReadTimeout(30_000);
-            if (address.startsWith("https://api.github.com/")) {
-                h.setRequestProperty("Accept", address.contains("/assets/") ? "application/octet-stream" : "application/vnd.github.raw");
-                if (token != null && !token.isEmpty()) h.setRequestProperty("Authorization", "Bearer " + token);
-            }
             int code = h.getResponseCode();
             if (code == 200) return h;
             String next = h.getHeaderField("Location");

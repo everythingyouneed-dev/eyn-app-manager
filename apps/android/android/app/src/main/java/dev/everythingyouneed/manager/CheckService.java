@@ -49,10 +49,7 @@ public class CheckService extends JobService {
     @Override public boolean onStopJob(JobParameters params) { return true; }
 
     private void look() throws Exception {
-        String token = Secrets.token(this);
-        HttpURLConnection h = Packages.connect(token.isEmpty()
-            ? "https://raw.githubusercontent.com/" + BuildConfig.REPO + "/main/catalog/catalog.json"
-            : "https://api.github.com/repos/" + BuildConfig.REPO + "/contents/catalog/catalog.json", token);
+        HttpURLConnection h = Packages.connect("https://raw.githubusercontent.com/" + BuildConfig.REPO + "/main/catalog/catalog.json");
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         try (InputStream in = h.getInputStream()) {
             byte[] buf = new byte[1 << 14];

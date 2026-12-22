@@ -31,6 +31,7 @@ public class ManagerPlugin extends Plugin {
     @Override
     public void load() {
         current = this;
+        Secrets.forget(getContext(), "token"); // testtoegang van voor 1.2.2
         link(getActivity().getIntent());
     }
     @Override protected void handleOnNewIntent(Intent intent) { link(intent); }
@@ -45,7 +46,7 @@ public class ManagerPlugin extends Plugin {
     @PluginMethod
     public void info(PluginCall call) throws JSONException {
         String grants = Secrets.get(getContext(), "grants");
-        call.resolve(new JSObject().put("version", BuildConfig.VERSION_NAME).put("sdk", Build.VERSION.SDK_INT).put("token", Secrets.token(getContext())).put("notices", CheckService.enabled(getContext()))
+        call.resolve(new JSObject().put("version", BuildConfig.VERSION_NAME).put("sdk", Build.VERSION.SDK_INT).put("notices", CheckService.enabled(getContext()))
             .put("grants", grants.isEmpty() ? new JSArray() : new JSArray(grants)));
     }
 
@@ -61,13 +62,13 @@ public class ManagerPlugin extends Plugin {
         call.resolve(new JSObject().put("apps", out));
     }
 
-    /** {package, url, sha256, token?, key?} Haalt een APK op en controleert hem. Meldt de voortgang met 'progress'. */
+    /** {package, url, sha256, key?} Haalt een APK op en controleert hem. Meldt de voortgang met 'progress'. */
     @PluginMethod
     public void download(PluginCall call) {
         String name = call.getString("package", "");
         pool.execute(() -> {
             try {
-                Packages.download(getContext(), name, call.getString("url", ""), call.getString("sha256", ""), call.getString("token"), call.getString("key"),
+                Packages.download(getContext(), name, call.getString("url", ""), call.getString("sha256", ""), call.getString("key"),
                     (p) -> emit("progress", new JSObject().put("package", name).put("p", p)));
                 call.resolve();
             } catch (Exception e) { call.reject(e.getMessage() == null ? e.toString() : e.getMessage()); }
@@ -116,12 +117,6 @@ public class ManagerPlugin extends Plugin {
         if (on && Build.VERSION.SDK_INT >= 33) getActivity().requestPermissions(new String[] { Manifest.permission.POST_NOTIFICATIONS }, 7);
         CheckService.set(getContext(), on);
         call.resolve();
-    }
-
-    /** Alleen voor testers, zolang de catalogus nog privé is. */
-    @PluginMethod
-    public void setToken(PluginCall call) {
-        try { Secrets.set(getContext(), "token", call.getString("token", "")); call.resolve(); } catch (Exception e) { call.reject(e.toString()); }
     }
 
     /** {grants: [{app, grant}]} Toegang tot privé-apps, gekregen met een downloadcode. */

@@ -52,7 +52,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SOURCE_TOKEN: ${{ secrets.SOURCE_TOKEN }}
           SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
-          PHONE_FLOWS_KEY: ${{ secrets.PHONE_FLOWS_KEY }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
       - name: Catalogus bewaren

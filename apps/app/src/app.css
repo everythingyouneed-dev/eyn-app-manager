@@ -26,7 +26,9 @@ input[type=checkbox]:checked::after { transform: translateX(20px); }
 .row > .grow { flex: 1; min-width: 0; }
 .soft { color: var(--soft); font-size: 14px; }
 .warn { background: var(--warn); border-radius: 14px; padding: 11px 14px; font-size: 14.5px; }
-.full { position: fixed; inset: 0; z-index: 5; overflow-y: auto; background: var(--bg); padding: calc(10px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom)); }
+.full { position: fixed; inset: 0; z-index: 5; overflow-y: auto; background: var(--bg); padding: 0 14px calc(24px + env(safe-area-inset-bottom)); }
+/* Wat je wegscrolt, verdwijnt achter deze strook en niet onder de klok. */
+.full::before { content: ''; position: sticky; top: 0; z-index: 1; display: block; height: calc(10px + env(safe-area-inset-top)); margin: 0 -14px; background: var(--bg); }
 .stack { display: grid; gap: 14px; align-content: start; max-width: 600px; margin: 0 auto; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 @keyframes pop { from { opacity: 0; transform: scale(.4); } }

@@ -13,7 +13,7 @@ import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.GCMParameterSpec;
 
-/** Het token van een tester en de toegang tot privé-apps, versleuteld met de Android Keystore. */
+/** De toegang tot privé-apps, versleuteld met de Android Keystore. */
 final class Secrets {
     private static final String KEY = "eyn-manager";
     private Secrets() { }
@@ -30,7 +30,7 @@ final class Secrets {
         return g.generateKey();
     }
 
-    static String token(Context c) { return get(c, "token"); }
+    static void forget(Context c, String name) { prefs(c).edit().remove(name).apply(); }
 
     static String get(Context c, String name) {
         String raw = prefs(c).getString(name, "");
@@ -44,7 +44,7 @@ final class Secrets {
     }
 
     static void set(Context c, String name, String value) throws Exception {
-        if (value.isEmpty()) { prefs(c).edit().remove(name).apply(); return; }
+        if (value.isEmpty()) { forget(c, name); return; }
         Cipher x = Cipher.getInstance("AES/GCM/NoPadding");
         x.init(Cipher.ENCRYPT_MODE, key());
         byte[] iv = x.getIV(), data = x.doFinal(value.getBytes(StandardCharsets.UTF_8));

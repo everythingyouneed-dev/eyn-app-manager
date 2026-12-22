@@ -14,7 +14,7 @@ test('de catalogus klopt', () => {
   for (const a of real.apps) {
     assert.ok(existsSync(new URL(`../catalog/${a.icon}`, import.meta.url)), a.icon);
     assert.ok(a.asset ? new RegExp(a.asset) : a.artifact, a.id);
-    assert.ok(['eyn', 'flows', 'keep'].includes(a.sign));
+    assert.ok(['eyn', 'keep'].includes(a.sign));
     for (const l of ['nl', 'en', 'es', 'fr', 'pt']) assert.ok(a.text[l].short && a.text[l].long, `${a.id} ${l}`);
     // Een privé-app heeft nergens een gewoon adres staan, een andere app overal.
     for (const r of a.releases) assert.ok(a.private ? r.lock && !r.file.url : !r.lock && r.file.url.startsWith('https://'), `${a.id} ${r.version}`);

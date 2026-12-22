@@ -48,12 +48,13 @@ Het script maakt de sleutel, vraagt het token en zet de geheimen op GitHub. **Be
 
 | Geheim | Wat |
 | --- | --- |
-| `SIGNING_KEY` | De sleutel van de App Manager, Discipline en EYN Admin, als base64. Staat ook in `everythingyouneed`. |
+| `SIGNING_KEY` | De sleutel van de App Manager, Phone Flows, Discipline en EYN Admin, als base64. Staat ook in `everythingyouneed`. |
 | `SOURCE_TOKEN` | Fine-grained token met **Contents: read** op `phone-flows` en `discipline`. Zo mag deze repo hun releases lezen. |
-| `PHONE_FLOWS_KEY` | De oudere sleutel van Phone Flows: `base64 -w0 ~/eyn-release.jks`. Versie 1.0 is ermee ondertekend; met een andere sleutel kunnen gebruikers niet bijwerken, dus *Publish* weigert die. |
 | `KEY_PASSWORD`, `KEY_ALIAS` | Alleen als je het wachtwoord of de alias van `SIGNING_KEY` verandert. |
 
-Listen Together houdt zijn eigen sleutel (`"sign": "keep"`) en staat in een openbare repo: daarvoor is geen van beide nodig.
+Listen Together houdt zijn eigen sleutel (`"sign": "keep"`) en staat in een openbare repo: daarvoor is niets hiervan nodig.
+
+Phone Flows 1.0 (nog met Flutter) had een andere sleutel. Wie die versie heeft, moet ze eerst verwijderen; de App Manager toont dan *Vervangen*.
 
 ## Een app toevoegen
 

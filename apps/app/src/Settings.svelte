@@ -5,7 +5,6 @@
   import { t } from './lib/texts';
   import Icon from './Icon.svelte';
   let { close }: { close: () => void } = $props();
-  let token = $state('');
 </script>
 
 <div class="full" transition:fly={{ x: innerWidth / 3, duration: 280, easing: cubicOut }}>
@@ -31,16 +30,6 @@
       <h2>{t('about')}</h2>
       <p>{t('about_text')}</p>
       <p class="soft">EYN App Manager {store.info.version}<br />{t('licences')}: Svelte, Vite, Capacitor (MIT) · AndroidX (Apache-2.0) · Figtree (SIL OFL 1.1)</p>
-    </section>
-    <section class="card">
-      <h2>{t('tester')}</h2>
-      <p class="soft">{t('tester_help')}</p>
-      {#if store.info.token}<div><button class="bad" onclick={() => store.setToken('')}>{t('remove')}</button></div>
-      {:else}
-        <form class="row" onsubmit={(e) => { e.preventDefault(); if (token.trim()) void store.setToken(token.trim()); token = ''; }}>
-          <input class="grow" type="password" bind:value={token} placeholder={t('token')} aria-label={t('token')} autocomplete="off" /><button>{t('save')}</button>
-        </form>
-      {/if}
     </section>
     <button class="quiet" onclick={() => (store.asking = true)}>{t('code_have')}</button>
   </div>
