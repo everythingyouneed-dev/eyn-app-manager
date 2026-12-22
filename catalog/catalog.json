@@ -161,11 +161,10 @@
           "minSdk": 26,
           "file": {
             "name": "Discipline-0.1.3.apk",
-            "url": "",
+            "url": "https://github.com/klaasvm/eyn-app-manager/releases/download/discipline-v0.1.3/Discipline-0.1.3.apk",
             "size": 12127212,
             "sha256": "a83b1177196c18742bd6648c25c824054917eab5434840a85fdce521a865bffb"
-          },
-          "lock": "p-6ef8dd045888"
+          }
         },
         {
           "version": "0.1.2",
@@ -177,14 +176,12 @@
           "minSdk": 26,
           "file": {
             "name": "Discipline-0.1.2.apk",
-            "url": "",
+            "url": "https://github.com/klaasvm/eyn-app-manager/releases/download/discipline-v0.1.2/Discipline-0.1.2.apk",
             "size": 12131308,
             "sha256": "c1404a0ee4eea73ef6894412265ba60235cca5d6dbcdd08eb9a2170e1dbe29df"
-          },
-          "lock": "p-b962136019cc"
+          }
         }
-      ],
-      "private": true
+      ]
     },
     {
       "id": "listen-together",
