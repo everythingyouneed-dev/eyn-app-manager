@@ -48,7 +48,7 @@ Het script maakt de sleutel, vraagt het token en zet de geheimen op GitHub. **Be
 
 | Geheim | Wat |
 | --- | --- |
-| `SIGNING_KEY` | De sleutel van de App Manager, Phone Flows, Discipline en EYN Admin, als base64. Staat ook in `everythingyouneed`. |
+| `SIGNING_KEY` | De sleutel van de App Manager, Phone Flows, Discipline en EYN Admin, als base64. Staat ook in `website`. |
 | `SOURCE_TOKEN` | Fine-grained token met **Contents: read** op `phone-flows` en `discipline`. Zo mag deze repo hun releases lezen. |
 | `KEY_PASSWORD`, `KEY_ALIAS` | Alleen als je het wachtwoord of de alias van `SIGNING_KEY` verandert. |
 
