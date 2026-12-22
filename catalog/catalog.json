@@ -36,6 +36,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "1.1.0",
+          "code": 10100,
+          "tag": "manager-v1.1.0",
+          "from": 1797946817415,
+          "published": 1797946820973,
+          "notes": "Updates van alle apps lopen nu via de App Manager. Een update kan ook verplicht zijn.",
+          "minSdk": 26,
+          "file": {
+            "name": "EYN-App-Manager-1.1.0.apk",
+            "url": "https://github.com/klaasvm/eyn-app-manager/releases/download/manager-v1.1.0/EYN-App-Manager-1.1.0.apk",
+            "size": 3509765,
+            "sha256": "3c99ea8b53d82736c5684aedcc3fa2ebdd3367cbd90c4a3bfdc50f404db0f688"
+          }
+        },
+        {
           "version": "1.0.0",
           "code": 10000,
           "tag": "manager-v1.0.0",
