@@ -6,6 +6,7 @@
   import { store } from './lib/store.svelte';
   import { t } from './lib/texts';
   import Action from './Action.svelte';
+  import Code from './Code.svelte';
   import Detail from './Detail.svelte';
   import Icon from './Icon.svelte';
   import Settings from './Settings.svelte';
@@ -20,6 +21,7 @@
 
   if (isAndroid) void Native.addListener('backButton', () => {
     if (store.blocked) void Native.minimizeApp();
+    else if (store.asking) store.asking = false;
     else if (store.detail) store.detail = '';
     else if (settings) settings = false;
     else void Native.minimizeApp();
@@ -64,6 +66,7 @@
 </div>
 {#if settings}<Settings close={() => (settings = false)} />{/if}
 {#if detail}<Detail app={detail} close={() => (store.detail = '')} />{/if}
+{#if store.asking}<Code />{/if}
 {#if store.blocked}
   <div class="full" role="alertdialog" aria-modal="true" aria-labelledby="must">
     <div class="stack must"><img src={store.blocked.icon} alt="" width="92" height="92" /><h1 id="must">{t('forced')}</h1><p>{t('forced_self', { v: store.blocked.latest.version })}</p><Action app={store.blocked} /></div>

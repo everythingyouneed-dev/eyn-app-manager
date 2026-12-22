@@ -13,7 +13,7 @@ import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.GCMParameterSpec;
 
-/** Het token van een tester, versleuteld met de Android Keystore. */
+/** Het token van een tester en de toegang tot privé-apps, versleuteld met de Android Keystore. */
 final class Secrets {
     private static final String KEY = "eyn-manager";
     private Secrets() { }
@@ -30,8 +30,10 @@ final class Secrets {
         return g.generateKey();
     }
 
-    static String token(Context c) {
-        String raw = prefs(c).getString("token", "");
+    static String token(Context c) { return get(c, "token"); }
+
+    static String get(Context c, String name) {
+        String raw = prefs(c).getString(name, "");
         if (raw.isEmpty()) return "";
         try {
             byte[] b = Base64.decode(raw, Base64.NO_WRAP);
@@ -41,13 +43,13 @@ final class Secrets {
         } catch (Exception e) { return ""; } // bv. na het terugzetten van een back-up
     }
 
-    static void setToken(Context c, String value) throws Exception {
-        if (value.isEmpty()) { prefs(c).edit().remove("token").apply(); return; }
+    static void set(Context c, String name, String value) throws Exception {
+        if (value.isEmpty()) { prefs(c).edit().remove(name).apply(); return; }
         Cipher x = Cipher.getInstance("AES/GCM/NoPadding");
         x.init(Cipher.ENCRYPT_MODE, key());
         byte[] iv = x.getIV(), data = x.doFinal(value.getBytes(StandardCharsets.UTF_8));
         byte[] all = Arrays.copyOf(iv, iv.length + data.length);
         System.arraycopy(data, 0, all, iv.length, data.length);
-        prefs(c).edit().putString("token", Base64.encodeToString(all, Base64.NO_WRAP)).apply();
+        prefs(c).edit().putString(name, Base64.encodeToString(all, Base64.NO_WRAP)).apply();
     }
 }

@@ -16,6 +16,8 @@
   {#if !store.isSelf(app)}<button onclick={() => host.open({ package: app.package })}>{t('open')}</button>{/if}
 {:else if app.state === 'conflict'}
   <button onclick={() => (store.detail = app.id)}>{t('replace')}</button>
+{:else if app.state !== 'old' && app.locked}
+  <button onclick={() => store.get(app)}>{t('code_enter')}</button>
 {:else if app.state !== 'old'}
   <button class="go" onclick={() => store.get(app)}>{t(app.state)}</button>
 {/if}

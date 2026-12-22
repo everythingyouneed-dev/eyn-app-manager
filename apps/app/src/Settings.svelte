@@ -42,9 +42,11 @@
         </form>
       {/if}
     </section>
+    <button class="quiet" onclick={() => (store.asking = true)}>{t('code_have')}</button>
   </div>
 </div>
 
 <style>
+  .quiet { justify-self: center; background: none; color: var(--soft); font-size: 13px; font-weight: 400; opacity: .75; }
   .pick { display: flex; gap: 8px; } .pick button { flex: 1; padding-inline: 8px; }
 </style>

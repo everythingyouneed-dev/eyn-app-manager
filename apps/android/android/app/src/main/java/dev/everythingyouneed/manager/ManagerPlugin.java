@@ -43,8 +43,10 @@ public class ManagerPlugin extends Plugin {
     }
 
     @PluginMethod
-    public void info(PluginCall call) {
-        call.resolve(new JSObject().put("version", BuildConfig.VERSION_NAME).put("sdk", Build.VERSION.SDK_INT).put("token", Secrets.token(getContext())).put("notices", CheckService.enabled(getContext())));
+    public void info(PluginCall call) throws JSONException {
+        String grants = Secrets.get(getContext(), "grants");
+        call.resolve(new JSObject().put("version", BuildConfig.VERSION_NAME).put("sdk", Build.VERSION.SDK_INT).put("token", Secrets.token(getContext())).put("notices", CheckService.enabled(getContext()))
+            .put("grants", grants.isEmpty() ? new JSArray() : new JSArray(grants)));
     }
 
     /** {packages: [...]} → {apps: {pakket: {version, code, cert}}}; wat er niet staat, is niet geïnstalleerd. */
@@ -59,13 +61,13 @@ public class ManagerPlugin extends Plugin {
         call.resolve(new JSObject().put("apps", out));
     }
 
-    /** {package, url, sha256, size, token?} Haalt een APK op en controleert hem. Meldt de voortgang met 'progress'. */
+    /** {package, url, sha256, token?, key?} Haalt een APK op en controleert hem. Meldt de voortgang met 'progress'. */
     @PluginMethod
     public void download(PluginCall call) {
         String name = call.getString("package", "");
         pool.execute(() -> {
             try {
-                Packages.download(getContext(), name, call.getString("url", ""), call.getString("sha256", ""), call.getString("token"),
+                Packages.download(getContext(), name, call.getString("url", ""), call.getString("sha256", ""), call.getString("token"), call.getString("key"),
                     (p) -> emit("progress", new JSObject().put("package", name).put("p", p)));
                 call.resolve();
             } catch (Exception e) { call.reject(e.getMessage() == null ? e.toString() : e.getMessage()); }
@@ -119,6 +121,12 @@ public class ManagerPlugin extends Plugin {
     /** Alleen voor testers, zolang de catalogus nog privé is. */
     @PluginMethod
     public void setToken(PluginCall call) {
-        try { Secrets.setToken(getContext(), call.getString("token", "")); call.resolve(); } catch (Exception e) { call.reject(e.toString()); }
+        try { Secrets.set(getContext(), "token", call.getString("token", "")); call.resolve(); } catch (Exception e) { call.reject(e.toString()); }
+    }
+
+    /** {grants: [{app, grant}]} Toegang tot privé-apps, gekregen met een downloadcode. */
+    @PluginMethod
+    public void setGrants(PluginCall call) {
+        try { Secrets.set(getContext(), "grants", call.getArray("grants", new JSArray()).toString()); call.resolve(); } catch (Exception e) { call.reject(e.toString()); }
     }
 }

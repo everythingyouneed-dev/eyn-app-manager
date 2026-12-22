@@ -8,6 +8,7 @@ import android.content.pm.PackageInstaller;
 import android.content.pm.PackageManager;
 import android.content.pm.Signature;
 import android.os.Build;
+import android.util.Base64;
 import com.getcapacitor.JSObject;
 import java.io.File;
 import java.io.FileInputStream;
@@ -20,6 +21,10 @@ import java.net.URL;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.function.DoubleConsumer;
+import javax.crypto.Cipher;
+import javax.crypto.CipherInputStream;
+import javax.crypto.spec.IvParameterSpec;
+import javax.crypto.spec.SecretKeySpec;
 
 /** Apps bekijken, downloaden en installeren. */
 final class Packages {
@@ -49,14 +54,14 @@ final class Packages {
         return new File(c.getCacheDir(), name + ".apk");
     }
 
-    static void download(Context c, String name, String address, String sha256, String token, DoubleConsumer progress) throws Exception {
+    static void download(Context c, String name, String address, String sha256, String token, String key, DoubleConsumer progress) throws Exception {
         // Alleen uit de releases van de App Manager zelf.
         boolean open = address.startsWith("https://github.com/" + BuildConfig.REPO + "/releases/download/");
         if (!open && !address.startsWith("https://api.github.com/repos/" + BuildConfig.REPO + "/releases/assets/")) throw new IOException("url");
         File apk = file(c, name), part = new File(apk.getPath() + ".part");
         MessageDigest md = MessageDigest.getInstance("SHA-256");
         HttpURLConnection h = connect(address, open ? null : token);
-        try (InputStream in = h.getInputStream(); OutputStream out = new FileOutputStream(part)) {
+        try (InputStream in = key == null ? h.getInputStream() : decrypt(h.getInputStream(), key); OutputStream out = new FileOutputStream(part)) {
             long total = h.getContentLengthLong(), done = 0;
             int shown = 0;
             byte[] buf = new byte[1 << 16];
@@ -72,6 +77,15 @@ final class Packages {
         PackageInfo i = c.getPackageManager().getPackageArchiveInfo(part.getPath(), 0);
         if (i == null || !name.equals(i.packageName)) { part.delete(); throw new IOException("package"); }
         if (!part.renameTo(apk)) throw new IOException("rename");
+    }
+
+    /** Een privé-app staat versleuteld online: 16 bytes IV, dan AES-256-CTR (scripts/private.mjs). De checksum controleert het resultaat. */
+    private static InputStream decrypt(InputStream in, String key) throws Exception {
+        byte[] iv = new byte[16];
+        for (int n = 0, r; n < iv.length; n += r) if ((r = in.read(iv, n, iv.length - n)) < 0) throw new IOException("iv");
+        Cipher c = Cipher.getInstance("AES/CTR/NoPadding");
+        c.init(Cipher.DECRYPT_MODE, new SecretKeySpec(Base64.decode(key, Base64.DEFAULT), "AES"), new IvParameterSpec(iv));
+        return new CipherInputStream(in, c);
     }
 
     /** GitHub stuurt een download door naar een andere host. Het token gaat alleen naar api.github.com. */

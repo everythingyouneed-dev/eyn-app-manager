@@ -9,13 +9,13 @@ on:
     inputs:
       action:
         type: choice
-        options: [publish, reschedule, withdraw, force, unforce, hide, show]
+        options: [publish, reschedule, withdraw, force, unforce, private, unprivate, hide, show]
         default: publish
       app:
         type: choice
         options: [manager, phone-flows, discipline, listen-together]
       version:
-        description: Bijvoorbeeld 2.0.1 (niet nodig bij hide en show)
+        description: Bijvoorbeeld 2.0.1 (niet nodig bij private, unprivate, hide en show)
       from:
         description: Vanaf wanneer, bv. 2027-01-01T09:00:00+01:00. Leeg is nu.
       notes:
@@ -28,6 +28,7 @@ on:
 permissions:
   contents: write
   actions: read
+  id-token: write # bewijst aan everythingyouneed.dev dat dit deze workflow is (sleutels van privé-apps)
 
 concurrency: publish
 

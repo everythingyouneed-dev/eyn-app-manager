@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { checkApk, checkCert, checkVersion, find, force, publish, reschedule, Stop, when, withdraw } from './catalog.mjs';
+import { decrypt, encrypt } from './private.mjs';
 
 const real = JSON.parse(readFileSync(new URL('../catalog/catalog.json', import.meta.url), 'utf8'));
 const app = () => ({ id: 'x', name: 'X', package: 'a.b', cert: '', releases: [{ version: '1.0.0', code: 10000, from: 1 }] });
@@ -15,6 +16,8 @@ test('de catalogus klopt', () => {
     assert.ok(a.asset ? new RegExp(a.asset) : a.artifact, a.id);
     assert.ok(['eyn', 'flows', 'keep'].includes(a.sign));
     for (const l of ['nl', 'en', 'es', 'fr', 'pt']) assert.ok(a.text[l].short && a.text[l].long, `${a.id} ${l}`);
+    // Een privé-app heeft nergens een gewoon adres staan, een andere app overal.
+    for (const r of a.releases) assert.ok(a.private ? r.lock && !r.file.url : !r.lock && r.file.url.startsWith('https://'), `${a.id} ${r.version}`);
     assert.deepEqual(a.releases.map((r) => r.code), a.releases.map((r) => r.code).sort((x, y) => y - x));
   }
 });
@@ -38,6 +41,11 @@ test('online zetten, verschuiven en intrekken', () => {
   withdraw(a, '1.1.0'); assert.equal(a.releases.length, 1);
   assert.throws(() => withdraw(a, '1.1.0'), Stop);
   assert.throws(() => find({ apps: [] }, 'x'), Stop);
+});
+test('versleutelen', () => {
+  const apk = Buffer.from('PK een apk '.repeat(9999)), a = encrypt(apk), b = encrypt(apk);
+  assert.notEqual(a.key, b.key); assert.ok(!a.data.includes('een apk')); assert.equal(a.data.length, apk.length + 16);
+  assert.ok(decrypt(a.data, a.key).equals(apk)); assert.ok(!decrypt(a.data, b.key).equals(apk));
 });
 test('tijdstip en versie', () => {
   assert.equal(when('', 100), 100);

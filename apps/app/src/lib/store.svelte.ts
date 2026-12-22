@@ -1,22 +1,24 @@
-import { host, type Have, type Info } from './host';
+import { host, type Grant, type Have, type Info } from './host';
 import { LANG, t, type Lang } from './texts';
 
 export interface Release {
-  version: string; code: number; tag: string; from: number; published: number; notes: string; minSdk: number; forced?: boolean;
+  version: string; code: number; tag: string; from: number; published: number; notes: string; minSdk: number; forced?: boolean; lock?: string;
   file: { name: string; url: string; size: number; sha256: string };
 }
 interface Entry {
-  id: string; package: string; name: string; icon: string; web: string | null; hidden: boolean; cert: string;
+  id: string; package: string; name: string; icon: string; web: string | null; hidden: boolean; private?: boolean; cert: string;
   text: Record<Lang, { short: string; long: string }>; releases: Release[];
 }
 /** Wat er met een app kan. 'conflict': andere sleutel, dus eerst verwijderen. 'old': deze Android is te oud. */
 export type State = 'install' | 'update' | 'ok' | 'conflict' | 'old';
 export interface Job { step: 'waiting' | 'downloading' | 'installing'; p: number }
-export interface App extends Omit<Entry, 'text' | 'icon'> { icon: string; short: string; long: string; latest: Release; have?: Have; state: State; forced: boolean }
+export interface App extends Omit<Entry, 'text' | 'icon'> { icon: string; short: string; long: string; latest: Release; have?: Have; state: State; forced: boolean; locked: boolean }
 interface Prefs { theme: 'system' | 'light' | 'dark'; sort: 'name' | 'date'; stars: string[] }
 
 const REPO = 'klaasvm/eyn-app-manager';
 const RAW: string = import.meta.env.VITE_CATALOG ?? `https://raw.githubusercontent.com/${REPO}/main/catalog/`;
+/** Downloadcodes van privé-apps: appsApi in cloudflare/workers/multi-language.js van everythingyouneed. */
+const CODES: string = import.meta.env.VITE_CODES ?? 'https://everythingyouneed.dev/api/apps/';
 const SELF = 'dev.everythingyouneed.manager';
 
 function read<T>(key: string, fallback: T): T { try { return { ...fallback, ...JSON.parse(localStorage.getItem(key) ?? '{}') }; } catch { return fallback; } }
@@ -26,7 +28,7 @@ class Store {
   private icons = $state.raw<Record<string, string>>({});
   private have = $state.raw<Record<string, Have>>({});
   private now = $state(Date.now());
-  info = $state<Info>({ version: '', sdk: 0, token: '', notices: false });
+  info = $state<Info>({ version: '', sdk: 0, token: '', notices: false, grants: [] });
   jobs = $state<Record<string, Job>>({});
   prefs = $state<Prefs>(read<Prefs>('prefs', { theme: 'system', sort: 'name', stars: [] }));
   busy = $state(false);
@@ -34,21 +36,26 @@ class Store {
   toast = $state('');
   /** De app waarvan de details open staan. */
   detail = $state('');
+  /** Het venster voor een downloadcode staat open. */
+  asking = $state(false);
 
   apps = $derived.by<App[]>(() => this.entries.flatMap((e) => {
     const releases = e.releases.filter((r) => r.from <= this.now).sort((a, b) => b.code - a.code);
     const latest = releases.find((r) => r.minSdk <= this.info.sdk) ?? releases[0];
     if (e.hidden || !latest) return [];
     const have = this.have[e.package];
+    // Een privé-app zie je pas met een code, of als hij al op je gsm staat.
+    const locked = !!e.private && !this.info.grants.some((g) => g.app === e.id);
+    if (locked && !have) return [];
     const state: State = have && have.code >= latest.code ? 'ok' : latest.minSdk > this.info.sdk ? 'old' : !have ? 'install' : have.cert && e.cert && have.cert !== e.cert ? 'conflict' : 'update';
     // Ook als er na de verplichte versie nog een gewone kwam.
     const forced = state === 'update' && releases.some((r) => r.forced && r.code > have!.code && r.minSdk <= this.info.sdk);
-    return [{ ...e, ...e.text[LANG], releases, latest, have, state, forced, icon: this.icons[e.icon] ?? '' }];
+    return [{ ...e, ...e.text[LANG], releases, latest, have, state, forced, locked, icon: this.icons[e.icon] ?? '' }];
   }).sort((a, b) => Number(this.starred(b.id)) - Number(this.starred(a.id)) || Number(a.package === SELF) - Number(b.package === SELF)
     || (this.prefs.sort === 'date' ? b.latest.from - a.latest.from : a.name.localeCompare(b.name))));
   /** De App Manager zelf moet eerst bijgewerkt worden. */
   blocked = $derived(this.apps.find((a) => this.isSelf(a) && a.forced));
-  updates = $derived(this.apps.filter((a) => a.state === 'update'));
+  updates = $derived(this.apps.filter((a) => a.state === 'update' && !a.locked));
 
   isSelf(a: App): boolean { return a.package === SELF; }
   starred(id: string): boolean { return this.prefs.stars.includes(id); }
@@ -107,6 +114,7 @@ class Store {
       this.error = '';
       localStorage.setItem('catalog', JSON.stringify({ entries, icons }));
       await this.look();
+      await this.checkGrants();
     } catch (e) {
       this.error = /^40[134]$/.test((e as Error).message) ? 'closed' : 'offline';
     } finally { this.busy = false; }
@@ -115,6 +123,7 @@ class Store {
   /** Eén tegelijk downloaden; Android vraagt bij een nieuwe app zelf om bevestiging. */
   private queue: Promise<void> = Promise.resolve();
   get(a: App): void {
+    if (a.locked) { this.asking = true; return; }
     if (this.jobs[a.package]) return;
     this.jobs[a.package] = { step: 'waiting', p: 0 };
     this.queue = this.queue.then(() => this.fetch(a));
@@ -124,13 +133,45 @@ class Store {
     if (!job) return;
     try {
       job.step = 'downloading';
-      await host.download({ package: a.package, sha256: a.latest.file.sha256, ...(this.info.token ? { url: await this.asset(a.latest), token: this.info.token } : { url: a.latest.file.url }) });
+      await host.download({ package: a.package, sha256: a.latest.file.sha256, ...(a.private ? await this.key(a) : this.info.token ? { url: await this.asset(a.latest), token: this.info.token } : { url: a.latest.file.url }) });
       job.step = 'installing';
       if ((await host.install({ package: a.package })).state === 'permission') { delete this.jobs[a.package]; this.say(t('allow')); }
     } catch (e) {
       delete this.jobs[a.package];
       this.say(t('failed', { e: (e as Error).message }));
     }
+  }
+  private async codes(what: string, body: object): Promise<{ status: number; data: { app?: string; grant?: string; apps?: string[]; url?: string; key?: string } }> {
+    const r = await fetch(CODES + what, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(15_000) });
+    return { status: r.status, data: await r.json().catch(() => ({})) };
+  }
+  private async setGrants(grants: Grant[]): Promise<void> { this.info.grants = grants; await host.setGrants({ grants: $state.snapshot(grants) }); }
+  /** Adres en sleutel van het versleutelde bestand. */
+  private async key(a: App): Promise<{ url: string; key: string }> {
+    const { status, data } = await this.codes('file', { grant: this.info.grants.find((g) => g.app === a.id)?.grant, tag: a.latest.tag });
+    if (status === 403) { await this.setGrants(this.info.grants.filter((g) => g.app !== a.id)); throw new Error(t('code_gone')); }
+    if (!data.url || !data.key) throw new Error(`HTTP ${status}`);
+    return { url: data.url, key: data.key };
+  }
+  /** Is een code verwijderd, dan verdwijnt de toegang. Zonder verbinding blijft alles zoals het was. */
+  private async checkGrants(): Promise<void> {
+    if (!this.info.grants.length) return;
+    const { data } = await this.codes('check', { grants: this.info.grants.map((g) => g.grant) }).catch(() => ({ data: { apps: undefined } }));
+    const left = this.info.grants.filter((g) => data.apps?.includes(g.app));
+    if (data.apps && left.length !== this.info.grants.length) await this.setGrants(left);
+  }
+  /** Geeft een foutmelding terug, of niets als het gelukt is. */
+  async unlock(code: string): Promise<string> {
+    try {
+      const { status, data } = await this.codes('unlock', { code, grants: this.info.grants.map((g) => g.grant) });
+      if (!data.app) return t(status === 404 ? 'code_unknown' : status === 410 ? 'code_full' : status === 429 ? 'code_wait' : 'code_failed');
+      if (data.grant) await this.setGrants([...this.info.grants.filter((g) => g.app !== data.app), { app: data.app, grant: data.grant }]);
+      this.asking = false;
+      if (!this.apps.some((a) => a.id === data.app)) await this.refresh();
+      const app = this.apps.find((a) => a.id === data.app);
+      if (app) { this.detail = app.id; this.say(t('code_ok', { name: app.name })); } else this.say(t('code_later'));
+      return '';
+    } catch { return t('code_failed'); }
   }
   private async asset(r: Release): Promise<string> {
     const res = await fetch(`https://api.github.com/repos/${REPO}/releases/tags/${r.tag}`, { headers: { Authorization: `Bearer ${this.info.token}` } });
