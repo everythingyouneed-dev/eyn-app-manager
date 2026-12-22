@@ -12,7 +12,7 @@ import { execFileSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdtempSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { checkApk, checkCert, checkVersion, find, force, publish, reschedule, Stop, when, withdraw } from './catalog.mjs';
+import { checkApk, checkCert, checkVersion, find, force, movePackage, publish, reschedule, Stop, when, withdraw } from './catalog.mjs';
 import { blindName, encrypt, tell } from './private.mjs';
 
 const { ACTION, APP, VERSION = '', FROM = '', NOTES = '', FORCED = '', GITHUB_REPOSITORY, GH_TOKEN, SOURCE_TOKEN, SIGNING_KEY, KEY_PASSWORD, KEY_ALIAS, ANDROID_HOME, GITHUB_STEP_SUMMARY } = process.env;
@@ -88,6 +88,10 @@ async function lock(app, tag, apk, dir) {
   }
   return at;
 }
+/** Haalt de bestanden van een versie weg die niet meer in de catalogus staat. */
+async function offline(r) {
+  if (r.lock) { unlock(r); await tell('forget', { tag: r.tag }); } else gh('release', 'edit', r.tag, '--draft');
+}
 const unlock = (r) => gh('release', 'delete', r.lock, '--yes', '--cleanup-tag');
 
 /** Alle versies van een app achter een code. De gewone releases worden concepten: die ziet alleen de eigenaar. */
@@ -123,6 +127,7 @@ async function online(app, version) {
   let apk = fetchApk(app, version, dir);
   const info = inspect(tool, apk);
   checkApk(app, version, info);
+  if (info.package !== app.package && when(FROM) > Date.now() + 60_000) throw new Stop(`${app.name} ${version} has a new app address. That version cannot be planned: the earlier versions go away at once.`);
   if (app.sign !== 'keep') apk = sign(tool, apk, work);
   const cert = certOf(tool, apk);
   if (app.sign === 'keep' && cert.debug) throw new Stop('This APK has a temporary test key. Sign it in its own repo first.');
@@ -141,10 +146,12 @@ async function online(app, version) {
   const at = app.private ? await lock(app, tag, file, work) : '';
 
   app.cert = cert.sha;
+  const before = movePackage(app, info.package);
   publish(app, {
     version, code: info.code, tag, from, published: Date.now(), notes: NOTES.trim(), minSdk: info.minSdk, ...(FORCED === 'true' && { forced: true }), ...(at && { lock: at }),
     file: { name, url: at ? '' : publicUrl(tag, name), size: statSync(file).size, sha256: createHash('sha256').update(data).digest('hex') },
   });
+  for (const r of before) await offline(r);
   return from > Date.now() ? `${app.name} ${version} goes online at ${new Date(from).toISOString()}.` : `${app.name} ${version} is online.`;
 }
 
@@ -164,7 +171,7 @@ try {
     else if (ACTION === 'reschedule') { reschedule(app, version, when(FROM)); done = `${app.name} ${version} has been rescheduled.`; }
     else if (ACTION === 'withdraw') {
       const r = withdraw(app, version);
-      if (r.lock) { unlock(r); await tell('forget', { tag: r.tag }); } else gh('release', 'edit', r.tag, '--draft');
+      await offline(r);
       done = `${app.name} ${version} has been withdrawn.`;
     }
     else if (ACTION === 'force' || ACTION === 'unforce') { force(app, version, ACTION === 'force'); done = `${app.name} ${version} is ${ACTION === 'force' ? 'now required' : 'no longer required'}.`; }

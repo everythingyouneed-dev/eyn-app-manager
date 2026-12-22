@@ -187,7 +187,7 @@
           "minSdk": 26,
           "file": {
             "name": "Phone-Flows-2.0.3.apk",
-            "url": "https://github.com/klaasvm/eyn-app-manager/releases/download/phone-flows-v2.0.3/Phone-Flows-2.0.3.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/phone-flows-v2.0.3/Phone-Flows-2.0.3.apk",
             "size": 4641037,
             "sha256": "22e50a895afd5ee3f4c2041d5175f2dfe0fffad9a2daa7b3413e4d7e9a9114b7"
           }
@@ -202,7 +202,7 @@
           "minSdk": 26,
           "file": {
             "name": "Phone-Flows-2.0.2.apk",
-            "url": "https://github.com/klaasvm/eyn-app-manager/releases/download/phone-flows-v2.0.2/Phone-Flows-2.0.2.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/phone-flows-v2.0.2/Phone-Flows-2.0.2.apk",
             "size": 4657421,
             "sha256": "5505e891da171b544332cccd83a1270093f5d01eb1f5672c4d77276ac8d49a1a"
           }
@@ -212,6 +212,7 @@
     {
       "id": "discipline",
       "package": "io.github.klaasvm.discipline",
+      "nextPackage": "dev.everythingyouneed.discipline",
       "name": "Discipline",
       "repo": "everythingyouneed-dev/discipline",
       "asset": "^Discipline-.+\\.apk$",
@@ -297,6 +298,7 @@
     {
       "id": "listen-together",
       "package": "io.github.klaasvm.listentogether",
+      "nextPackage": "dev.everythingyouneed.listentogether",
       "name": "Listen Together",
       "repo": "everythingyouneed-dev/listen-together",
       "artifact": "Listen-Together-{version}-android",
@@ -338,7 +340,7 @@
           "minSdk": 26,
           "file": {
             "name": "Listen-Together-0.1.4.apk",
-            "url": "https://github.com/klaasvm/eyn-app-manager/releases/download/listen-together-v0.1.4/Listen-Together-0.1.4.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/listen-together-v0.1.4/Listen-Together-0.1.4.apk",
             "size": 1321619,
             "sha256": "72ac7c860c22698499803cfe8373dcfd83df4ea2d90d5067a30e09ea00bac73c"
           }
@@ -353,7 +355,7 @@
           "minSdk": 26,
           "file": {
             "name": "Listen-Together-0.1.3.apk",
-            "url": "https://github.com/klaasvm/eyn-app-manager/releases/download/listen-together-v0.1.3/Listen-Together-0.1.3.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/listen-together-v0.1.3/Listen-Together-0.1.3.apk",
             "size": 1324395,
             "sha256": "4cb033c797ab08f99513b021f4dd7b1c9ed535b7aec90f88e15ec2245fe467b8"
           }

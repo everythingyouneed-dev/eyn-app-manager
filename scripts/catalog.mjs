@@ -23,7 +23,7 @@ export function when(text, now = Date.now()) {
 
 /** Controleert wat er in de APK zit, voor hij online mag. */
 export function checkApk(app, version, apk) {
-  if (apk.package !== app.package) stop(`This is ${apk.package}, not ${app.package}.`);
+  if (apk.package !== app.package && apk.package !== app.nextPackage) stop(`This is ${apk.package}, not ${app.nextPackage ?? app.package}.`);
   if (apk.version !== version) stop(`The APK says version ${apk.version}, not ${version}.`);
   if (app.releases.some((r) => r.version === version)) stop(`${app.name} ${version} is already online.`);
   const highest = Math.max(0, ...app.releases.map((r) => r.code));
@@ -33,6 +33,17 @@ export function checkApk(app, version, apk) {
 /** Android weigert een update met een andere sleutel. Dus: altijd dezelfde als de vorige keer. */
 export function checkCert(app, cert) {
   if (app.cert && app.cert !== cert) stop(`${app.name} is signed with another key (${cert.slice(0, 8)}) than the earlier versions (${app.cert.slice(0, 8)}). People who have the app could not update.`);
+}
+
+/** De eerste versie met een nieuw app-adres (nextPackage in de catalogus). Android ziet dat als een andere app, dus de
+ * versies met het oude adres gaan weg. Geeft die terug. */
+export function movePackage(app, name) {
+  if (name === app.package) return [];
+  const old = app.releases;
+  app.package = name;
+  delete app.nextPackage;
+  app.releases = [];
+  return old;
 }
 
 export function publish(app, r) {

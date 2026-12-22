@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { checkApk, checkCert, checkVersion, find, force, publish, reschedule, Stop, when, withdraw } from './catalog.mjs';
+import { checkApk, checkCert, checkVersion, find, force, movePackage, publish, reschedule, Stop, when, withdraw } from './catalog.mjs';
 import { decrypt, encrypt } from './private.mjs';
 
 const real = JSON.parse(readFileSync(new URL('../catalog/catalog.json', import.meta.url), 'utf8'));
@@ -25,6 +25,16 @@ test('alleen een juiste APK mag online', () => {
   checkApk(app(), '1.1.0', apk());
   for (const bad of [{ package: 'c.d' }, { version: '1.0.9' }, { code: 10000 }]) assert.throws(() => checkApk(app(), '1.1.0', apk(bad)), Stop);
   assert.throws(() => checkApk(app(), '1.0.0', apk({ version: '1.0.0' })), /already online/);
+});
+test('een nieuw app-adres vervangt de oude versies', () => {
+  const a = { ...app(), nextPackage: 'c.d' };
+  checkApk(a, '1.1.0', apk());
+  checkApk(a, '1.1.0', apk({ package: 'c.d' }));
+  assert.throws(() => checkApk(a, '1.1.0', apk({ package: 'e.f' })), /not c\.d/);
+  assert.deepEqual(movePackage(a, 'a.b'), []);
+  assert.deepEqual(movePackage(a, 'c.d').map((r) => r.version), ['1.0.0']);
+  publish(a, { version: '1.1.0', code: 10100, from: 1 });
+  assert.equal(a.package, 'c.d'); assert.equal(a.releases.length, 1); assert.ok(!('nextPackage' in a));
 });
 test('de sleutel blijft dezelfde', () => {
   checkCert(app(), 'aa'); checkCert({ ...app(), cert: 'aa' }, 'aa');
