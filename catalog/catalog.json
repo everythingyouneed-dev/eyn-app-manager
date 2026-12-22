@@ -228,6 +228,22 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.1.4",
+          "code": 104,
+          "tag": "discipline-v0.1.4",
+          "from": 1797964178223,
+          "published": 1797964186161,
+          "notes": "Text no longer scrolls under the clock.",
+          "minSdk": 26,
+          "lock": "p-cd6673abb506",
+          "file": {
+            "name": "Discipline-0.1.4.apk",
+            "url": "",
+            "size": 12127212,
+            "sha256": "4daa6d8cce8f7357210de8e608a49ad9ade6d2204a19924533ff0c1068069761"
+          }
+        },
+        {
           "version": "0.1.3",
           "code": 103,
           "tag": "discipline-v0.1.3",
