@@ -3,7 +3,7 @@
 # Overschrijft nooit een sleutel die er al is. Uitleg: docs/publiceren.md.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-HUB=everythingyouneed-dev/eyn-app-manager SITE=klaasvm/everythingyouneed KEY=eyn-sleutel.p12
+HUB=everythingyouneed-dev/eyn-app-manager SITE=everythingyouneed-dev/everythingyouneed KEY=eyn-sleutel.p12
 
 echo "1/3  Inloggen bij GitHub. Volg de link en vul de code in die hieronder komt."
 unset GITHUB_TOKEN GH_TOKEN # het token van een Codespace mag geen geheimen instellen
