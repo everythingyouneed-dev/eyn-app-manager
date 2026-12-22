@@ -13,7 +13,7 @@ test('de catalogus klopt', () => {
   for (const a of real.apps) {
     assert.ok(existsSync(new URL(`../catalog/${a.icon}`, import.meta.url)), a.icon);
     assert.ok(a.asset ? new RegExp(a.asset) : a.artifact, a.id);
-    assert.ok(['eyn', 'keep'].includes(a.sign));
+    assert.ok(['eyn', 'flows', 'keep'].includes(a.sign));
     for (const l of ['nl', 'en', 'es', 'fr', 'pt']) assert.ok(a.text[l].short && a.text[l].long, `${a.id} ${l}`);
     assert.deepEqual(a.releases.map((r) => r.code), a.releases.map((r) => r.code).sort((x, y) => y - x));
   }

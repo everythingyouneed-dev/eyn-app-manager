@@ -19,13 +19,20 @@ Een geplande versie toont de App Manager pas vanaf haar tijdstip. De release sta
 
 ## Eenmalig instellen
 
-Onder *Settings, Secrets and variables, Actions*:
+Open een Codespace van deze repo (kan op je gsm) en voer dit uit:
+
+```sh
+bash scripts/geheimen.sh
+```
+
+Het script maakt de sleutel, vraagt het token en zet de geheimen op GitHub. **Bewaar `eyn-sleutel.p12` daarna op een veilige plek**: raakt die kwijt, dan kan niemand onze apps nog bijwerken.
 
 | Geheim | Wat |
 | --- | --- |
+| `SIGNING_KEY` | De sleutel van de App Manager, Discipline en EYN Admin, als base64. Staat ook in `everythingyouneed`. |
 | `SOURCE_TOKEN` | Fine-grained token met **Contents: read** op `phone-flows` en `discipline`. Zo mag deze repo hun releases lezen. |
-| `SIGNING_KEY` | De sleutel `~/eyn-release.jks` als base64: `base64 -w0 ~/eyn-release.jks`. Phone Flows 1.0 is ermee ondertekend; met een andere sleutel kunnen gebruikers niet bijwerken, dus *Publish* weigert die. |
-| `KEY_PASSWORD`, `KEY_ALIAS` | Alleen als je het wachtwoord of de alias van de sleutel verandert. |
+| `PHONE_FLOWS_KEY` | De oudere sleutel van Phone Flows: `base64 -w0 ~/eyn-release.jks`. Versie 1.0 is ermee ondertekend; met een andere sleutel kunnen gebruikers niet bijwerken, dus *Publish* weigert die. |
+| `KEY_PASSWORD`, `KEY_ALIAS` | Alleen als je het wachtwoord of de alias van `SIGNING_KEY` verandert. |
 
 Listen Together houdt zijn eigen sleutel (`"sign": "keep"`) en staat in een openbare repo: daarvoor is geen van beide nodig.
 
