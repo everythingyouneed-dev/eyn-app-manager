@@ -162,6 +162,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "2.0.3",
+          "code": 20003,
+          "tag": "phone-flows-v2.0.3",
+          "from": 1797956651748,
+          "published": 1797956656795,
+          "notes": "The app is now in English only. Text no longer scrolls under the clock.",
+          "minSdk": 26,
+          "file": {
+            "name": "Phone-Flows-2.0.3.apk",
+            "url": "https://github.com/klaasvm/eyn-app-manager/releases/download/phone-flows-v2.0.3/Phone-Flows-2.0.3.apk",
+            "size": 4641037,
+            "sha256": "22e50a895afd5ee3f4c2041d5175f2dfe0fffad9a2daa7b3413e4d7e9a9114b7"
+          }
+        },
+        {
           "version": "2.0.2",
           "code": 20002,
           "tag": "phone-flows-v2.0.2",
