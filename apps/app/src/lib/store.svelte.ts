@@ -16,7 +16,7 @@ export interface Job { step: 'waiting' | 'downloading' | 'installing'; p: number
 export interface App extends Omit<Entry, 'text' | 'icon'> { icon: string; short: string; long: string; latest: Release; have?: Have; state: State; forced: boolean; locked: boolean }
 interface Prefs { theme: 'system' | 'light' | 'dark'; sort: 'name' | 'date'; stars: string[] }
 
-const RAW: string = import.meta.env.VITE_CATALOG ?? 'https://raw.githubusercontent.com/klaasvm/eyn-app-manager/main/catalog/';
+const RAW: string = import.meta.env.VITE_CATALOG ?? 'https://raw.githubusercontent.com/everythingyouneed-dev/eyn-app-manager/main/catalog/';
 /** Downloadcodes van privé-apps: appsApi in cloudflare/workers/multi-language.js van everythingyouneed. */
 const CODES: string = import.meta.env.VITE_CODES ?? 'https://everythingyouneed.dev/api/apps/';
 const SELF = 'dev.everythingyouneed.manager';

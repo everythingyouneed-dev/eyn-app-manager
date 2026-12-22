@@ -72,7 +72,9 @@ function sign(tool, apk, dir) {
   return out;
 }
 
-const publicUrl = (tag, name) => `https://github.com/${GITHUB_REPOSITORY}/releases/download/${tag}/${name}`;
+/* App Managers tot en met 1.3.0 aanvaarden alleen het adres van voor de verhuizing. Ze moeten eerst zichzelf bijwerken, dus de
+ * App Manager zelf houdt dat adres. GitHub stuurt het door, zolang er geen nieuwe repo klaasvm/eyn-app-manager komt. */
+const publicUrl = (tag, name) => `https://github.com/${tag.startsWith('manager-v') ? 'klaasvm/eyn-app-manager' : GITHUB_REPOSITORY}/releases/download/${tag}/${name}`;
 
 /** Zet een versleutelde kopie van de APK online en meldt de sleutel. Geeft de naam van die release terug. */
 async function lock(app, tag, apk, dir) {

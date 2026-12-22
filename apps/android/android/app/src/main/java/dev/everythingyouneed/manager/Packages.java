@@ -55,8 +55,9 @@ final class Packages {
     }
 
     static void download(Context c, String name, String address, String sha256, String key, DoubleConsumer progress) throws Exception {
-        // Alleen uit de releases van de App Manager zelf.
-        if (!address.startsWith("https://github.com/" + BuildConfig.REPO + "/releases/download/")) throw new IOException("url");
+        // Alleen uit de releases van de App Manager zelf. Bestanden van voor de verhuizing staan er nog met de oude eigenaar.
+        if (!address.startsWith("https://github.com/" + BuildConfig.REPO + "/releases/download/")
+            && !address.startsWith("https://github.com/klaasvm/eyn-app-manager/releases/download/")) throw new IOException("url");
         File apk = file(c, name), part = new File(apk.getPath() + ".part");
         MessageDigest md = MessageDigest.getInstance("SHA-256");
         HttpURLConnection h = connect(address);
