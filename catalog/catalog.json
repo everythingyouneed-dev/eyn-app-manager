@@ -137,6 +137,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.1.3",
+          "code": 103,
+          "tag": "discipline-v0.1.3",
+          "from": 1797947033937,
+          "published": 1797947038623,
+          "notes": "New versions now come through the EYN App Manager.",
+          "minSdk": 26,
+          "file": {
+            "name": "Discipline-0.1.3.apk",
+            "url": "https://github.com/klaasvm/eyn-app-manager/releases/download/discipline-v0.1.3/Discipline-0.1.3.apk",
+            "size": 12127212,
+            "sha256": "a83b1177196c18742bd6648c25c824054917eab5434840a85fdce521a865bffb"
+          }
+        },
+        {
           "version": "0.1.2",
           "code": 102,
           "tag": "discipline-v0.1.2",
