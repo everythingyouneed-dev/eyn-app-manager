@@ -1,0 +1,59 @@
+name: Publish
+run-name: ${{ inputs.action }} ${{ inputs.app }} ${{ inputs.version }}
+
+# Zet een versie uit een (privé) repo in de App Manager. Gestart vanuit EYN App Manager Admin, of hier met de hand.
+# Uitleg en de twee geheimen die nodig zijn: docs/publiceren.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        type: choice
+        options: [publish, reschedule, withdraw, hide, show]
+        default: publish
+      app:
+        type: choice
+        options: [manager, phone-flows, discipline, listen-together]
+      version:
+        description: Bijvoorbeeld 2.0.1 (niet nodig bij hide en show)
+      from:
+        description: Vanaf wanneer, bv. 2027-01-01T09:00:00+01:00. Leeg is nu.
+      notes:
+        description: Wat is er nieuw?
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency: publish
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: node --test scripts/catalog.test.mjs
+      - run: node scripts/publish.mjs
+        env:
+          ACTION: ${{ inputs.action }}
+          APP: ${{ inputs.app }}
+          VERSION: ${{ inputs.version }}
+          FROM: ${{ inputs.from }}
+          NOTES: ${{ inputs.notes }}
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_TOKEN: ${{ secrets.SOURCE_TOKEN }}
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      - name: Catalogus bewaren
+        env:
+          MESSAGE: "${{ inputs.action }}: ${{ inputs.app }} ${{ inputs.version }}"
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "$MESSAGE" catalog/catalog.json
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main

@@ -1,0 +1,145 @@
+{
+  "format": 1,
+  "apps": [
+    {
+      "id": "manager",
+      "package": "dev.everythingyouneed.manager",
+      "name": "EYN App Manager",
+      "repo": "klaasvm/eyn-app-manager",
+      "artifact": "EYN-App-Manager-{version}",
+      "sign": "eyn",
+      "icon": "icons/manager.svg",
+      "web": "https://everythingyouneed.dev/app/",
+      "text": {
+        "nl": {
+          "short": "Installeer en update alle apps van EverythingYouNeed.",
+          "long": "Deze app zelf. Hij haalt de lijst met apps op, installeert ze en houdt ze bij. Geen account, geen advertenties, geen tracking."
+        },
+        "en": {
+          "short": "Install and update every EverythingYouNeed app.",
+          "long": "This app itself. It fetches the list of apps, installs them and keeps them up to date. No account, no ads, no tracking."
+        },
+        "es": {
+          "short": "Instala y actualiza todas las apps de EverythingYouNeed.",
+          "long": "Esta misma app. Descarga la lista de apps, las instala y las mantiene al día. Sin cuenta, sin anuncios y sin rastreo."
+        },
+        "fr": {
+          "short": "Installe et met à jour toutes les applis EverythingYouNeed.",
+          "long": "Cette appli elle-même. Elle récupère la liste des applis, les installe et les tient à jour. Sans compte, sans pub, sans pistage."
+        },
+        "pt": {
+          "short": "Instale e atualize todos os apps do EverythingYouNeed.",
+          "long": "Este próprio app. Ele busca a lista de apps, instala e mantém tudo atualizado. Sem conta, sem anúncios, sem rastreamento."
+        }
+      },
+      "hidden": false,
+      "cert": "",
+      "releases": []
+    },
+    {
+      "id": "phone-flows",
+      "package": "dev.everythingyouneed.app",
+      "name": "Phone Flows",
+      "repo": "klaasvm/phone-flows",
+      "asset": "^Phone-Flows-.+\\.apk$",
+      "sign": "eyn",
+      "icon": "icons/phone-flows.svg",
+      "web": "https://everythingyouneed.dev/tools/phone-flows/",
+      "text": {
+        "nl": {
+          "short": "Automatiseer je gsm met blokken die je in je browser bouwt.",
+          "long": "Bouw een flow op everythingyouneed.dev, verbind je gsm met een code of QR en laat hem lopen: op een uur, bij het opladen, op je wifi, op een plek of bij het openen van een app. Alles draait op je gsm."
+        },
+        "en": {
+          "short": "Automate your phone with blocks you build in the browser.",
+          "long": "Build a flow on everythingyouneed.dev, link your phone with a code or QR and let it run: at a set time, while charging, on your Wi-Fi, at a place or when an app opens. Everything runs on your phone."
+        },
+        "es": {
+          "short": "Automatiza tu móvil con bloques que creas en el navegador.",
+          "long": "Crea un flujo en everythingyouneed.dev, conecta tu móvil con un código o QR y ponlo en marcha: a una hora, al cargar, en tu wifi, en un lugar o al abrir una app. Todo se ejecuta en tu móvil."
+        },
+        "fr": {
+          "short": "Automatise ton téléphone avec des blocs créés dans le navigateur.",
+          "long": "Crée un flux sur everythingyouneed.dev, relie ton téléphone avec un code ou un QR et laisse-le tourner : à une heure précise, en charge, sur ton wifi, à un endroit ou à l'ouverture d'une appli. Tout se passe sur ton téléphone."
+        },
+        "pt": {
+          "short": "Automatize seu celular com blocos criados no navegador.",
+          "long": "Crie um fluxo no everythingyouneed.dev, conecte o celular com um código ou QR e deixe rodar: em um horário, ao carregar, no seu Wi-Fi, em um lugar ou ao abrir um app. Tudo roda no seu celular."
+        }
+      },
+      "hidden": false,
+      "cert": "",
+      "releases": []
+    },
+    {
+      "id": "discipline",
+      "package": "io.github.klaasvm.discipline",
+      "name": "Discipline",
+      "repo": "klaasvm/discipline",
+      "asset": "^Discipline-.+\\.apk$",
+      "sign": "eyn",
+      "icon": "icons/discipline.svg",
+      "web": null,
+      "text": {
+        "nl": {
+          "short": "De push-up-uitdaging: elke dag één meer.",
+          "long": "Dag 1 is 1 push-up, dag 365 zijn er 365. De camera telt mee en let op je houding, je vrienden kunnen je redden als je een dag mist, en je dagboek blijft op je gsm. De app is in het Engels."
+        },
+        "en": {
+          "short": "The push-up challenge: one more every day.",
+          "long": "Day 1 is 1 push-up, day 365 is 365. The camera counts and checks your form, your friends can save your streak when you miss a day, and your journal stays on your phone."
+        },
+        "es": {
+          "short": "El reto de flexiones: una más cada día.",
+          "long": "El día 1 haces 1 flexión y el día 365 haces 365. La cámara cuenta y vigila tu postura, tus amigos pueden salvar tu racha si fallas un día y tu diario se queda en el móvil. La app está en inglés."
+        },
+        "fr": {
+          "short": "Le défi des pompes : une de plus chaque jour.",
+          "long": "Jour 1 : 1 pompe, jour 365 : 365. La caméra compte et surveille ta posture, tes amis peuvent sauver ta série si tu rates un jour, et ton journal reste sur ton téléphone. L'appli est en anglais."
+        },
+        "pt": {
+          "short": "O desafio de flexões: uma a mais por dia.",
+          "long": "No dia 1 é 1 flexão, no dia 365 são 365. A câmera conta e confere sua postura, seus amigos podem salvar sua sequência se você faltar um dia, e seu diário fica no celular. O app está em inglês."
+        }
+      },
+      "hidden": false,
+      "cert": "",
+      "releases": []
+    },
+    {
+      "id": "listen-together",
+      "package": "io.github.klaasvm.listentogether",
+      "name": "Listen Together",
+      "repo": "klaasvm/listen-together",
+      "asset": "^Listen-Together-.+-android\\.apk$",
+      "sign": "keep",
+      "icon": "icons/listen-together.svg",
+      "web": "https://klaasvm.github.io/listen-together/",
+      "text": {
+        "nl": {
+          "short": "Luister samen naar muziek, op Spotify en YouTube Music tegelijk.",
+          "long": "Start een jam, deel de link en iedereen hoort hetzelfde moment van hetzelfde nummer. De ene op Spotify, de andere op YouTube Music. Rechtstreeks tussen jullie toestellen, zonder account."
+        },
+        "en": {
+          "short": "Listen to music together, across Spotify and YouTube Music.",
+          "long": "Start a jam, share the link and everyone hears the same moment of the same song. One on Spotify, another on YouTube Music. Directly between your devices, without an account."
+        },
+        "es": {
+          "short": "Escuchad música juntos, en Spotify y YouTube Music a la vez.",
+          "long": "Empieza una jam, comparte el enlace y todos oís el mismo momento de la misma canción. Uno en Spotify, otro en YouTube Music. Directamente entre vuestros dispositivos, sin cuenta."
+        },
+        "fr": {
+          "short": "Écoutez de la musique ensemble, sur Spotify et YouTube Music.",
+          "long": "Lance une jam, partage le lien et tout le monde entend le même moment du même morceau. L'un sur Spotify, l'autre sur YouTube Music. Directement entre vos appareils, sans compte."
+        },
+        "pt": {
+          "short": "Ouçam música juntos, no Spotify e no YouTube Music.",
+          "long": "Comece uma jam, compartilhe o link e todos ouvem o mesmo momento da mesma música. Um no Spotify, outro no YouTube Music. Direto entre os aparelhos, sem conta."
+        }
+      },
+      "hidden": false,
+      "cert": "",
+      "releases": []
+    }
+  ]
+}
