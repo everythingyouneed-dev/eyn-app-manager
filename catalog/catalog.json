@@ -119,8 +119,24 @@
         }
       },
       "hidden": false,
-      "cert": "",
-      "releases": []
+      "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
+      "releases": [
+        {
+          "version": "0.1.2",
+          "code": 102,
+          "tag": "discipline-v0.1.2",
+          "from": 1797943411881,
+          "published": 1797943415938,
+          "notes": "",
+          "minSdk": 26,
+          "file": {
+            "name": "Discipline-0.1.2.apk",
+            "url": "https://github.com/klaasvm/eyn-app-manager/releases/download/discipline-v0.1.2/Discipline-0.1.2.apk",
+            "size": 12131308,
+            "sha256": "c1404a0ee4eea73ef6894412265ba60235cca5d6dbcdd08eb9a2170e1dbe29df"
+          }
+        }
+      ]
     },
     {
       "id": "listen-together",
