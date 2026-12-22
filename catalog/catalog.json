@@ -163,7 +163,7 @@
           "long": "No dia 1 é 1 flexão, no dia 365 são 365. A câmera conta e confere sua postura, seus amigos podem salvar sua sequência se você faltar um dia, e seu diário fica no celular. O app está em inglês."
         }
       },
-      "hidden": true,
+      "hidden": false,
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
