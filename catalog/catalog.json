@@ -364,6 +364,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.2.1",
+          "code": 201,
+          "tag": "pass-v0.2.1",
+          "from": 1798018990406,
+          "published": 1798018994000,
+          "notes": "Choose your own unique @name. Connect GitHub once: tools on the website then ask your Pass, and you say yes or no on your phone. And a better themed icon.",
+          "minSdk": 26,
+          "file": {
+            "name": "EYN-Pass-0.2.1.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/pass-v0.2.1/EYN-Pass-0.2.1.apk",
+            "size": 4318681,
+            "sha256": "1f2a665ee9ecf5d7878520d512e8c0c981d3a72f29afbcd0516ee652b6f61e98"
+          }
+        },
+        {
           "version": "0.1.1",
           "code": 101,
           "tag": "pass-v0.1.1",
