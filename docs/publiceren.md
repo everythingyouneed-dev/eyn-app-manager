@@ -48,8 +48,8 @@ Het script maakt de sleutel, vraagt het token en zet de geheimen op GitHub. **Be
 
 | Geheim | Wat |
 | --- | --- |
-| `SIGNING_KEY` | De sleutel van de App Manager, EYN Pass, Phone Flows, Discipline en EYN Admin, als base64. Staat ook in `website`. |
-| `SOURCE_TOKEN` | Fine-grained token met **Contents: read** op `phone-flows`, `discipline` en `eyn-pass`. Zo mag deze repo hun releases lezen. |
+| `SIGNING_KEY` | De sleutel van de App Manager, EYN Pass, Phone Flows, Discipline, File Drop en EYN Admin, als base64. Staat ook in `website`. |
+| `SOURCE_TOKEN` | Fine-grained token met **Contents: read** op `phone-flows`, `discipline`, `eyn-pass` en `file-drop`. Zo mag deze repo hun releases lezen. |
 | `KEY_PASSWORD`, `KEY_ALIAS` | Alleen als je het wachtwoord of de alias van `SIGNING_KEY` verandert. |
 
 Listen Together houdt zijn eigen sleutel (`"sign": "keep"`) en staat in een openbare repo: daarvoor is niets hiervan nodig.

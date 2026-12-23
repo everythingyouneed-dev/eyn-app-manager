@@ -470,6 +470,41 @@
           }
         }
       ]
+    },
+    {
+      "id": "file-drop",
+      "package": "dev.everythingyouneed.filedrop",
+      "name": "File Drop",
+      "repo": "everythingyouneed-dev/file-drop",
+      "asset": "^File-Drop-.+\\.apk$",
+      "sign": "eyn",
+      "icon": "icons/file-drop.svg",
+      "web": "https://everythingyouneed.dev/tools/share/",
+      "text": {
+        "nl": {
+          "short": "Bestanden verkleinen, versturen en ontvangen.",
+          "long": "Gooi je bestanden erin, maak foto's kleiner en stuur alles rechtstreeks naar een computer of een andere gsm, met een code of een QR. De ander heeft geen app nodig. Maakt en leest ook QR-codes. De app is in het Engels."
+        },
+        "en": {
+          "short": "Shrink, send and receive your files.",
+          "long": "Drop your files in, make photos smaller and send everything straight to a computer or another phone, with a code or a QR code. The other side needs no app. Also makes and reads QR codes."
+        },
+        "es": {
+          "short": "Reduce, envía y recibe tus archivos.",
+          "long": "Suelta tus archivos, reduce tus fotos y envíalo todo directamente a un ordenador o a otro móvil, con un código o un QR. La otra persona no necesita la app. También crea y lee códigos QR. La app está en inglés."
+        },
+        "fr": {
+          "short": "Réduisez, envoyez et recevez vos fichiers.",
+          "long": "Déposez vos fichiers, réduisez vos photos et envoyez le tout directement vers un ordinateur ou un autre téléphone, avec un code ou un QR. L'autre personne n'a pas besoin de l'appli. Crée et lit aussi des QR codes. L'appli est en anglais."
+        },
+        "pt": {
+          "short": "Reduza, envie e receba seus arquivos.",
+          "long": "Solte seus arquivos, reduza suas fotos e envie tudo direto para um computador ou outro celular, com um código ou QR. A outra pessoa não precisa do app. Também cria e lê códigos QR. O app está em inglês."
+        }
+      },
+      "hidden": false,
+      "cert": "",
+      "releases": []
     }
   ]
 }
