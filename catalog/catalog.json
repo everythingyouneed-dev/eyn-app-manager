@@ -442,6 +442,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.8.0",
+          "code": 800,
+          "tag": "pass-v0.8.0",
+          "from": 1798057683005,
+          "published": 1798057686505,
+          "notes": "",
+          "minSdk": 26,
+          "file": {
+            "name": "EYN-Pass-0.8.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/pass-v0.8.0/EYN-Pass-0.8.0.apk",
+            "size": 4351694,
+            "sha256": "dc610004f97a35eb0fb3816d0624e32a2b8a5e6833628270188d0532b428ab94"
+          }
+        },
+        {
           "version": "0.7.1",
           "code": 701,
           "tag": "pass-v0.7.1",
