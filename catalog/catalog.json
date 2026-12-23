@@ -380,6 +380,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.5.0",
+          "code": 500,
+          "tag": "pass-v0.5.0",
+          "from": 1798025354152,
+          "published": 1798025357704,
+          "notes": "Works with the browser on this same phone: one tap opens your Pass, and it takes you back to the website. New connections no longer break off right after they are made.",
+          "minSdk": 26,
+          "file": {
+            "name": "EYN-Pass-0.5.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/pass-v0.5.0/EYN-Pass-0.5.0.apk",
+            "size": 4330969,
+            "sha256": "73d6c8b6d29be81b346d14eb64d40a953a80993e4f2c0ddc05478b5777d6747b"
+          }
+        },
+        {
           "version": "0.4.0",
           "code": 400,
           "tag": "pass-v0.4.0",
