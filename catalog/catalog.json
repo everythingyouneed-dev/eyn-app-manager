@@ -169,24 +169,24 @@
       "web": "https://everythingyouneed.dev/tools/phone-flows/",
       "text": {
         "nl": {
-          "short": "Automatiseer je gsm met blokken die je in je browser bouwt.",
-          "long": "Bouw een flow op everythingyouneed.dev, verbind je gsm met een code of QR en laat hem lopen: op een uur, bij het opladen, op je wifi, op een plek of bij het openen van een app. Alles draait op je gsm."
+          "short": "Automatiseer je gsm. Bouw je flows in de app of in je browser.",
+          "long": "Kies wat je flow start en wat er moet gebeuren, in de app zelf of met blokken op everythingyouneed.dev. Hij loopt op een uur, bij het opladen, op je wifi, op een plek of bij het openen van een app. Alles draait op je gsm. De app is in het Engels."
         },
         "en": {
-          "short": "Automate your phone with blocks you build in the browser.",
-          "long": "Build a flow on everythingyouneed.dev, link your phone with a code or QR and let it run: at a set time, while charging, on your Wi-Fi, at a place or when an app opens. Everything runs on your phone."
+          "short": "Automate your phone. Build your flows in the app or in your browser.",
+          "long": "Choose what starts your flow and what should happen, in the app itself or with blocks on everythingyouneed.dev. It runs at a set time, while charging, on your Wi-Fi, at a place or when an app opens. Everything runs on your phone."
         },
         "es": {
-          "short": "Automatiza tu móvil con bloques que creas en el navegador.",
-          "long": "Crea un flujo en everythingyouneed.dev, conecta tu móvil con un código o QR y ponlo en marcha: a una hora, al cargar, en tu wifi, en un lugar o al abrir una app. Todo se ejecuta en tu móvil."
+          "short": "Automatiza tu móvil. Crea tus flujos en la app o en el navegador.",
+          "long": "Elige qué inicia tu flujo y qué debe pasar, en la propia app o con bloques en everythingyouneed.dev. Se ejecuta a una hora, al cargar, en tu wifi, en un lugar o al abrir una app. Todo se ejecuta en tu móvil. La app está en inglés."
         },
         "fr": {
-          "short": "Automatise ton téléphone avec des blocs créés dans le navigateur.",
-          "long": "Crée un flux sur everythingyouneed.dev, relie ton téléphone avec un code ou un QR et laisse-le tourner : à une heure précise, en charge, sur ton wifi, à un endroit ou à l'ouverture d'une appli. Tout se passe sur ton téléphone."
+          "short": "Automatise ton téléphone. Crée tes flux dans l'appli ou dans le navigateur.",
+          "long": "Choisis ce qui lance ton flux et ce qui doit se passer, dans l'appli elle-même ou avec des blocs sur everythingyouneed.dev. Il tourne à une heure précise, en charge, sur ton wifi, à un endroit ou à l'ouverture d'une appli. Tout se passe sur ton téléphone. L'appli est en anglais."
         },
         "pt": {
-          "short": "Automatize seu celular com blocos criados no navegador.",
-          "long": "Crie um fluxo no everythingyouneed.dev, conecte o celular com um código ou QR e deixe rodar: em um horário, ao carregar, no seu Wi-Fi, em um lugar ou ao abrir um app. Tudo roda no seu celular."
+          "short": "Automatize seu celular. Crie seus fluxos no app ou no navegador.",
+          "long": "Escolha o que inicia seu fluxo e o que deve acontecer, no próprio app ou com blocos no everythingyouneed.dev. Ele roda em um horário, ao carregar, no seu Wi-Fi, em um lugar ou ao abrir um app. Tudo roda no seu celular. O app está em inglês."
         }
       },
       "hidden": false,
