@@ -334,7 +334,7 @@
       "package": "dev.everythingyouneed.pass",
       "name": "EYN Pass",
       "repo": "everythingyouneed-dev/eyn-pass",
-      "artifact": "EYN-Pass-{version}",
+      "asset": "\\.apk$",
       "sign": "eyn",
       "icon": "icons/pass.svg",
       "text": {
