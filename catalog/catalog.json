@@ -503,8 +503,24 @@
         }
       },
       "hidden": false,
-      "cert": "",
-      "releases": []
+      "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
+      "releases": [
+        {
+          "version": "0.1.0",
+          "code": 100,
+          "tag": "file-drop-v0.1.0",
+          "from": 1798039747719,
+          "published": 1798039751931,
+          "notes": "The first version of File Drop: make photos smaller, send and receive files with a code, and QR codes.",
+          "minSdk": 29,
+          "file": {
+            "name": "File-Drop-0.1.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/file-drop-v0.1.0/File-Drop-0.1.0.apk",
+            "size": 9105356,
+            "sha256": "5b83238ecbc3b77f1a73a5ddbaf0c20282ffc4edd7addfb0689d1ac4260c44d1"
+          }
+        }
+      ]
     }
   ]
 }
