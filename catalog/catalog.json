@@ -360,8 +360,24 @@
         }
       },
       "hidden": false,
-      "cert": "",
-      "releases": []
+      "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
+      "releases": [
+        {
+          "version": "0.1.1",
+          "code": 101,
+          "tag": "pass-v0.1.1",
+          "from": 1798015515302,
+          "published": 1798015520346,
+          "notes": "The first version of EYN Pass: your card, your friends and your saves, without an account.",
+          "minSdk": 26,
+          "file": {
+            "name": "EYN-Pass-0.1.1.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/pass-v0.1.1/EYN-Pass-0.1.1.apk",
+            "size": 4310433,
+            "sha256": "c4aa76b5f1783818919c573025efa34d0f0be9eec788d46ac3d25d680e234e03"
+          }
+        }
+      ]
     }
   ]
 }
