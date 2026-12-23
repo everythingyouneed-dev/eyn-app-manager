@@ -193,6 +193,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "2.1.0",
+          "code": 20100,
+          "tag": "phone-flows-v2.1.0",
+          "from": 1798050336469,
+          "published": 1798050340768,
+          "notes": "## What's Changed\n* Keep a copy of the flows in EYN Pass (2.1.0) by @klaasvm in https://github.com/everythingyouneed-dev/phone-flows/pull/1\n\n## New Contributors\n* @klaasvm made their first contribution in https://github.com/everythingyouneed-dev/phone-flows/pull/1",
+          "minSdk": 26,
+          "file": {
+            "name": "Phone-Flows-2.1.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/phone-flows-v2.1.0/Phone-Flows-2.1.0.apk",
+            "size": 4645133,
+            "sha256": "337d8c6f3b5128fbb7429350cd0377a0683a987c12d70420284420024cfadcee"
+          }
+        },
+        {
           "version": "2.0.3",
           "code": 20003,
           "tag": "phone-flows-v2.0.3",
