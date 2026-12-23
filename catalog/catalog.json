@@ -337,6 +337,7 @@
       "asset": "\\.apk$",
       "sign": "eyn",
       "icon": "icons/pass.svg",
+      "web": "https://everythingyouneed.dev/pass/",
       "text": {
         "nl": {
           "short": "Je account als app: naam, vrienden en saves.",
