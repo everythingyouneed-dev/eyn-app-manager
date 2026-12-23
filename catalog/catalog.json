@@ -522,6 +522,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.2.0",
+          "code": 200,
+          "tag": "file-drop-v0.2.0",
+          "from": 1798041480831,
+          "published": 1798041484540,
+          "notes": "Groups: share files with your friends in your own water, with folders and an end date. And a QR studio: 12 kinds of codes, colours, logos, posters and motion.",
+          "minSdk": 29,
+          "file": {
+            "name": "File-Drop-0.2.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/file-drop-v0.2.0/File-Drop-0.2.0.apk",
+            "size": 9150501,
+            "sha256": "430fd5072c17128a35da61b244714eefd1bfcc943aa8bf3d6c10c62b53762da7"
+          }
+        },
+        {
           "version": "0.1.0",
           "code": 100,
           "tag": "file-drop-v0.1.0",
