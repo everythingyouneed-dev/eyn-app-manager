@@ -328,6 +328,41 @@
           }
         }
       ]
+    },
+    {
+      "id": "pass",
+      "package": "dev.everythingyouneed.pass",
+      "name": "EYN Pass",
+      "repo": "everythingyouneed-dev/eyn-pass",
+      "artifact": "EYN-Pass-{version}",
+      "sign": "eyn",
+      "icon": "icons/pass.svg",
+      "web": "https://everythingyouneed.dev/pass/",
+      "text": {
+        "nl": {
+          "short": "Je account als app: naam, vrienden en saves.",
+          "long": "Je naam, vrienden en alles wat je maakt, in al onze apps en op de website. Zonder e-mailadres of wachtwoord: je Pass staat op je eigen gsm."
+        },
+        "en": {
+          "short": "Your account as an app: name, friends and saves.",
+          "long": "Your name, friends and everything you make, in all our apps and on the website. No email and no password: your Pass lives on your own phone."
+        },
+        "es": {
+          "short": "Tu cuenta como app: nombre, amigos y copias.",
+          "long": "Tu nombre, tus amigos y todo lo que creas, en todas nuestras apps y en la web. Sin correo ni contraseña: tu Pass está en tu propio móvil."
+        },
+        "fr": {
+          "short": "Votre compte en appli : nom, amis et sauvegardes.",
+          "long": "Votre nom, vos amis et tout ce que vous créez, dans toutes nos applis et sur le site. Sans e-mail ni mot de passe : votre Pass est sur votre téléphone."
+        },
+        "pt": {
+          "short": "Sua conta em um app: nome, amigos e cópias.",
+          "long": "Seu nome, seus amigos e tudo o que você cria, em todos os nossos apps e no site. Sem e-mail e sem senha: seu Pass fica no seu próprio celular."
+        }
+      },
+      "hidden": false,
+      "cert": "",
+      "releases": []
     }
   ]
 }

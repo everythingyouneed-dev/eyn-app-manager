@@ -1,4 +1,5 @@
 import { host, type Grant, type Have, type Info } from './host';
+import { pass, type PassStatus } from './pass';
 import { t } from './texts';
 
 export interface Release {
@@ -34,6 +35,7 @@ class Store {
   busy = $state(false);
   error = $state<'' | 'offline'>('');
   toast = $state('');
+  pass = $state.raw<PassStatus>({ installed: false, connected: false, name: '', img: '' });
   /** De app waarvan de details open staan. */
   detail = $state('');
   /** Het venster voor een downloadcode staat open. */
@@ -64,6 +66,18 @@ class Store {
     Object.assign(this.prefs, p);
     localStorage.setItem('prefs', JSON.stringify(this.prefs));
     document.documentElement.dataset.theme = this.prefs.theme;
+    if (this.pass.connected && this.pass.save) void pass.save({ v: 1, prefs: $state.snapshot(this.prefs) }, 'App Manager').catch((e) => console.warn('pass', e));
+  }
+  async lookPass(): Promise<void> { this.pass = await pass.status(); }
+  /** Koppelen met EYN Pass. Staat daar al een kopie, dan komen de vastgezette apps terug. */
+  async connectPass(): Promise<void> {
+    try {
+      if (!(await pass.connect(['profile', 'save', 'restore']))) return;
+      await this.lookPass();
+      const old = this.pass.restore ? await pass.load<{ prefs?: Partial<Prefs> }>().catch(() => null) : null;
+      const stars = Array.isArray(old?.prefs?.stars) ? old.prefs.stars.filter((x) => typeof x === 'string') : [];
+      this.set({ stars: [...new Set([...this.prefs.stars, ...stars])] });
+    } catch (e) { this.say((e as Error).message); }
   }
   private timer = 0;
   /** Wanneer de lijst het laatst opgehaald is. */
@@ -85,8 +99,9 @@ class Store {
       void this.look();
     });
     await host.addListener('open', (e) => { this.detail = e.id; void this.refresh(); });
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { this.now = Date.now(); void this.look(); if (this.now - this.fetched > 60_000) void this.refresh(); } });
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { this.now = Date.now(); void this.look(); void this.lookPass(); if (this.now - this.fetched > 60_000) void this.refresh(); } });
     await this.look();
+    void this.lookPass();
     void this.refresh();
   }
 

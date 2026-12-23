@@ -37,6 +37,7 @@
 
     <!-- Zien welke apps geïnstalleerd zijn: alleen apps met een icoon in de lijst met apps. -->
     <queries>
+        <package android:name="dev.everythingyouneed.pass" />
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />

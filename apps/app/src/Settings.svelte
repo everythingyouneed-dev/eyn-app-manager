@@ -2,6 +2,7 @@
   import { cubicOut } from 'svelte/easing';
   import { fly } from 'svelte/transition';
   import { store } from './lib/store.svelte';
+  import { pass } from './lib/pass';
   import { t } from './lib/texts';
   import Icon from './Icon.svelte';
   let { close }: { close: () => void } = $props();
@@ -10,6 +11,13 @@
 <div class="full" transition:fly={{ x: innerWidth / 3, duration: 280, easing: cubicOut }}>
   <div class="stack">
     <div class="row"><button class="icon" aria-label={t('back')} onclick={close}><Icon name="back" /></button><h1>{t('settings')}</h1></div>
+    <section class="card">
+      <div class="row">
+        <div class="grow"><h2>EYN Pass</h2><p class="soft">{store.pass.connected ? t('pass_on', { name: store.pass.name || 'EYN Pass' }) : t('pass_help')}</p></div>
+        {#if store.pass.img}<img src={store.pass.img} alt="" width="52" height="52" />{/if}
+      </div>
+      <button onclick={() => (store.pass.installed && !store.pass.connected ? store.connectPass() : pass.open())}>{t(store.pass.connected ? 'pass_open' : store.pass.installed ? 'pass_connect' : 'pass_get')}</button>
+    </section>
     <section class="card">
       <h2 id="theme">{t('theme')}</h2>
       <div class="pick" role="group" aria-labelledby="theme">
@@ -37,5 +45,6 @@
 
 <style>
   .quiet { justify-self: center; background: none; color: var(--soft); font-size: 13px; font-weight: 400; opacity: .75; }
+  img { flex: none; border-radius: 34%; }
   .pick { display: flex; gap: 8px; } .pick button { flex: 1; padding-inline: 8px; }
 </style>
