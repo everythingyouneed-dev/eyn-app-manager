@@ -244,6 +244,22 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.4.1",
+          "code": 401,
+          "tag": "discipline-v0.4.1",
+          "from": 1798042059297,
+          "published": 1798042068642,
+          "notes": "",
+          "minSdk": 26,
+          "lock": "p-ec18da77dfa9",
+          "file": {
+            "name": "Discipline-0.4.1.apk",
+            "url": "",
+            "size": 12446930,
+            "sha256": "4cc5cf934ca32d983c2af154c988f67c3c4993be7877909cf0d951213e2773d9"
+          }
+        },
+        {
           "version": "0.4.0",
           "code": 400,
           "tag": "discipline-v0.4.0",
