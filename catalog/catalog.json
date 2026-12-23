@@ -36,6 +36,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "1.5.0",
+          "code": 10500,
+          "tag": "manager-v1.5.0",
+          "from": 1798050295886,
+          "published": 1798050299238,
+          "notes": "",
+          "minSdk": 26,
+          "file": {
+            "name": "EYN-App-Manager-1.5.0.apk",
+            "url": "https://github.com/klaasvm/eyn-app-manager/releases/download/manager-v1.5.0/EYN-App-Manager-1.5.0.apk",
+            "size": 3513861,
+            "sha256": "20af1de1deb0a6ce4bca343ebe9ead3e2289c3cdd405760b760087548cbd3202"
+          }
+        },
+        {
           "version": "1.4.0",
           "code": 10400,
           "tag": "manager-v1.4.0",
