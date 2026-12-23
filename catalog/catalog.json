@@ -220,24 +220,24 @@
       "web": null,
       "text": {
         "nl": {
-          "short": "De push-up-uitdaging: elke dag één meer.",
-          "long": "Dag 1 is 1 push-up, dag 365 zijn er 365. De camera telt mee en let op je houding, je vrienden kunnen je redden als je een dag mist, en je dagboek blijft op je gsm. De app is in het Engels."
+          "short": "Goede gewoontes als spel, samen met vrienden.",
+          "long": "Kies je gewoontes, van lopen en lezen tot minder gsm. Wat je haalt, levert munten op waarmee je een huis bouwt in een 3D-dorp, van een tent tot een paleis. Vrienden keuren je foto's goed, redden je reeks als je iets mist en spelen mee in teams. Alleen kan ook, en je dagboek blijft op je gsm. De app is in het Engels."
         },
         "en": {
-          "short": "The push-up challenge: one more every day.",
-          "long": "Day 1 is 1 push-up, day 365 is 365. The camera counts and checks your form, your friends can save your streak when you miss a day, and your journal stays on your phone."
+          "short": "Good habits as a game, with your friends.",
+          "long": "Pick your habits, from running and reading to less phone. What you do earns coins to build a house in a 3D village, from a tent to a palace. Friends approve your photos, save your streak when you miss one and play along in teams. It also works alone, and your journal stays on your phone."
         },
         "es": {
-          "short": "El reto de flexiones: una más cada día.",
-          "long": "El día 1 haces 1 flexión y el día 365 haces 365. La cámara cuenta y vigila tu postura, tus amigos pueden salvar tu racha si fallas un día y tu diario se queda en el móvil. La app está en inglés."
+          "short": "Buenos hábitos como un juego, con tus amigos.",
+          "long": "Elige tus hábitos, desde correr y leer hasta usar menos el móvil. Lo que cumples te da monedas para construir una casa en un pueblo 3D, de una tienda de campaña a un palacio. Tus amigos aprueban tus fotos, salvan tu racha si fallas y juegan contigo en equipos. También funciona sin amigos, y tu diario se queda en el móvil. La app está en inglés."
         },
         "fr": {
-          "short": "Le défi des pompes : une de plus chaque jour.",
-          "long": "Jour 1 : 1 pompe, jour 365 : 365. La caméra compte et surveille ta posture, tes amis peuvent sauver ta série si tu rates un jour, et ton journal reste sur ton téléphone. L'appli est en anglais."
+          "short": "De bonnes habitudes, comme un jeu entre amis.",
+          "long": "Choisis tes habitudes : courir, lire, moins de téléphone. Ce que tu réussis rapporte des pièces pour bâtir une maison dans un village en 3D, d'une tente à un palais. Tes amis valident tes photos, sauvent ta série si tu en rates une et jouent en équipe avec toi. L'appli marche aussi en solo, et ton journal reste sur ton téléphone. L'appli est en anglais."
         },
         "pt": {
-          "short": "O desafio de flexões: uma a mais por dia.",
-          "long": "No dia 1 é 1 flexão, no dia 365 são 365. A câmera conta e confere sua postura, seus amigos podem salvar sua sequência se você faltar um dia, e seu diário fica no celular. O app está em inglês."
+          "short": "Bons hábitos como um jogo, com seus amigos.",
+          "long": "Escolha seus hábitos, de correr e ler a usar menos o celular. O que você cumpre rende moedas para construir uma casa em uma vila 3D, de uma barraca a um palácio. Seus amigos aprovam suas fotos, salvam sua sequência se você falhar e jogam em equipes com você. Também funciona sem amigos, e seu diário fica no celular. O app está em inglês."
         }
       },
       "hidden": false,
