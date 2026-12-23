@@ -364,6 +364,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.3.0",
+          "code": 300,
+          "tag": "pass-v0.3.0",
+          "from": 1798022194826,
+          "published": 1798022197918,
+          "notes": "Connects on mobile data too. Open your website, study data and quests on another device with just your Pass. GitHub now only lists the repositories you made with our tools.",
+          "minSdk": 26,
+          "file": {
+            "name": "EYN-Pass-0.3.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/pass-v0.3.0/EYN-Pass-0.3.0.apk",
+            "size": 4322777,
+            "sha256": "24ee0054cdc2bdb9c730fc051bac1c149389c867ed569db2528995a44d13677b"
+          }
+        },
+        {
           "version": "0.2.1",
           "code": 201,
           "tag": "pass-v0.2.1",
