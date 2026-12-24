@@ -112,6 +112,9 @@ final class Packages {
         PackageInstaller.SessionParams p = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
         p.setAppPackageName(name);
         // Vanaf Android 12 hoeft Android voor een update niet opnieuw te vragen, als deze app hem eerder installeerde.
+        if (Build.VERSION.SDK_INT >= 26) p.setInstallReason(PackageManager.INSTALL_REASON_USER);
+        // Zegt eerlijk waar de app vandaan komt: uit een appwinkel, niet uit een los gedownload bestand.
+        if (Build.VERSION.SDK_INT >= 33) p.setPackageSource(PackageInstaller.PACKAGE_SOURCE_STORE);
         if (Build.VERSION.SDK_INT >= 31) p.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED);
         int id = installer.createSession(p);
         try (PackageInstaller.Session s = installer.openSession(id)) {

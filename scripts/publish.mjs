@@ -167,7 +167,9 @@ try {
     done = `${app.name} is now ${app.private ? 'private: only with a download code' : 'public'}.`;
   } else {
     const version = checkVersion(VERSION);
-    if (ACTION === 'publish') done = await online(app, version);
+    // Twee keer op dezelfde knop drukken is geen fout: het resultaat staat er al.
+    if (ACTION === 'publish' && app.releases.some((r) => r.version === version)) done = `${app.name} ${version} was already online. Nothing has changed.`;
+    else if (ACTION === 'publish') done = await online(app, version);
     else if (ACTION === 'reschedule') { reschedule(app, version, when(FROM)); done = `${app.name} ${version} has been rescheduled.`; }
     else if (ACTION === 'withdraw') {
       const r = withdraw(app, version);

@@ -110,6 +110,16 @@ public class ManagerPlugin extends Plugin {
         call.resolve();
     }
 
+    /** De instellingen van Play Protect, of anders de Play Store. */
+    @PluginMethod
+    public void protect(PluginCall call) {
+        for (Intent i : new Intent[] { new Intent("com.google.android.gms.settings.VERIFY_APPS_SETTINGS"), getContext().getPackageManager().getLaunchIntentForPackage("com.android.vending") }) {
+            if (i == null) continue;
+            try { getActivity().startActivity(i); break; } catch (ActivityNotFoundException | SecurityException ignored) { /* de volgende */ }
+        }
+        call.resolve();
+    }
+
     /** Dagelijks melden dat er updates zijn. */
     @PluginMethod
     public void notices(PluginCall call) {

@@ -45,7 +45,7 @@
   </header>
   <main>
     {#if store.error}<div class="warn row"><p class="grow">{t(store.error)}</p><button onclick={() => store.refresh()}>{t('retry')}</button></div>{/if}
-    {#if store.updates.length > 1}<button class="go" onclick={() => store.updates.forEach((a) => store.get(a))}>{t('update_all', { n: store.updates.length })}</button>{/if}
+    {#if store.updates.length > 1}<button class="go" onclick={() => store.getAll()}>{t('update_all', { n: store.updates.length })}</button>{/if}
     {#each shown as app, i (app.id)}
       <article class="card" animate:flip={{ duration: 380 }} style:animation-delay="{i * 60}ms">
         <button class="head" onclick={() => (store.detail = app.id)}>

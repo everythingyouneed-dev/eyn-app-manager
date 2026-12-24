@@ -1,6 +1,7 @@
 <script lang="ts">
   import { cubicOut } from 'svelte/easing';
   import { fly } from 'svelte/transition';
+  import { host } from './lib/host';
   import { store } from './lib/store.svelte';
   import { pass } from './lib/pass';
   import { t } from './lib/texts';
@@ -33,6 +34,10 @@
         <label class="grow" for="notices"><h2>{t('notices')}</h2><p class="soft">{t('notices_help')}</p></label>
         <input id="notices" type="checkbox" checked={store.info.notices} onchange={(e) => store.setNotices(e.currentTarget.checked)} />
       </div>
+    </section>
+    <section class="card">
+      <h2>{t('scan')}</h2><p class="soft">{t('scan_help')}</p>
+      <button onclick={() => host.protect()}>{t('scan_open')}</button>
     </section>
     <section class="card">
       <h2>{t('about')}</h2>

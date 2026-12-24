@@ -94,6 +94,7 @@ class Store {
     await host.addListener('progress', (e) => { const j = this.jobs[e.package]; if (j) j.p = e.p; });
     await host.addListener('installed', (e) => {
       delete this.jobs[e.package];
+      this.ended.get(e.package)?.();
       const name = this.entries.find((a) => a.package === e.package)?.name ?? '';
       if (e.ok) this.say(t('done', { name })); else if (!e.aborted) this.say(t('failed', { e: e.message }));
       void this.look();
@@ -132,13 +133,30 @@ class Store {
     } finally { this.busy = false; }
   }
 
-  /** Eén tegelijk downloaden; Android vraagt bij een nieuwe app zelf om bevestiging. */
+  /** Eén tegelijk downloaden, en ook één tegelijk installeren: de volgende begint pas als Android zegt dat de vorige klaar is. */
   private queue: Promise<void> = Promise.resolve();
+  private installs: Promise<void> = Promise.resolve();
+  /** Wie wacht op het antwoord van Android. */
+  private ended = new Map<string, () => void>();
   get(a: App): void {
     if (a.locked) { this.asking = true; return; }
     if (this.jobs[a.package]) return;
     this.jobs[a.package] = { step: 'waiting', p: 0 };
     this.queue = this.queue.then(() => this.fetch(a));
+  }
+  /** Alles bijwerken. De App Manager zelf als laatste: daarbij sluit Android hem. */
+  getAll(): void { for (const a of [...this.updates].sort((x, y) => Number(this.isSelf(x)) - Number(this.isSelf(y)))) this.get(a); }
+  /** Wacht tot Android klaar is met deze app. Komt er geen antwoord (iemand laat het venster van Android liggen), dan gaat de rest na een tijd toch door. */
+  private answer(name: string): Promise<void> {
+    return new Promise((done) => {
+      let timer = 0;
+      const stop = () => { clearTimeout(timer); document.removeEventListener('visibilitychange', back); this.ended.delete(name); done(); };
+      // Terug in de App Manager zonder antwoord: nog even geduld, een grote app installeert soms traag.
+      const back = () => { if (document.visibilityState !== 'visible') return; clearTimeout(timer); timer = window.setTimeout(() => { delete this.jobs[name]; stop(); }, 45_000); };
+      this.ended.set(name, stop);
+      timer = window.setTimeout(() => { delete this.jobs[name]; stop(); }, 5 * 60_000);
+      document.addEventListener('visibilitychange', back);
+    });
   }
   private async fetch(a: App): Promise<void> {
     const job = this.jobs[a.package];
@@ -146,12 +164,21 @@ class Store {
     try {
       job.step = 'downloading';
       await host.download({ package: a.package, sha256: a.latest.file.sha256, ...(a.private ? await this.key(a) : { url: a.latest.file.url }) });
+      job.step = 'waiting';
+      // Niet wachten: de volgende mag intussen al downloaden.
+      this.installs = this.installs.then(() => this.put(a, job));
+    } catch (e) { this.fail(a, e); }
+  }
+  private fail(a: App, e: unknown): void { delete this.jobs[a.package]; this.say(t('failed', { e: (e as Error).message })); }
+  private async put(a: App, job: Job): Promise<void> {
+    if (!this.jobs[a.package]) return;
+    try {
       job.step = 'installing';
-      if ((await host.install({ package: a.package })).state === 'permission') { delete this.jobs[a.package]; this.say(t('allow')); }
-    } catch (e) {
-      delete this.jobs[a.package];
-      this.say(t('failed', { e: (e as Error).message }));
-    }
+      // Eerst luisteren, dan pas beginnen: een stille update is soms sneller klaar dan het antwoord op deze vraag.
+      const answer = this.answer(a.package);
+      if ((await host.install({ package: a.package })).state === 'permission') { delete this.jobs[a.package]; this.ended.get(a.package)?.(); this.say(t('allow')); }
+      await answer;
+    } catch (e) { this.ended.get(a.package)?.(); this.fail(a, e); }
   }
   private async codes(what: string, body: object): Promise<{ status: number; data: { app?: string; grant?: string; apps?: string[]; url?: string; key?: string } }> {
     const r = await fetch(CODES + what, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(15_000) });
