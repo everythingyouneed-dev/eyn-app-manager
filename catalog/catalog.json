@@ -842,6 +842,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.3.1",
+          "code": 301,
+          "tag": "file-drop-v0.3.1",
+          "from": 1798129607962,
+          "published": 1798129613031,
+          "notes": "",
+          "minSdk": 29,
+          "file": {
+            "name": "File-Drop-0.3.1.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/file-drop-v0.3.1/File-Drop-0.3.1.apk",
+            "size": 9150501,
+            "sha256": "645c4543fdc34d455c7de1294c453628c3c338762875b83b151c9b9bea1126e8"
+          }
+        },
+        {
           "version": "0.3.0",
           "code": 300,
           "tag": "file-drop-v0.3.0",
