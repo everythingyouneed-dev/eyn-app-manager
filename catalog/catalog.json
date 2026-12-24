@@ -193,6 +193,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "3.2.0",
+          "code": 30200,
+          "tag": "phone-flows-v3.2.0",
+          "from": 1798122020469,
+          "published": 1798122023743,
+          "notes": "",
+          "minSdk": 26,
+          "file": {
+            "name": "Phone-Flows-3.2.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/phone-flows-v3.2.0/Phone-Flows-3.2.0.apk",
+            "size": 4706573,
+            "sha256": "f9c404de2d701d9d2d1a2471d8db0a1d9b3a01c0a9315973cd27ac601d53109b"
+          }
+        },
+        {
           "version": "3.1.0",
           "code": 30100,
           "tag": "phone-flows-v3.1.0",
