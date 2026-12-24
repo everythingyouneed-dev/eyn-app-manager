@@ -20,6 +20,8 @@ interface Prefs { theme: 'system' | 'light' | 'dark'; sort: 'name' | 'date'; sta
 const RAW: string = import.meta.env.VITE_CATALOG ?? 'https://raw.githubusercontent.com/everythingyouneed-dev/eyn-app-manager/main/catalog/';
 /** Downloadcodes van privé-apps: appsApi in cloudflare/workers/multi-language.js van everythingyouneed. */
 const CODES: string = import.meta.env.VITE_CODES ?? 'https://everythingyouneed.dev/api/apps/';
+/** Lege bestandjes, twee per app. Zie ensureCounts in scripts/publish.mjs. */
+const COUNTS: string = import.meta.env.VITE_COUNTS ?? 'https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/counts/';
 const SELF = 'dev.everythingyouneed.manager';
 
 function read<T>(key: string, fallback: T): T { try { return { ...fallback, ...JSON.parse(localStorage.getItem(key) ?? '{}') }; } catch { return fallback; } }
@@ -107,7 +109,26 @@ class Store {
   }
 
   /** Wat staat er nu op de gsm? */
-  async look(): Promise<void> { this.have = (await host.installed({ packages: this.entries.map((e) => e.package) })).apps; }
+  async look(): Promise<void> { this.have = (await host.installed({ packages: this.entries.map((e) => e.package) })).apps; void this.count(); }
+  /**
+   * Telt op hoeveel gsm's een app staat, zonder eigen server: komt een app erbij of gaat ze weg, dan halen we één keer een leeg
+   * bestandje op, en GitHub telt hoe vaak dat gebeurt. Er gaat niets over de gsm of de persoon mee. Een update telt niet.
+   */
+  private counting = false;
+  private async count(): Promise<void> {
+    if (this.counting || !this.fetched) return;
+    this.counting = true;
+    const counted = read<{ ids: string[] }>('counted', { ids: [] }).ids;
+    try {
+      for (const e of this.entries) {
+        const on = e.package in this.have;
+        if (on === counted.includes(e.id)) continue;
+        await fetch(`${COUNTS}${e.id}-${on ? 'on' : 'off'}.txt`, { mode: 'no-cors', cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(15_000) });
+        if (on) counted.push(e.id); else counted.splice(counted.indexOf(e.id), 1);
+        localStorage.setItem('counted', JSON.stringify({ ids: counted }));
+      }
+    } catch { /* geen verbinding: de volgende keer */ } finally { this.counting = false; }
+  }
 
   /** Een bestand uit catalog/. */
   private async file(path: string): Promise<string> {

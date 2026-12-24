@@ -122,6 +122,20 @@ async function makePublic(app) {
   delete app.private;
 }
 
+/** Twee lege bestandjes per app in de release "counts". De App Manager haalt er één op als een app erbij komt of weggaat; GitHub telt mee. */
+function ensureCounts(apps) {
+  let all;
+  try { all = JSON.parse(gh('api', `repos/${GITHUB_REPOSITORY}/releases/tags/counts`)).assets.map((a) => a.name); } catch {
+    gh('release', 'create', 'counts', '--title', 'Counting files', '--notes', 'Empty files. The App Manager gets one when an app is installed or removed, so the number of downloads says on how many phones an app is. Do not remove this release.', '--latest=false');
+    all = [];
+  }
+  const dir = mkdtempSync(join(tmpdir(), 'counts-'));
+  for (const name of apps.flatMap((a) => [`${a.id}-on.txt`, `${a.id}-off.txt`])) if (!all.includes(name)) {
+    writeFileSync(join(dir, name), 'eyn\n');
+    gh('release', 'upload', 'counts', join(dir, name));
+  }
+}
+
 async function online(app, version) {
   const dir = mkdtempSync(join(tmpdir(), 'apk-')), work = mkdtempSync(join(tmpdir(), 'sign-')), tool = tools();
   let apk = fetchApk(app, version, dir);
@@ -169,7 +183,11 @@ try {
     const version = checkVersion(VERSION);
     // Twee keer op dezelfde knop drukken is geen fout: het resultaat staat er al.
     if (ACTION === 'publish' && app.releases.some((r) => r.version === version)) done = `${app.name} ${version} was already online. Nothing has changed.`;
-    else if (ACTION === 'publish') done = await online(app, version);
+    else if (ACTION === 'publish') {
+      done = await online(app, version);
+      // Tellen is bijzaak: lukt dit niet, dan gaat de versie toch online.
+      try { ensureCounts(catalog.apps); } catch (e) { console.log(`::warning::Counting files: ${e.message}`); }
+    }
     else if (ACTION === 'reschedule') { reschedule(app, version, when(FROM)); done = `${app.name} ${version} has been rescheduled.`; }
     else if (ACTION === 'withdraw') {
       const r = withdraw(app, version);

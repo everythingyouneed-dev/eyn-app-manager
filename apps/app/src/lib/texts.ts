@@ -66,7 +66,7 @@ const TEXTS = {
   scan_help: "Play Protect does that with every file it has not seen before, also with safe ones. Tap Scan app: once Google knows this version, the question goes away. With Improve harmful app detection turned on in Play Protect, it usually scans without asking.",
   scan_open: "Open Play Protect",
   about: "About",
-  about_text: "All apps come from the EverythingYouNeed releases on GitHub. Before installing, this app checks that the file is correct. No data about you is collected.",
+  about_text: "All apps come from the EverythingYouNeed releases on GitHub. Before installing, this app checks that the file is correct. It also counts on how many phones an app is: it gets an empty file from GitHub when an app is installed or removed. Nothing about you goes with it.",
   licences: "Open source",
 };
 
