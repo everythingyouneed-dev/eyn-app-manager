@@ -566,6 +566,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.16.1",
+          "code": 1601,
+          "tag": "pass-v0.16.1",
+          "from": 1798187958347,
+          "published": 1798187961547,
+          "notes": "Bundles on Connections for your browsers and your friends, friends who are online now, new badges (some are secret), a logo on every save, and playlists from Listen Together.",
+          "minSdk": 26,
+          "file": {
+            "name": "EYN-Pass-0.16.1.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/pass-v0.16.1/EYN-Pass-0.16.1.apk",
+            "size": 4413134,
+            "sha256": "9878d234452e86060caeb10d587e1d1eb9d4251d6e585fa76ec981906388ba42"
+          }
+        },
+        {
           "version": "0.15.0",
           "code": 1500,
           "tag": "pass-v0.15.0",
