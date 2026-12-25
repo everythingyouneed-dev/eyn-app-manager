@@ -36,6 +36,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "1.6.1",
+          "code": 10601,
+          "tag": "manager-v1.6.1",
+          "from": 1798187913536,
+          "published": 1798187917507,
+          "notes": "Installs your apps one at a time, so Android never asks two things at once. Explains the scan of Google Play Protect. Counts on how many phones an app is, with no name or account.",
+          "minSdk": 26,
+          "file": {
+            "name": "EYN-App-Manager-1.6.1.apk",
+            "url": "https://github.com/klaasvm/eyn-app-manager/releases/download/manager-v1.6.1/EYN-App-Manager-1.6.1.apk",
+            "size": 3513861,
+            "sha256": "35c7bbc331ddafc53d0225f9371bd88a6c020402afd9ef2d43bc00994e88a9e1"
+          }
+        },
+        {
           "version": "1.5.0",
           "code": 10500,
           "tag": "manager-v1.5.0",
