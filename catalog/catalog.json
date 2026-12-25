@@ -547,6 +547,21 @@
       "cert": "be9cebe4431e1d67df1fd6b2c8e9ffa850a37114c46f259c0b4df64de3d4c109",
       "releases": [
         {
+          "version": "0.3.1",
+          "code": 301,
+          "tag": "listen-together-v0.3.1",
+          "from": 1798214880680,
+          "published": 1798214883837,
+          "notes": "",
+          "minSdk": 26,
+          "file": {
+            "name": "Listen-Together-0.3.1.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/listen-together-v0.3.1/Listen-Together-0.3.1.apk",
+            "size": 1335895,
+            "sha256": "ad7fffa83dcbd05a986d4471d9accbf8ddeffa8315b332e7a5f37f448b2bc120"
+          }
+        },
+        {
           "version": "0.3.0",
           "code": 300,
           "tag": "listen-together-v0.3.0",
