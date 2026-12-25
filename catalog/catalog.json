@@ -888,6 +888,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.4.0",
+          "code": 400,
+          "tag": "file-drop-v0.4.0",
+          "from": 1798188029201,
+          "published": 1798188033029,
+          "notes": "Groups look like little pools with the people in them. Choose if a group lasts 1, 3 or 7 days. Staying connected is now part of joining a group.",
+          "minSdk": 29,
+          "file": {
+            "name": "File-Drop-0.4.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/file-drop-v0.4.0/File-Drop-0.4.0.apk",
+            "size": 9154597,
+            "sha256": "342b2c907bcfb95b8ba5af398e339bd46bc2b426725d78b6e2e3caaea2bd2dcb"
+          }
+        },
+        {
           "version": "0.3.2",
           "code": 302,
           "tag": "file-drop-v0.3.2",
