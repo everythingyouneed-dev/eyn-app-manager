@@ -334,6 +334,22 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.8.0",
+          "code": 800,
+          "tag": "discipline-v0.8.0",
+          "from": 1798187994005,
+          "published": 1798188000789,
+          "notes": "Show it on film: push-ups from the front, and squats and pull-ups counted by the camera too. Better moves for burpees, mountain climbers and pull-ups. Without the camera it still counts for your streak, but gives no points.",
+          "minSdk": 26,
+          "lock": "p-1f02c4566eaa",
+          "file": {
+            "name": "Discipline-0.8.0.apk",
+            "url": "",
+            "size": 12955105,
+            "sha256": "4d2439b849571d15429f1e545f219c3624d041a3888e2213f6d7aa1171c0f68d"
+          }
+        },
+        {
           "version": "0.7.1",
           "code": 701,
           "tag": "discipline-v0.7.1",
