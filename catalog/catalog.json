@@ -36,6 +36,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "1.6.2",
+          "code": 10602,
+          "tag": "manager-v1.6.2",
+          "from": 1798315038540,
+          "published": 1798315041965,
+          "notes": "Installing another app right after the first one works again: it no longer hangs at Installing. After you allow File installs once, it goes on by itself.",
+          "minSdk": 26,
+          "file": {
+            "name": "EYN-App-Manager-1.6.2.apk",
+            "url": "https://github.com/klaasvm/eyn-app-manager/releases/download/manager-v1.6.2/EYN-App-Manager-1.6.2.apk",
+            "size": 3513861,
+            "sha256": "8e00d76d4b2356514b9151b492ea0e8432ce20c590b979037f7df33007a23416"
+          }
+        },
+        {
           "version": "1.6.1",
           "code": 10601,
           "tag": "manager-v1.6.1",
