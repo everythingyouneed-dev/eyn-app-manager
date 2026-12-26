@@ -349,6 +349,22 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.14.0",
+          "code": 1400,
+          "tag": "discipline-v0.14.0",
+          "from": 1798328284832,
+          "published": 1798328305423,
+          "notes": "A danger zone: open every lock at once in an emergency, with a storm over your house. A sealed group chat. Limits show if they are on, and how far a request is. Stop a habit and keep its data. Your film stops one second after you are done. A calmer app. Needs the newest server for the chat and the danger zone.",
+          "minSdk": 26,
+          "lock": "p-f29e87bf141d",
+          "file": {
+            "name": "Discipline-0.14.0.apk",
+            "url": "",
+            "size": 17624597,
+            "sha256": "8b49b86f3cbec501c94152eea61447ad68fe2fb4625a82424bf544a9246a13c4"
+          }
+        },
+        {
           "version": "0.13.2",
           "code": 1302,
           "tag": "discipline-v0.13.2",
