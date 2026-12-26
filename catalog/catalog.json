@@ -349,6 +349,22 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.13.2",
+          "code": 1302,
+          "tag": "discipline-v0.13.2",
+          "from": 1798324148983,
+          "published": 1798324168966,
+          "notes": "The porn filter works now: Android's question about the VPN appears and stays. Update your server too for the votes and the screenshots.",
+          "minSdk": 26,
+          "lock": "p-d11a96a6bb82",
+          "file": {
+            "name": "Discipline-0.13.2.apk",
+            "url": "",
+            "size": 17608215,
+            "sha256": "6bc247a8db8599d54f53499fb97c0ae3849d93b4c18831d26c1a1c5a4d26f322"
+          }
+        },
+        {
           "version": "0.13.1",
           "code": 1301,
           "tag": "discipline-v0.13.1",
