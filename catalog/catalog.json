@@ -349,6 +349,22 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.13.0",
+          "code": 1300,
+          "tag": "discipline-v0.13.0",
+          "from": 1798320927534,
+          "published": 1798320946028,
+          "notes": "Friends vote if something counts. Every habit shows how it is checked: a quiet room to meditate, a selfie after your alarm, your phone that stays down. Screenshots are always reported, with the exact screen. The village has no limit anymore. Update your server too.",
+          "minSdk": 26,
+          "lock": "p-cbef43533c68",
+          "file": {
+            "name": "Discipline-0.13.0.apk",
+            "url": "",
+            "size": 17608215,
+            "sha256": "dbe040f93c00c3aea341a67dc5f1befd300e48483f7679f674835ce08dc81613"
+          }
+        },
+        {
           "version": "0.11.2",
           "code": 1102,
           "tag": "discipline-v0.11.2",
