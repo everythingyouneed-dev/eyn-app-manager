@@ -735,6 +735,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.22.0",
+          "code": 2200,
+          "tag": "pass-v0.22.0",
+          "from": 1798318777441,
+          "published": 1798318780698,
+          "notes": "Health Connect: turn it on once under Settings, and Discipline gets your sleep, steps and workouts. News of friends in Discipline arrives at once now, because your Pass keeps it awake.",
+          "minSdk": 26,
+          "file": {
+            "name": "EYN-Pass-0.22.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/pass-v0.22.0/EYN-Pass-0.22.0.apk",
+            "size": 4425422,
+            "sha256": "a2a683f1cd83ef606b50e2987f479af7cfd55367acbbba3c762af89d85c688dc"
+          }
+        },
+        {
           "version": "0.21.0",
           "code": 2100,
           "tag": "pass-v0.21.0",
