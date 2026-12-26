@@ -1116,6 +1116,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.6.0",
+          "code": 600,
+          "tag": "file-drop-v0.6.0",
+          "from": 1798316459361,
+          "published": 1798316462952,
+          "notes": "Your groups are now on everythingyouneed.dev too, straight from your phone, in a browser that is connected to the same EYN Pass. Folders: tap one and you can rename or delete it, also when you made it as a member.",
+          "minSdk": 29,
+          "file": {
+            "name": "File-Drop-0.6.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/file-drop-v0.6.0/File-Drop-0.6.0.apk",
+            "size": 9171227,
+            "sha256": "1de4d0de49b6834fd23b6726f6ac90f918a8df05c71c23651bae37f00eb7ca94"
+          }
+        },
+        {
           "version": "0.5.1",
           "code": 501,
           "tag": "file-drop-v0.5.1",
