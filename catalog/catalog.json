@@ -349,6 +349,22 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.13.1",
+          "code": 1301,
+          "tag": "discipline-v0.13.1",
+          "from": 1798321442847,
+          "published": 1798321450212,
+          "notes": "Removing a habit really removes it now. New since 0.12: friends vote if something counts, every habit shows how it is checked, screenshots are always reported with the exact screen, and the village has no limit. Update your server too.",
+          "minSdk": 26,
+          "lock": "p-d549d43a2158",
+          "file": {
+            "name": "Discipline-0.13.1.apk",
+            "url": "",
+            "size": 17608215,
+            "sha256": "ee10d5c1a46143e8b052bb7cfb967297981bc0ff397be27a87bd98c7c4e3af63"
+          }
+        },
+        {
           "version": "0.13.0",
           "code": 1300,
           "tag": "discipline-v0.13.0",
