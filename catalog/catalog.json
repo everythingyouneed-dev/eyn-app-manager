@@ -689,6 +689,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.19.0",
+          "code": 1900,
+          "tag": "pass-v0.19.0",
+          "from": 1798310282889,
+          "published": 1798310286779,
+          "notes": "Your computer joins in: install eyn from everythingyouneed.dev/package, type eyn link and scan the code. Your computers have their own place in the Pass.",
+          "minSdk": 26,
+          "file": {
+            "name": "EYN-Pass-0.19.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/pass-v0.19.0/EYN-Pass-0.19.0.apk",
+            "size": 4421326,
+            "sha256": "a7bf2156b8077c3d7f0a900332bce4b7e5b9b9a2523cbc6fda3c8326f481f210"
+          }
+        },
+        {
           "version": "0.18.0",
           "code": 1800,
           "tag": "pass-v0.18.0",
