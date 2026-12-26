@@ -132,5 +132,10 @@ final class Packages {
         }
     }
 
+    /** Installaties die bij een vorige keer bleven hangen. */
+    static void forget(Context c) {
+        PackageInstaller i = c.getPackageManager().getPackageInstaller();
+        for (PackageInstaller.SessionInfo s : i.getMySessions()) try { i.abandonSession(s.getSessionId()); } catch (RuntimeException ignored) { /* al klaar */ }
+    }
     static void clean(Context c, String name) { try { file(c, name).delete(); } catch (IOException ignored) { } }
 }

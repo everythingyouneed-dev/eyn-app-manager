@@ -2,9 +2,12 @@ package dev.everythingyouneed.manager;
 
 import android.Manifest;
 import android.content.ActivityNotFoundException;
+import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
 import android.provider.Settings;
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
@@ -23,6 +26,44 @@ public class ManagerPlugin extends Plugin {
     private static volatile ManagerPlugin current;
     private final ExecutorService pool = Executors.newSingleThreadExecutor();
 
+    /**
+     * De vraag van Android of een app geïnstalleerd mag worden. Android laat alleen een app die in beeld is een venster openen. Staat het vorige
+     * venster nog open ("App geïnstalleerd"), dan weigert Android dat zonder iets te zeggen, en blijft de installatie voor altijd wachten. Dus
+     * bewaren we de vraag, en stellen we ze zodra de App Manager weer in beeld is.
+     */
+    private static final class Ask { final String name; final Intent intent; int shown; Ask(String n, Intent i) { name = n; intent = i; } }
+    private static Ask waiting;
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private boolean front;
+
+    static void ask(Context c, String name, Intent i) {
+        waiting = new Ask(name, i);
+        ManagerPlugin p = current;
+        if (p == null) c.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); else p.main.post(() -> { if (p.front) p.show(); });
+    }
+    static void answered(String name) { if (waiting != null && waiting.name.equals(name)) waiting = null; }
+    private void show() {
+        Ask a = waiting;
+        if (a == null || !front || a.shown > 2) return;
+        a.shown++;
+        try { getActivity().startActivity(new Intent(a.intent)); } catch (RuntimeException e) { waiting = null; emit("installed", new JSObject().put("package", a.name).put("ok", false).put("aborted", false).put("message", String.valueOf(e.getMessage()))); }
+    }
+    /** Een installatie die wacht tot installeren mag. */
+    private PluginCall allowing;
+
+    @Override
+    protected void handleOnResume() {
+        super.handleOnResume();
+        front = true;
+        PluginCall c = allowing;
+        allowing = null;
+        if (c != null) { if (getContext().getPackageManager().canRequestPackageInstalls()) start(c); else c.resolve(new JSObject().put("state", "permission")); }
+        // Even wachten: na een antwoord komt het bericht van Android net iets later dan wijzelf.
+        Ask a = waiting;
+        if (a != null) main.postDelayed(() -> { if (waiting == a) show(); }, a.shown == 0 ? 0 : 1500);
+    }
+    @Override protected void handleOnPause() { super.handleOnPause(); front = false; }
+
     static void emit(String event, JSObject data) {
         ManagerPlugin p = current;
         if (p != null) p.notifyListeners(event, data, true);
@@ -31,6 +72,9 @@ public class ManagerPlugin extends Plugin {
     @Override
     public void load() {
         current = this;
+        front = true;
+        waiting = null;
+        Packages.forget(getContext());
         Secrets.forget(getContext(), "token"); // testtoegang van voor 1.2.2
         link(getActivity().getIntent());
     }
@@ -79,10 +123,14 @@ public class ManagerPlugin extends Plugin {
     @PluginMethod
     public void install(PluginCall call) {
         if (!getContext().getPackageManager().canRequestPackageInstalls()) {
+            // Mag het na deze vraag wel, dan gaat de installatie vanzelf verder (handleOnResume).
+            allowing = call;
             getActivity().startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getContext().getPackageName())));
-            call.resolve(new JSObject().put("state", "permission"));
             return;
         }
+        start(call);
+    }
+    private void start(PluginCall call) {
         pool.execute(() -> {
             try {
                 Packages.install(getContext(), call.getString("package", ""));

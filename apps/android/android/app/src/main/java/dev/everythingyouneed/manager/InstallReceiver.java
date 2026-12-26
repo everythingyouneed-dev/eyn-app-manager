@@ -13,13 +13,14 @@ public class InstallReceiver extends BroadcastReceiver {
     @Override
     @SuppressWarnings("deprecation") // de getypeerde getParcelableExtra vraagt Android 13
     public void onReceive(Context context, Intent intent) {
+        String name = String.valueOf(intent.getStringExtra(NAME));
         int status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
         if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
             Intent ask = intent.getParcelableExtra(Intent.EXTRA_INTENT);
-            if (ask != null) context.startActivity(ask.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            if (ask != null) ManagerPlugin.ask(context, name, ask);
             return;
         }
-        String name = String.valueOf(intent.getStringExtra(NAME));
+        ManagerPlugin.answered(name);
         if (status == PackageInstaller.STATUS_SUCCESS) Packages.clean(context, name);
         ManagerPlugin.emit("installed", new JSObject().put("package", name)
             .put("ok", status == PackageInstaller.STATUS_SUCCESS)

@@ -173,7 +173,7 @@ class Store {
       let timer = 0;
       const stop = () => { clearTimeout(timer); document.removeEventListener('visibilitychange', back); this.ended.delete(name); done(); };
       // Terug in de App Manager zonder antwoord: nog even geduld, een grote app installeert soms traag.
-      const back = () => { if (document.visibilityState !== 'visible') return; clearTimeout(timer); timer = window.setTimeout(() => { delete this.jobs[name]; stop(); }, 45_000); };
+      const back = () => { if (document.visibilityState !== 'visible') return; clearTimeout(timer); timer = window.setTimeout(() => { delete this.jobs[name]; stop(); }, 120_000); };
       this.ended.set(name, stop);
       timer = window.setTimeout(() => { delete this.jobs[name]; stop(); }, 5 * 60_000);
       document.addEventListener('visibilitychange', back);
