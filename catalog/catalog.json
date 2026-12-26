@@ -334,6 +334,22 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.11.2",
+          "code": 1102,
+          "tag": "discipline-v0.11.2",
+          "from": 1798310327807,
+          "published": 1798310334104,
+          "notes": "Fly over your run, many more numbers, bring in your Strava runs, posture from the side, a better skin photo, the porn filter on your home screen, your computer joins in, and help when Android refuses a permission.",
+          "minSdk": 26,
+          "lock": "p-ceb82c40c715",
+          "file": {
+            "name": "Discipline-0.11.2.apk",
+            "url": "",
+            "size": 17085165,
+            "sha256": "71a5a9cee175c6303a95d3dda5755f8223fbfc15cd7691bc26673c3bf0bb5cf8"
+          }
+        },
+        {
           "version": "0.10.0",
           "code": 1000,
           "tag": "discipline-v0.10.0",
