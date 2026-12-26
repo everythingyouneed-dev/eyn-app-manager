@@ -720,6 +720,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.21.0",
+          "code": 2100,
+          "tag": "pass-v0.21.0",
+          "from": 1798316328820,
+          "published": 1798316332030,
+          "notes": "A friend's link now waits until your Pass is made or unlocked. Your Pass is always awake, so everything finds it. Nothing you make goes to GitHub any more: an old copy is removed. An OG badge for everyone who connects in 2026, and new badges, one of them very secret. Your File Drop groups now show on everythingyouneed.dev.",
+          "minSdk": 26,
+          "file": {
+            "name": "EYN-Pass-0.21.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/pass-v0.21.0/EYN-Pass-0.21.0.apk",
+            "size": 4421326,
+            "sha256": "249ae3ef6aab4abba6b7943fb56b5a30ebfb60e9db30a53247e88bac98d8ce59"
+          }
+        },
+        {
           "version": "0.19.0",
           "code": 1900,
           "tag": "pass-v0.19.0",
