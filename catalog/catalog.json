@@ -349,6 +349,22 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.19.0",
+          "code": 1900,
+          "tag": "discipline-v0.19.0",
+          "from": 1798377089288,
+          "published": 1798377122205,
+          "notes": "Your computers: see which programs and sites you use, for how long and at what hours. Tap one to limit or close it. Needs server 0.19 and eyn 0.4.",
+          "minSdk": 26,
+          "lock": "p-4c920616828e",
+          "file": {
+            "name": "Discipline-0.19.0.apk",
+            "url": "",
+            "size": 23868753,
+            "sha256": "642923f66cac31ac01e20291e3662af93aac1f091937906029e61442315c56b8"
+          }
+        },
+        {
           "version": "0.18.1",
           "code": 1801,
           "tag": "discipline-v0.18.1",
