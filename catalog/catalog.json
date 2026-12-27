@@ -1412,6 +1412,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.6.1",
+          "code": 601,
+          "tag": "file-drop-v0.6.1",
+          "from": 1798384729061,
+          "published": 1798384732641,
+          "notes": "Easier on your battery: a group where nobody is online is asked less and less often, and right away again when you open the app.",
+          "minSdk": 29,
+          "file": {
+            "name": "File-Drop-0.6.1.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/file-drop-v0.6.1/File-Drop-0.6.1.apk",
+            "size": 9171227,
+            "sha256": "ef680a95e27045ba91aa13888ae61409c5c67902569f18402422235bfa71bb93"
+          }
+        },
+        {
           "version": "0.6.0",
           "code": 600,
           "tag": "file-drop-v0.6.0",
