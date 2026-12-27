@@ -349,6 +349,22 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.18.1",
+          "code": 1801,
+          "tag": "discipline-v0.18.1",
+          "from": 1798363683023,
+          "published": 1798363691411,
+          "notes": "Thirteen new houses after the Sky palace, up to a black hole. A storm that is really scary. A new film of your walk every evening, from sunrise to fireworks, with real music. Your OG badge grows when you stay active. Kinds of ground are in the shop now, and what you built piece by piece is paid back.",
+          "minSdk": 26,
+          "lock": "p-aa76d4aab5c3",
+          "file": {
+            "name": "Discipline-0.18.1.apk",
+            "url": "",
+            "size": 23868753,
+            "sha256": "af56993c69eef85c093d08e5665f73b089689d7915179484ddda9427b4a689cb"
+          }
+        },
+        {
           "version": "0.17.5",
           "code": 1705,
           "tag": "discipline-v0.17.5",
