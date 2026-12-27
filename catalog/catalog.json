@@ -349,6 +349,22 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.16.0",
+          "code": 1600,
+          "tag": "discipline-v0.16.0",
+          "from": 1798331594100,
+          "published": 1798331616458,
+          "notes": "Your body in 3D: all 72 muscles, what they do, what is tired, what grew and what to train today, with a quiz. And a weekly body scan: the camera measures you from the front and the side, and shows your own body next to how it was. No photo is kept.",
+          "minSdk": 26,
+          "lock": "p-da798efa2fbb",
+          "file": {
+            "name": "Discipline-0.16.0.apk",
+            "url": "",
+            "size": 17707580,
+            "sha256": "1619e42c9388d2b9544a73593c1983774ea031575a2e6cef8ea10bfcd0ed6595"
+          }
+        },
+        {
           "version": "0.15.0",
           "code": 1500,
           "tag": "discipline-v0.15.0",
