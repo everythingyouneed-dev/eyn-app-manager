@@ -349,6 +349,22 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.20.0",
+          "code": 2000,
+          "tag": "discipline-v0.20.0",
+          "from": 1798392981705,
+          "published": 1798393003204,
+          "notes": "Play with friends on your own free server: the guide is in the app and on everythingyouneed.dev/app/discipline/server.",
+          "minSdk": 26,
+          "lock": "p-206c0137b205",
+          "file": {
+            "name": "Discipline-0.20.0.apk",
+            "url": "",
+            "size": 23868753,
+            "sha256": "ae7b53f2865f8a9d0dca3262920d428f12eeac1b9884d395c43b51ba5af3fc49"
+          }
+        },
+        {
           "version": "0.19.0",
           "code": 1900,
           "tag": "discipline-v0.19.0",
