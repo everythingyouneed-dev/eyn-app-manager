@@ -356,10 +356,9 @@
           "published": 1798393003204,
           "notes": "Play with friends on your own free server: the guide is in the app and on everythingyouneed.dev/app/discipline/server.",
           "minSdk": 26,
-          "lock": "p-206c0137b205",
           "file": {
             "name": "Discipline-0.20.0.apk",
-            "url": "",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.20.0/Discipline-0.20.0.apk",
             "size": 23868753,
             "sha256": "ae7b53f2865f8a9d0dca3262920d428f12eeac1b9884d395c43b51ba5af3fc49"
           }
@@ -372,10 +371,9 @@
           "published": 1798377122205,
           "notes": "Your computers: see which programs and sites you use, for how long and at what hours. Tap one to limit or close it. Needs server 0.19 and eyn 0.4.",
           "minSdk": 26,
-          "lock": "p-4c920616828e",
           "file": {
             "name": "Discipline-0.19.0.apk",
-            "url": "",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.19.0/Discipline-0.19.0.apk",
             "size": 23868753,
             "sha256": "642923f66cac31ac01e20291e3662af93aac1f091937906029e61442315c56b8"
           }
@@ -388,10 +386,9 @@
           "published": 1798363691411,
           "notes": "Thirteen new houses after the Sky palace, up to a black hole. A storm that is really scary. A new film of your walk every evening, from sunrise to fireworks, with real music. Your OG badge grows when you stay active. Kinds of ground are in the shop now, and what you built piece by piece is paid back.",
           "minSdk": 26,
-          "lock": "p-aa76d4aab5c3",
           "file": {
             "name": "Discipline-0.18.1.apk",
-            "url": "",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.18.1/Discipline-0.18.1.apk",
             "size": 23868753,
             "sha256": "af56993c69eef85c093d08e5665f73b089689d7915179484ddda9427b4a689cb"
           }
@@ -404,10 +401,9 @@
           "published": 1798358923545,
           "notes": "Fixed: the 3D body, the 3D figures of your body scan and the list of start cities were missing in the app. They are there now.",
           "minSdk": 26,
-          "lock": "p-85677702b2e3",
           "file": {
             "name": "Discipline-0.17.5.apk",
-            "url": "",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.17.5/Discipline-0.17.5.apk",
             "size": 20300910,
             "sha256": "0d931eff544cd91c755f5e24e7a0da32adcea7cb983550e39901df691a2f7da1"
           }
@@ -420,10 +416,9 @@
           "published": 1798337329525,
           "notes": "Around the world street by street: type the city where you start, and every evening a film with your own figures walking through the real streets, with music. Your year as a film to share, a hall with your badges, and a calmer Me. Update your server first for the streets.",
           "minSdk": 26,
-          "lock": "p-ae0303eead93",
           "file": {
             "name": "Discipline-0.17.4.apk",
-            "url": "",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.17.4/Discipline-0.17.4.apk",
             "size": 17748786,
             "sha256": "9c09d319bfcca6275eb504e6ae473861c834086268b588940b9be640e488eec8"
           }
@@ -436,10 +431,9 @@
           "published": 1798333612039,
           "notes": "Around the world street by street: type the city where you start, and every evening a film with your own figures walking through the real streets, with music. Your year is ready too: a film about you and your friends that you can share. Update your server first for the streets.",
           "minSdk": 26,
-          "lock": "p-d74f22058002",
           "file": {
             "name": "Discipline-0.17.0.apk",
-            "url": "",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.17.0/Discipline-0.17.0.apk",
             "size": 17744605,
             "sha256": "f589803c364308e099a998d1ca0893b0ae622c53dac1ad779a12d5166a975fc9"
           }
@@ -452,10 +446,9 @@
           "published": 1798331616458,
           "notes": "Your body in 3D: all 72 muscles, what they do, what is tired, what grew and what to train today, with a quiz. And a weekly body scan: the camera measures you from the front and the side, and shows your own body next to how it was. No photo is kept.",
           "minSdk": 26,
-          "lock": "p-da798efa2fbb",
           "file": {
             "name": "Discipline-0.16.0.apk",
-            "url": "",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.16.0/Discipline-0.16.0.apk",
             "size": 17707580,
             "sha256": "1619e42c9388d2b9544a73593c1983774ea031575a2e6cef8ea10bfcd0ed6595"
           }
@@ -468,10 +461,9 @@
           "published": 1798329895285,
           "notes": "Badges you can be proud of: 34 of them, in 3D, growing from bronze to diamond, some secret, and with your number on the back. Dress up: outfits, wings, pets, hairdos and moves. Design your house piece by piece, on eleven kinds of ground.",
           "minSdk": 26,
-          "lock": "p-fe7159bb18db",
           "file": {
             "name": "Discipline-0.15.0.apk",
-            "url": "",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.15.0/Discipline-0.15.0.apk",
             "size": 17678558,
             "sha256": "b545d70928598f2674d912e186ee96a69f6d266ef83f679e3dfd359eca278ee1"
           }
@@ -484,10 +476,9 @@
           "published": 1798328305423,
           "notes": "A danger zone: open every lock at once in an emergency, with a storm over your house. A sealed group chat. Limits show if they are on, and how far a request is. Stop a habit and keep its data. Your film stops one second after you are done. A calmer app. Needs the newest server for the chat and the danger zone.",
           "minSdk": 26,
-          "lock": "p-f29e87bf141d",
           "file": {
             "name": "Discipline-0.14.0.apk",
-            "url": "",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.14.0/Discipline-0.14.0.apk",
             "size": 17624597,
             "sha256": "8b49b86f3cbec501c94152eea61447ad68fe2fb4625a82424bf544a9246a13c4"
           }
@@ -500,10 +491,9 @@
           "published": 1798324168966,
           "notes": "The porn filter works now: Android's question about the VPN appears and stays. Update your server too for the votes and the screenshots.",
           "minSdk": 26,
-          "lock": "p-d11a96a6bb82",
           "file": {
             "name": "Discipline-0.13.2.apk",
-            "url": "",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.13.2/Discipline-0.13.2.apk",
             "size": 17608215,
             "sha256": "6bc247a8db8599d54f53499fb97c0ae3849d93b4c18831d26c1a1c5a4d26f322"
           }
@@ -516,10 +506,9 @@
           "published": 1798321450212,
           "notes": "Removing a habit really removes it now. New since 0.12: friends vote if something counts, every habit shows how it is checked, screenshots are always reported with the exact screen, and the village has no limit. Update your server too.",
           "minSdk": 26,
-          "lock": "p-d549d43a2158",
           "file": {
             "name": "Discipline-0.13.1.apk",
-            "url": "",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.13.1/Discipline-0.13.1.apk",
             "size": 17608215,
             "sha256": "ee10d5c1a46143e8b052bb7cfb967297981bc0ff397be27a87bd98c7c4e3af63"
           }
@@ -532,10 +521,9 @@
           "published": 1798320946028,
           "notes": "Friends vote if something counts. Every habit shows how it is checked: a quiet room to meditate, a selfie after your alarm, your phone that stays down. Screenshots are always reported, with the exact screen. The village has no limit anymore. Update your server too.",
           "minSdk": 26,
-          "lock": "p-cbef43533c68",
           "file": {
             "name": "Discipline-0.13.0.apk",
-            "url": "",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.13.0/Discipline-0.13.0.apk",
             "size": 17608215,
             "sha256": "dbe040f93c00c3aea341a67dc5f1befd300e48483f7679f674835ce08dc81613"
           }
@@ -548,10 +536,9 @@
           "published": 1798310334104,
           "notes": "Fly over your run, many more numbers, bring in your Strava runs, posture from the side, a better skin photo, the porn filter on your home screen, your computer joins in, and help when Android refuses a permission.",
           "minSdk": 26,
-          "lock": "p-ceb82c40c715",
           "file": {
             "name": "Discipline-0.11.2.apk",
-            "url": "",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.11.2/Discipline-0.11.2.apk",
             "size": 17085165,
             "sha256": "71a5a9cee175c6303a95d3dda5755f8223fbfc15cd7691bc26673c3bf0bb5cf8"
           }
@@ -564,10 +551,9 @@
           "published": 1798292406613,
           "notes": "## What's Changed\n* Discipline 0.10: around the world, the lock, food, skin, posture and planner by @klaasvm in https://github.com/everythingyouneed-dev/discipline/pull/2",
           "minSdk": 26,
-          "lock": "p-7c0a3e1ebf17",
           "file": {
             "name": "Discipline-0.10.0.apk",
-            "url": "",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.10.0/Discipline-0.10.0.apk",
             "size": 13713726,
             "sha256": "ea3ecdd6a2e314f5327868b60f01f4fcb29682b637b493a9a91ef9dafefaeb34"
           }
@@ -580,10 +566,9 @@
           "published": 1798205504806,
           "notes": "",
           "minSdk": 26,
-          "lock": "p-57a39945aff9",
           "file": {
             "name": "Discipline-0.9.0.apk",
-            "url": "",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.9.0/Discipline-0.9.0.apk",
             "size": 12955105,
             "sha256": "1f1fba1c1cfb9b8e291fb2c1cc608d050a1916d2ac63ae3bed3f5aba6238ed98"
           }
@@ -596,10 +581,9 @@
           "published": 1798188000789,
           "notes": "Show it on film: push-ups from the front, and squats and pull-ups counted by the camera too. Better moves for burpees, mountain climbers and pull-ups. Without the camera it still counts for your streak, but gives no points.",
           "minSdk": 26,
-          "lock": "p-1f02c4566eaa",
           "file": {
             "name": "Discipline-0.8.0.apk",
-            "url": "",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.8.0/Discipline-0.8.0.apk",
             "size": 12955105,
             "sha256": "4d2439b849571d15429f1e545f219c3624d041a3888e2213f6d7aa1171c0f68d"
           }
@@ -612,10 +596,9 @@
           "published": 1798123794222,
           "notes": "## What's Changed\n* The village stays sharp, with real light, snow and northern lights (0.7.1) by @klaasvm in https://github.com/everythingyouneed-dev/discipline/pull/1\n\n## New Contributors\n* @klaasvm made their first contribution in https://github.com/everythingyouneed-dev/discipline/pull/1",
           "minSdk": 26,
-          "lock": "p-9b22e96edf4c",
           "file": {
             "name": "Discipline-0.7.1.apk",
-            "url": "",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.7.1/Discipline-0.7.1.apk",
             "size": 12951009,
             "sha256": "335473e5dbf7928d93390cd208570f0283ab87b4eb7be7861bb77717cd1f0493"
           }
@@ -628,10 +611,9 @@
           "published": 1798121982692,
           "notes": "",
           "minSdk": 26,
-          "lock": "p-93b6838acebb",
           "file": {
             "name": "Discipline-0.7.0.apk",
-            "url": "",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.7.0/Discipline-0.7.0.apk",
             "size": 12946913,
             "sha256": "917bb146922de35fa4d0b487128d6df048e63cf2df2792a4978d3a63a112e263"
           }
@@ -644,10 +626,9 @@
           "published": 1798112400757,
           "notes": "",
           "minSdk": 26,
-          "lock": "p-c5943ed117fa",
           "file": {
             "name": "Discipline-0.6.0.apk",
-            "url": "",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.6.0/Discipline-0.6.0.apk",
             "size": 12467410,
             "sha256": "834456cb968aa203c600ad1cf20e6d965a95688b45cff8086b18e469cb251c9e"
           }
@@ -660,10 +641,9 @@
           "published": 1798103169846,
           "notes": "",
           "minSdk": 26,
-          "lock": "p-e1eca351b269",
           "file": {
             "name": "Discipline-0.5.0.apk",
-            "url": "",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.5.0/Discipline-0.5.0.apk",
             "size": 12446930,
             "sha256": "e5b5d324ddc74185d7071d1165df3306773f2a51aa90809eb4eca68eac46dbb2"
           }
@@ -676,10 +656,9 @@
           "published": 1798042068642,
           "notes": "",
           "minSdk": 26,
-          "lock": "p-ec18da77dfa9",
           "file": {
             "name": "Discipline-0.4.1.apk",
-            "url": "",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.4.1/Discipline-0.4.1.apk",
             "size": 12446930,
             "sha256": "4cc5cf934ca32d983c2af154c988f67c3c4993be7877909cf0d951213e2773d9"
           }
@@ -692,10 +671,9 @@
           "published": 1798040688868,
           "notes": "",
           "minSdk": 26,
-          "lock": "p-0349c04a64a1",
           "file": {
             "name": "Discipline-0.4.0.apk",
-            "url": "",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.4.0/Discipline-0.4.0.apk",
             "size": 12442834,
             "sha256": "1703e36608df180907cd22b5e3f149eed247593502020ebbf41f23cf2732e351"
           }
@@ -708,10 +686,9 @@
           "published": 1798025234191,
           "notes": "",
           "minSdk": 26,
-          "lock": "p-3dc3d90254b3",
           "file": {
             "name": "Discipline-0.3.0.apk",
-            "url": "",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.3.0/Discipline-0.3.0.apk",
             "size": 12225572,
             "sha256": "be95b8b588aacb12dab96d88e89650b36a9a694707d38b4f9ad9403c574fcb5a"
           }
@@ -724,10 +701,9 @@
           "published": 1797977981922,
           "notes": "",
           "minSdk": 26,
-          "lock": "p-f78e186ab77c",
           "file": {
             "name": "Discipline-0.1.6.apk",
-            "url": "",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.1.6/Discipline-0.1.6.apk",
             "size": 12127212,
             "sha256": "3b9e1ae9017f905699c428a4aca6105eb1393b0aa24d3b943d2149bbda50c3d1"
           }
@@ -740,16 +716,14 @@
           "published": 1797977836774,
           "notes": "",
           "minSdk": 26,
-          "lock": "p-c23294e1b3af",
           "file": {
             "name": "Discipline-0.1.5.apk",
-            "url": "",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.1.5/Discipline-0.1.5.apk",
             "size": 12127212,
             "sha256": "32de78c4af743824d126863ebb8d0881a5ac99a135b6fd5e3d3696c2ae51c071"
           }
         }
-      ],
-      "private": true
+      ]
     },
     {
       "id": "listen-together",
