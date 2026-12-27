@@ -894,6 +894,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.23.0",
+          "code": 2300,
+          "tag": "pass-v0.23.0",
+          "from": 1798359428134,
+          "published": 1798359431459,
+          "notes": "Your OG badge now grows with you: stay active, and it gets a better metal.",
+          "minSdk": 26,
+          "file": {
+            "name": "EYN-Pass-0.23.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/pass-v0.23.0/EYN-Pass-0.23.0.apk",
+            "size": 4425422,
+            "sha256": "aeb6e90833fab90fbd67064a9843cf641c91c92808c8a746f6a04256dd0b0891"
+          }
+        },
+        {
           "version": "0.22.0",
           "code": 2200,
           "tag": "pass-v0.22.0",
