@@ -770,6 +770,21 @@
       "cert": "be9cebe4431e1d67df1fd6b2c8e9ffa850a37114c46f259c0b4df64de3d4c109",
       "releases": [
         {
+          "version": "0.8.0",
+          "code": 800,
+          "tag": "listen-together-v0.8.0",
+          "from": 1798381329327,
+          "published": 1798381332584,
+          "notes": "Everybody hears the same moment. Joining is three times faster, a jam comes back by itself when you change network, and it works between strict networks too. Same room and Bluetooth? Tune your sound in Settings.",
+          "minSdk": 26,
+          "file": {
+            "name": "Listen-Together-0.8.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/listen-together-v0.8.0/Listen-Together-0.8.0.apk",
+            "size": 1356159,
+            "sha256": "ee1ad354180a60fa980f2ba0605c307fce5963f91a1144afdc2276a22ab34067"
+          }
+        },
+        {
           "version": "0.7.0",
           "code": 700,
           "tag": "listen-together-v0.7.0",
