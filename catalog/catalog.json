@@ -349,6 +349,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.21.0",
+          "code": 2100,
+          "tag": "discipline-v0.21.0",
+          "from": 1798401196518,
+          "published": 1798401213271,
+          "notes": "## What's Changed\n* Discipline 0.21.0: zoom, focus and light in the camera, real photos and sharper films by @klaasvm in https://github.com/everythingyouneed-dev/discipline/pull/21",
+          "minSdk": 26,
+          "file": {
+            "name": "Discipline-0.21.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.21.0/Discipline-0.21.0.apk",
+            "size": 23876945,
+            "sha256": "fa67c22fc1024fb8dc7bfeafdc64c22fdb550de852dcf2251a2c1bf712cf5c88"
+          }
+        },
+        {
           "version": "0.20.0",
           "code": 2000,
           "tag": "discipline-v0.20.0",
