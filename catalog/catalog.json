@@ -971,6 +971,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.23.2",
+          "code": 2302,
+          "tag": "pass-v0.23.2",
+          "from": 1798384749483,
+          "published": 1798384752410,
+          "notes": "Steadier connections: your Pass waits a little longer when a line is taken, and finds everyone again as soon as you open it.",
+          "minSdk": 26,
+          "file": {
+            "name": "EYN-Pass-0.23.2.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/pass-v0.23.2/EYN-Pass-0.23.2.apk",
+            "size": 4425422,
+            "sha256": "51b051109fce038c27c5d49fc6cf1944e043d2d643670fec151eb29f3a5083f1"
+          }
+        },
+        {
           "version": "0.23.1",
           "code": 2301,
           "tag": "pass-v0.23.1",
