@@ -349,6 +349,22 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.17.5",
+          "code": 1705,
+          "tag": "discipline-v0.17.5",
+          "from": 1798358914550,
+          "published": 1798358923545,
+          "notes": "Fixed: the 3D body, the 3D figures of your body scan and the list of start cities were missing in the app. They are there now.",
+          "minSdk": 26,
+          "lock": "p-85677702b2e3",
+          "file": {
+            "name": "Discipline-0.17.5.apk",
+            "url": "",
+            "size": 20300910,
+            "sha256": "0d931eff544cd91c755f5e24e7a0da32adcea7cb983550e39901df691a2f7da1"
+          }
+        },
+        {
           "version": "0.17.4",
           "code": 1704,
           "tag": "discipline-v0.17.4",
