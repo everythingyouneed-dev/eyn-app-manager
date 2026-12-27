@@ -349,6 +349,22 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.15.0",
+          "code": 1500,
+          "tag": "discipline-v0.15.0",
+          "from": 1798329866269,
+          "published": 1798329895285,
+          "notes": "Badges you can be proud of: 34 of them, in 3D, growing from bronze to diamond, some secret, and with your number on the back. Dress up: outfits, wings, pets, hairdos and moves. Design your house piece by piece, on eleven kinds of ground.",
+          "minSdk": 26,
+          "lock": "p-fe7159bb18db",
+          "file": {
+            "name": "Discipline-0.15.0.apk",
+            "url": "",
+            "size": 17678558,
+            "sha256": "b545d70928598f2674d912e186ee96a69f6d266ef83f679e3dfd359eca278ee1"
+          }
+        },
+        {
           "version": "0.14.0",
           "code": 1400,
           "tag": "discipline-v0.14.0",
