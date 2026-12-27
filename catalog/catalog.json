@@ -349,6 +349,22 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.17.4",
+          "code": 1704,
+          "tag": "discipline-v0.17.4",
+          "from": 1798337323266,
+          "published": 1798337329525,
+          "notes": "Around the world street by street: type the city where you start, and every evening a film with your own figures walking through the real streets, with music. Your year as a film to share, a hall with your badges, and a calmer Me. Update your server first for the streets.",
+          "minSdk": 26,
+          "lock": "p-ae0303eead93",
+          "file": {
+            "name": "Discipline-0.17.4.apk",
+            "url": "",
+            "size": 17748786,
+            "sha256": "9c09d319bfcca6275eb504e6ae473861c834086268b588940b9be640e488eec8"
+          }
+        },
+        {
           "version": "0.17.0",
           "code": 1700,
           "tag": "discipline-v0.17.0",
