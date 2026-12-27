@@ -322,7 +322,7 @@
       "asset": "^Discipline-.+\\.apk$",
       "sign": "eyn",
       "icon": "icons/discipline.svg",
-      "web": null,
+      "web": "https://everythingyouneed.dev/app/discipline/",
       "text": {
         "nl": {
           "short": "Goede gewoontes als spel, samen met vrienden.",
