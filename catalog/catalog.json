@@ -910,6 +910,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.23.1",
+          "code": 2301,
+          "tag": "pass-v0.23.1",
+          "from": 1798376330839,
+          "published": 1798376334379,
+          "notes": "Each app is one save. The key of your Discipline chat is now part of Discipline.",
+          "minSdk": 26,
+          "file": {
+            "name": "EYN-Pass-0.23.1.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/pass-v0.23.1/EYN-Pass-0.23.1.apk",
+            "size": 4425422,
+            "sha256": "02b516100dbc8016f29eb1994d0e4dc0a12d530f979c956139475794982be3ab"
+          }
+        },
+        {
           "version": "0.23.0",
           "code": 2300,
           "tag": "pass-v0.23.0",
