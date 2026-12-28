@@ -976,6 +976,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.24.0",
+          "code": 2400,
+          "tag": "pass-v0.24.0",
+          "from": 1798459354045,
+          "published": 1798459358119,
+          "notes": "Much faster connections, most of all on mobile data. Your Pass finds everyone again within seconds after you change from Wi-Fi to mobile data, and Discipline on the website opens quicker.",
+          "minSdk": 26,
+          "file": {
+            "name": "EYN-Pass-0.24.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/pass-v0.24.0/EYN-Pass-0.24.0.apk",
+            "size": 4425422,
+            "sha256": "5977a3103e5ab7bd81ea9aff4cb8e33e7f563af6a06e5be88f8cfdba0a76d463"
+          }
+        },
+        {
           "version": "0.23.2",
           "code": 2302,
           "tag": "pass-v0.23.2",
