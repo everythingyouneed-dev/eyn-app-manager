@@ -991,6 +991,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.32.0",
+          "code": 3200,
+          "tag": "pass-v0.32.0",
+          "from": 1798585308055,
+          "published": 1798585311444,
+          "notes": "Fixed: you can remove an MCP again. What was called AI is now called MCP everywhere, also in the address. An address you already use keeps working.",
+          "minSdk": 26,
+          "file": {
+            "name": "EYN-Pass-0.32.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/pass-v0.32.0/EYN-Pass-0.32.0.apk",
+            "size": 4474574,
+            "sha256": "a76e71854d592ac5ca804b9b240eb358548a74d681f37c58d07fac1d85dd9b6f"
+          }
+        },
+        {
           "version": "0.31.0",
           "code": 3100,
           "tag": "pass-v0.31.0",
