@@ -1753,6 +1753,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.3.0",
+          "code": 300,
+          "tag": "trip-planner-v0.3.0",
+          "from": 1798581974289,
+          "published": 1798581978798,
+          "notes": "",
+          "minSdk": 29,
+          "file": {
+            "name": "Trip-Planner-0.3.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/trip-planner-v0.3.0/Trip-Planner-0.3.0.apk",
+            "size": 9765865,
+            "sha256": "cc8a21480f9ac8e92b19d58f9cfd05c62ff0a2b231a60a3a42abf2733da7d529"
+          }
+        },
+        {
           "version": "0.2.0",
           "code": 200,
           "tag": "trip-planner-v0.2.0",
