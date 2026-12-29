@@ -1768,6 +1768,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.4.0",
+          "code": 400,
+          "tag": "trip-planner-v0.4.0",
+          "from": 1798584451085,
+          "published": 1798584454880,
+          "notes": "Costs per person: see what everybody pays, and choose per kind of cost whether those who take part pay or everybody equally. Settle up once for the whole trip, or per place. Fixed: the price of a ride now only counts who travels along.",
+          "minSdk": 29,
+          "file": {
+            "name": "Trip-Planner-0.4.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/trip-planner-v0.4.0/Trip-Planner-0.4.0.apk",
+            "size": 9769961,
+            "sha256": "928b49d4ad0c25250546d60010d657714bafb3e08c4dfa6cc208e736b6331115"
+          }
+        },
+        {
           "version": "0.3.0",
           "code": 300,
           "tag": "trip-planner-v0.3.0",
