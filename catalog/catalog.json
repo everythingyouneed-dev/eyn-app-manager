@@ -976,6 +976,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.27.0",
+          "code": 2700,
+          "tag": "pass-v0.27.0",
+          "from": 1798571796754,
+          "published": 1798571800307,
+          "notes": "Works with our new app Trip Planner: invite friends to a trip, and see your trips in your browser.",
+          "minSdk": 26,
+          "file": {
+            "name": "EYN-Pass-0.27.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/pass-v0.27.0/EYN-Pass-0.27.0.apk",
+            "size": 4433614,
+            "sha256": "0eaf0ee975b5355daed0c19798f6da4edd2dc8471d846ecf144f23512ec69a4f"
+          }
+        },
+        {
           "version": "0.26.0",
           "code": 2600,
           "tag": "pass-v0.26.0",
