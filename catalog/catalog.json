@@ -1738,6 +1738,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.2.0",
+          "code": 200,
+          "tag": "trip-planner-v0.2.0",
+          "from": 1798577662421,
+          "published": 1798577666051,
+          "notes": "New screens made for your phone, dark when your phone is dark, and a Today screen while you travel. Trips from the website come in by themselves, with their tickets. Needs EYN Pass 0.28 or newer for that.",
+          "minSdk": 29,
+          "file": {
+            "name": "Trip-Planner-0.2.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/trip-planner-v0.2.0/Trip-Planner-0.2.0.apk",
+            "size": 9753577,
+            "sha256": "3dcc3399684f0eb522cd18d22ea5a3fd8351eb1326b187ff086d56028716799d"
+          }
+        },
+        {
           "version": "0.1.1",
           "code": 101,
           "tag": "trip-planner-v0.1.1",
