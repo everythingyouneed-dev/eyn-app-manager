@@ -1723,6 +1723,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.1.1",
+          "code": 101,
+          "tag": "trip-planner-v0.1.1",
+          "from": 1798573290114,
+          "published": 1798573293788,
+          "notes": "Trips you made on the website are in your list, ready to take over with their tickets. And a blue logo. Needs EYN Pass 0.28 or newer for the trips of the website.",
+          "minSdk": 29,
+          "file": {
+            "name": "Trip-Planner-0.1.1.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/trip-planner-v0.1.1/Trip-Planner-0.1.1.apk",
+            "size": 9803076,
+            "sha256": "9833dba867fb1f4b5e0c4bb05b70e3c2d94d5e55f1f28e2056b82143a0e409e7"
+          }
+        },
+        {
           "version": "0.1.0",
           "code": 100,
           "tag": "trip-planner-v0.1.0",
