@@ -1642,6 +1642,41 @@
           }
         }
       ]
+    },
+    {
+      "id": "trip-planner",
+      "package": "dev.everythingyouneed.tripplanner",
+      "name": "Trip Planner",
+      "repo": "everythingyouneed-dev/trip-planner",
+      "asset": "^Trip-Planner-.+\\.apk$",
+      "sign": "eyn",
+      "icon": "icons/trip-planner.svg",
+      "web": "https://everythingyouneed.dev/app/trip-planner/",
+      "text": {
+        "nl": {
+          "short": "Plan samen je reis, met je vrienden.",
+          "long": "Route, slaapplekken, kosten, dagplanning en tickets op één kaart. Past iemand iets aan, dan ziet iedereen het meteen. Jij kiest wie mag aanpassen en wie alleen meekijkt. De reis staat op jullie gsm's, niet op een server. Je hebt EYN Pass nodig."
+        },
+        "en": {
+          "short": "Plan your trip together with friends.",
+          "long": "Route, places to stay, costs, day plans and tickets on one map. When someone changes something, everyone sees it right away. You choose who may edit and who only views. The trip is on your phones, not on a server. Needs EYN Pass."
+        },
+        "es": {
+          "short": "Planifica tu viaje con tus amigos.",
+          "long": "Ruta, alojamientos, gastos, plan por días y billetes en un solo mapa. Cuando alguien cambia algo, todos lo ven enseguida. Tú eliges quién edita y quién solo mira. El viaje está en vuestros móviles, no en un servidor. Necesita EYN Pass."
+        },
+        "fr": {
+          "short": "Planifiez votre voyage entre amis.",
+          "long": "Itinéraire, hébergements, frais, programme et billets sur une seule carte. Quand quelqu'un change quelque chose, chacun le voit aussitôt. Vous choisissez qui modifie et qui regarde. Le voyage est sur vos téléphones, pas sur un serveur. EYN Pass est nécessaire."
+        },
+        "pt": {
+          "short": "Planeje sua viagem com seus amigos.",
+          "long": "Rota, hospedagens, custos, plano por dia e passagens em um só mapa. Quando alguém muda algo, todos veem na hora. Você escolhe quem edita e quem só vê. A viagem fica nos celulares de vocês, não em um servidor. Precisa do EYN Pass."
+        }
+      },
+      "hidden": false,
+      "cert": "",
+      "releases": []
     }
   ]
 }
