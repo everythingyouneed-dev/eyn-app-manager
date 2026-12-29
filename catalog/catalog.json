@@ -1705,8 +1705,24 @@
         }
       },
       "hidden": false,
-      "cert": "",
-      "releases": []
+      "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
+      "releases": [
+        {
+          "version": "0.1.0",
+          "code": 100,
+          "tag": "trip-planner-v0.1.0",
+          "from": 1798571880027,
+          "published": 1798571892383,
+          "notes": "The first version of Trip Planner: plan a trip together, on every phone. You choose who may edit and who only views, and tickets are on every phone too. Needs EYN Pass 0.27 or newer.",
+          "minSdk": 29,
+          "file": {
+            "name": "Trip-Planner-0.1.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/trip-planner-v0.1.0/Trip-Planner-0.1.0.apk",
+            "size": 9798980,
+            "sha256": "97988ded43aebb2a8e729df409b723f882088b83fe080ae2fb6a1b344abd03d2"
+          }
+        }
+      ]
     }
   ]
 }
