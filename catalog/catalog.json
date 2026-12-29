@@ -991,6 +991,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.28.0",
+          "code": 2800,
+          "tag": "pass-v0.28.0",
+          "from": 1798573241451,
+          "published": 1798573244890,
+          "notes": "Trips you made on the website now show up in our app Trip Planner.",
+          "minSdk": 26,
+          "file": {
+            "name": "EYN-Pass-0.28.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/pass-v0.28.0/EYN-Pass-0.28.0.apk",
+            "size": 4433614,
+            "sha256": "319c4fa258050cdad5fd871276eeba85032625a18912593081c351cae6a16b22"
+          }
+        },
+        {
           "version": "0.27.0",
           "code": 2700,
           "tag": "pass-v0.27.0",
