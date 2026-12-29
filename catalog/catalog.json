@@ -991,6 +991,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.31.0",
+          "code": 3100,
+          "tag": "pass-v0.31.0",
+          "from": 1798583920332,
+          "published": 1798583924248,
+          "notes": "Let an AI such as Claude work with your tools: trips, Study, websites, whiteboards, your dashboard and more. Every change waits for your yes, and you can take it back. An access works until you stop it, and an AI never gets a key or password. Also: your phone stays reachable when it is quiet.",
+          "minSdk": 26,
+          "file": {
+            "name": "EYN-Pass-0.31.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/pass-v0.31.0/EYN-Pass-0.31.0.apk",
+            "size": 4474574,
+            "sha256": "d1b08f6c1cf6cb44c3378e21b3e6a5abb7387fc22ef752f89a77845af19eb5ad"
+          }
+        },
+        {
           "version": "0.30.0",
           "code": 3000,
           "tag": "pass-v0.30.0",
