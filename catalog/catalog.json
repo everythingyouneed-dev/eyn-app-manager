@@ -991,6 +991,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.32.1",
+          "code": 3201,
+          "tag": "pass-v0.32.1",
+          "from": 1798587812101,
+          "published": 1798587820094,
+          "notes": "Your Pass now also answers an MCP while another app is in front, and says where it got stuck when that takes too long. The remove button looks right again.",
+          "minSdk": 26,
+          "file": {
+            "name": "EYN-Pass-0.32.1.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/pass-v0.32.1/EYN-Pass-0.32.1.apk",
+            "size": 4478670,
+            "sha256": "9919ed9ce0f3ba5dc891aff778a276ab88c963e2a47292d60079ed5288a8dd52"
+          }
+        },
+        {
           "version": "0.32.0",
           "code": 3200,
           "tag": "pass-v0.32.0",
