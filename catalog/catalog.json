@@ -775,6 +775,21 @@
       "cert": "be9cebe4431e1d67df1fd6b2c8e9ffa850a37114c46f259c0b4df64de3d4c109",
       "releases": [
         {
+          "version": "0.8.1",
+          "code": 801,
+          "tag": "listen-together-v0.8.1",
+          "from": 1798571843278,
+          "published": 1798571847096,
+          "notes": "Safer jams: nobody can pretend to be the host, removing somebody also makes a new link, and a link first asks if you want to join.",
+          "minSdk": 26,
+          "file": {
+            "name": "Listen-Together-0.8.1.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/listen-together-v0.8.1/Listen-Together-0.8.1.apk",
+            "size": 1364011,
+            "sha256": "e11137ced9c831dc44498933b06fb59781d18df4e6cb80abbbe644f7283b6654"
+          }
+        },
+        {
           "version": "0.8.0",
           "code": 800,
           "tag": "listen-together-v0.8.0",
