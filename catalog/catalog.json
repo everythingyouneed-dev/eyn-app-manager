@@ -991,6 +991,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.32.2",
+          "code": 3202,
+          "tag": "pass-v0.32.2",
+          "from": 1798590821078,
+          "published": 1798590824284,
+          "notes": "An MCP can now read and change big saves within seconds, such as Study with all its pictures.",
+          "minSdk": 26,
+          "file": {
+            "name": "EYN-Pass-0.32.2.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/pass-v0.32.2/EYN-Pass-0.32.2.apk",
+            "size": 4486862,
+            "sha256": "c6c9891ace79763703a7f5280587f3dc3e7de81c5ffdebd59175e6ea6a005194"
+          }
+        },
+        {
           "version": "0.32.1",
           "code": 3201,
           "tag": "pass-v0.32.1",
