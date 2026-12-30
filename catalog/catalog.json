@@ -991,6 +991,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.33.1",
+          "code": 3301,
+          "tag": "pass-v0.33.1",
+          "from": 1798627723317,
+          "published": 1798627726547,
+          "notes": "Pictures over MCP now also work in chats that were already open.",
+          "minSdk": 26,
+          "file": {
+            "name": "EYN-Pass-0.33.1.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/pass-v0.33.1/EYN-Pass-0.33.1.apk",
+            "size": 4490958,
+            "sha256": "24ceccc82ac4fb1c768a0ee95735421edb24a029bfba73235c1332a505210cfc"
+          }
+        },
+        {
           "version": "0.33.0",
           "code": 3300,
           "tag": "pass-v0.33.0",
