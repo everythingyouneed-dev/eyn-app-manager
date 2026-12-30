@@ -991,6 +991,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.33.0",
+          "code": 3300,
+          "tag": "pass-v0.33.0",
+          "from": 1798627384400,
+          "published": 1798627395004,
+          "notes": "An MCP can now put drawings and small photos in your notes and cards of Study, and change notes that have pictures without losing them.",
+          "minSdk": 26,
+          "file": {
+            "name": "EYN-Pass-0.33.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/pass-v0.33.0/EYN-Pass-0.33.0.apk",
+            "size": 4486862,
+            "sha256": "7b4b55cb7989626520c6d1fb66bed70c8664a22e19161182abfe5cb714ac37fd"
+          }
+        },
+        {
           "version": "0.32.2",
           "code": 3202,
           "tag": "pass-v0.32.2",
