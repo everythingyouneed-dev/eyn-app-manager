@@ -1918,6 +1918,42 @@
           }
         }
       ]
+    },
+    {
+      "id": "study",
+      "package": "dev.everythingyouneed.study",
+      "name": "Study",
+      "repo": "everythingyouneed-dev/study",
+      "asset": "^Study-.+\\.apk$",
+      "sign": "eyn",
+      "icon": "icons/study.svg",
+      "web": "https://everythingyouneed.dev/tools/study/",
+      "text": {
+        "nl": {
+          "short": "Ruim je schoolpapieren op met je camera.",
+          "long": "Hou je bladen één voor één voor de camera. De app leest ze, zegt welk vak en hoofdstuk het is en legt ze in de juiste map. Jij kiest wat je bijhoudt en wat weg mag. Je vindt elk blad terug met één woord, en met EYN Pass staat je kast ook in Studeren op de website."
+        },
+        "en": {
+          "short": "Tidy your school papers with your camera.",
+          "long": "Hold your papers in front of the camera one by one. The app reads them, says which subject and chapter it is, and puts them in the right folder. You choose what to keep and what can go. Find every paper again with one word, and with EYN Pass your cabinet is in Study on the website too."
+        },
+        "es": {
+          "short": "Ordena tus papeles de clase con la cámara.",
+          "long": "Enseña tus papeles a la cámara uno a uno. La app los lee, dice qué asignatura y capítulo es y los pone en la carpeta correcta. Tú eliges qué guardas y qué se puede tirar. Encuentra cualquier papel con una palabra, y con EYN Pass tu armario también está en Estudiar en la web."
+        },
+        "fr": {
+          "short": "Range tes feuilles de cours avec ta caméra.",
+          "long": "Montre tes feuilles à la caméra une par une. L'appli les lit, dit la matière et le chapitre, et les met dans le bon dossier. Tu choisis ce que tu gardes et ce qui part. Retrouve chaque feuille avec un mot, et avec EYN Pass ton armoire est aussi dans Étudier sur le site."
+        },
+        "pt": {
+          "short": "Arrume seus papéis da escola com a câmera.",
+          "long": "Mostre seus papéis à câmera um por um. O app lê cada um, diz a matéria e o capítulo e coloca na pasta certa. Você escolhe o que guardar e o que pode ir embora. Encontre qualquer folha com uma palavra, e com EYN Pass seu armário também fica em Estudar no site."
+        }
+      },
+      "hidden": false,
+      "private": true,
+      "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
+      "releases": []
     }
   ]
 }
