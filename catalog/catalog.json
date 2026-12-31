@@ -991,6 +991,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.34.0",
+          "code": 3400,
+          "tag": "pass-v0.34.0",
+          "from": 1798715014427,
+          "published": 1798715025155,
+          "notes": "Ready for the Study app: the school papers you scan with it are also in Study on the website, in the browsers that you connected.",
+          "minSdk": 26,
+          "file": {
+            "name": "EYN-Pass-0.34.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/pass-v0.34.0/EYN-Pass-0.34.0.apk",
+            "size": 4490958,
+            "sha256": "19b55d6342816e3a27526da30d9f49add9a4809ae750358341ad86ae1e331275"
+          }
+        },
+        {
           "version": "0.33.1",
           "code": 3301,
           "tag": "pass-v0.33.1",
