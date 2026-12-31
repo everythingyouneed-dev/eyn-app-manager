@@ -1953,7 +1953,24 @@
       "hidden": false,
       "private": true,
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
-      "releases": []
+      "releases": [
+        {
+          "version": "0.1.1",
+          "code": 101,
+          "tag": "study-v0.1.1",
+          "from": 1798714971675,
+          "published": 1798714995391,
+          "notes": "The first version: hold your school papers in front of the camera and they go in the right folder. Needs EYN Pass 0.34 to see your cabinet on the website too.",
+          "minSdk": 29,
+          "lock": "p-f40533426624",
+          "file": {
+            "name": "Study-0.1.1.apk",
+            "url": "",
+            "size": 53755066,
+            "sha256": "be0c98c676dda3d844be6a19112e852951a39318670f4d658843c05a27b53ee8"
+          }
+        }
+      ]
     }
   ]
 }
