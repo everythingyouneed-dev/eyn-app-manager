@@ -223,6 +223,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "3.3.0",
+          "code": 30300,
+          "tag": "phone-flows-v3.3.0",
+          "from": 1798767041841,
+          "published": 1798767045529,
+          "notes": "Shares one notification with your other EYN apps. Without another one, Phone Flows shows its own, as before. Update EYN Pass too.",
+          "minSdk": 26,
+          "file": {
+            "name": "Phone-Flows-3.3.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/phone-flows-v3.3.0/Phone-Flows-3.3.0.apk",
+            "size": 4714765,
+            "sha256": "ef9694f8a9ed8a216014552c1bb2849891acf688c22e27ed2ca643d6ed85fa1e"
+          }
+        },
+        {
           "version": "3.2.0",
           "code": 30200,
           "tag": "phone-flows-v3.2.0",
