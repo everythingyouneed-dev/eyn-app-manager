@@ -1903,6 +1903,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.5.0",
+          "code": 500,
+          "tag": "trip-planner-v0.5.0",
+          "from": 1798767081077,
+          "published": 1798767084573,
+          "notes": "Shares one notification with your other EYN apps. Without another one, Trip Planner shows its own, as before. Update EYN Pass too.",
+          "minSdk": 29,
+          "file": {
+            "name": "Trip-Planner-0.5.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/trip-planner-v0.5.0/Trip-Planner-0.5.0.apk",
+            "size": 9786345,
+            "sha256": "70cda173d09bbf63f36ec13b2900dfe3bbe9765970f065694e2c2c9abf75f6ff"
+          }
+        },
+        {
           "version": "0.4.0",
           "code": 400,
           "tag": "trip-planner-v0.4.0",
