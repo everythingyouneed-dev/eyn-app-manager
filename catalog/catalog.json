@@ -2060,6 +2060,22 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.2.0",
+          "code": 200,
+          "tag": "study-v0.2.0",
+          "from": 1798812828648,
+          "published": 1798812847216,
+          "notes": "",
+          "minSdk": 29,
+          "lock": "p-92ae01597912",
+          "file": {
+            "name": "Study-0.2.0.apk",
+            "url": "",
+            "size": 58181064,
+            "sha256": "5ce1d62333f637484cb9c5b8505385f5b8b39072bb70f5c9dac168c37a290091"
+          }
+        },
+        {
           "version": "0.1.1",
           "code": 101,
           "tag": "study-v0.1.1",
