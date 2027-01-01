@@ -364,6 +364,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.23.1",
+          "code": 2301,
+          "tag": "discipline-v0.23.1",
+          "from": 1798818210588,
+          "published": 1798818214447,
+          "notes": "Something for a few times a week, such as a run, is now in your reminders too, only on a day that it really has to happen. Also new since 0.23: your list for tomorrow, twenty houses in between, the walk around the world as a race, photos and body scans in EYN Pass, and a button for feedback.",
+          "minSdk": 26,
+          "file": {
+            "name": "Discipline-0.23.1.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.23.1/Discipline-0.23.1.apk",
+            "size": 24013009,
+            "sha256": "316f57a93bc28e9038c121ae5f385b4fc5bbdc5c0a7f0f85ecdda010b8676202"
+          }
+        },
+        {
           "version": "0.23.0",
           "code": 2300,
           "tag": "discipline-v0.23.0",
