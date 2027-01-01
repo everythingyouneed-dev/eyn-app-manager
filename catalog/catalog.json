@@ -1051,6 +1051,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.37.0",
+          "code": 3700,
+          "tag": "pass-v0.37.0",
+          "from": 1798829494931,
+          "published": 1798829499182,
+          "notes": "Discipline can now get whole trainings from Health Connect through the Pass: the route, and your heart rate, pace and height second by second. Say yes once in Settings. The Pass keeps nothing of it.",
+          "minSdk": 26,
+          "file": {
+            "name": "EYN-Pass-0.37.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/pass-v0.37.0/EYN-Pass-0.37.0.apk",
+            "size": 4507342,
+            "sha256": "70e873ee2c26db7b4f4212bad49c02c19ab9c46399fa24b86beb660a89af90e2"
+          }
+        },
+        {
           "version": "0.36.1",
           "code": 3601,
           "tag": "pass-v0.36.1",
