@@ -364,6 +364,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.23.0",
+          "code": 2300,
+          "tag": "discipline-v0.23.0",
+          "from": 1798815067108,
+          "published": 1798815071282,
+          "notes": "Your list for tomorrow: write it in the evening, tick it off the next day. Twenty new houses in between, lower prices, and you get the difference back. The walk around the world is a race with a podium. Today only counts what has to happen today. Keep your photos and body scans in EYN Pass. And a button for feedback and bugs.",
+          "minSdk": 26,
+          "file": {
+            "name": "Discipline-0.23.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.23.0/Discipline-0.23.0.apk",
+            "size": 24013009,
+            "sha256": "e880e05ade45b88f343ae1c4295b5810d9d91639dc7dccf85cf382c56d4bfb91"
+          }
+        },
+        {
           "version": "0.22.0",
           "code": 2200,
           "tag": "discipline-v0.22.0",
