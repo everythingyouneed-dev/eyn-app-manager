@@ -991,6 +991,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.35.0",
+          "code": 3500,
+          "tag": "pass-v0.35.0",
+          "from": 1798767013409,
+          "published": 1798767017051,
+          "notes": "One notification for all your EYN apps instead of one each. Your Pass shows it, and if it is blocked or stopped, another app takes over. Under Settings, One notification, you see what every app does and choose the order.",
+          "minSdk": 26,
+          "file": {
+            "name": "EYN-Pass-0.35.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/pass-v0.35.0/EYN-Pass-0.35.0.apk",
+            "size": 4499150,
+            "sha256": "f0add7f2e0e5893cc9b3e52aa824a4f9f34d2d64ccece145f653c2b15cf7c52a"
+          }
+        },
+        {
           "version": "0.34.0",
           "code": 3400,
           "tag": "pass-v0.34.0",
