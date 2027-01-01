@@ -1702,6 +1702,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.7.0",
+          "code": 700,
+          "tag": "file-drop-v0.7.0",
+          "from": 1798767061226,
+          "published": 1798767064597,
+          "notes": "Shares one notification with your other EYN apps. Without another one, File Drop shows its own, as before. Update EYN Pass too.",
+          "minSdk": 29,
+          "file": {
+            "name": "File-Drop-0.7.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/file-drop-v0.7.0/File-Drop-0.7.0.apk",
+            "size": 9187611,
+            "sha256": "5c4f40157b85e0b1053f8cf8c8b8f995f65619839e2b52b7ef1b0daf7aadd6d5"
+          }
+        },
+        {
           "version": "0.6.1",
           "code": 601,
           "tag": "file-drop-v0.6.1",
