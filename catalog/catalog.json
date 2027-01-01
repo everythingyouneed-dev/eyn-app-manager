@@ -364,6 +364,22 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.24.1",
+          "code": 2401,
+          "tag": "discipline-v0.24.1",
+          "from": 1798833042225,
+          "published": 1798833058896,
+          "notes": "Fixed: as soon as your morning, day or evening was done, the buttons on Today stopped working and text lay on top of other text. Everything you have stays.",
+          "minSdk": 26,
+          "forced": true,
+          "file": {
+            "name": "Discipline-0.24.1.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.24.1/Discipline-0.24.1.apk",
+            "size": 24177021,
+            "sha256": "b215c17b27e25fc2c50a8c94f533b74f5ba7b468e0b8bbeddd23e004fe02cc82"
+          }
+        },
+        {
           "version": "0.24.0",
           "code": 2400,
           "tag": "discipline-v0.24.0",
