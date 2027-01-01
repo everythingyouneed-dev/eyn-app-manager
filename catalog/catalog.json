@@ -1036,6 +1036,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.36.1",
+          "code": 3601,
+          "tag": "pass-v0.36.1",
+          "from": 1798817631764,
+          "published": 1798817635940,
+          "notes": "The photos and body scans that Discipline can keep in your Pass are part of its one card in Saves.",
+          "minSdk": 26,
+          "file": {
+            "name": "EYN-Pass-0.36.1.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/pass-v0.36.1/EYN-Pass-0.36.1.apk",
+            "size": 4503246,
+            "sha256": "458b6cd3e7cfd48944b11323476c0d9670d493789754dde08ca699e788fdbcba"
+          }
+        },
+        {
           "version": "0.36.0",
           "code": 3600,
           "tag": "pass-v0.36.0",
