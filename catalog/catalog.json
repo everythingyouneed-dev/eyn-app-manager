@@ -364,6 +364,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.24.0",
+          "code": 2400,
+          "tag": "discipline-v0.24.0",
+          "from": 1798830152195,
+          "published": 1798830156452,
+          "notes": "New trainings from Google Health, Garmin, Samsung and Fitbit come in by themselves, with your heart rate and the route when there is one. Running schedules from 5 km to a marathon, with a coach that talks or buzzes while you run. The gym: 113 exercises in 3D, routines that show if you train every muscle, and what to do next time. Boxing, yoga, jump rope, cycling, swimming and more. What your body can take today. Schedules, races and records with friends. Update the server of your group once more by hand: after that it updates itself.",
+          "minSdk": 26,
+          "file": {
+            "name": "Discipline-0.24.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.24.0/Discipline-0.24.0.apk",
+            "size": 24177021,
+            "sha256": "1f664728c9024213e3f62824874028b76de3483e57a4aa461049e64e768185a5"
+          }
+        },
+        {
           "version": "0.23.1",
           "code": 2301,
           "tag": "discipline-v0.23.1",
