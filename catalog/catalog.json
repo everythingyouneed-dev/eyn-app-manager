@@ -364,6 +364,22 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.26.0",
+          "code": 2600,
+          "tag": "discipline-v0.26.0",
+          "from": 1798847579968,
+          "published": 1798847585304,
+          "notes": "The walk around the world is a completely new film in real 3D, with the real houses, streets and fields. Shorts, Reels and TikTok really stay shut with No short videos, YouTube itself just works. Choose which apps still work at night. A break of 3 minutes while you practise. A limit counts for your phone and computer together by itself. The gym no longer counts runs, and sleep asks for Health Connect.",
+          "minSdk": 26,
+          "forced": true,
+          "file": {
+            "name": "Discipline-0.26.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.26.0/Discipline-0.26.0.apk",
+            "size": 24312505,
+            "sha256": "d8e538cfcbe5bb393de03e696bc494a5ad04bde7aad73d54e4dece9c60652286"
+          }
+        },
+        {
           "version": "0.25.0",
           "code": 2500,
           "tag": "discipline-v0.25.0",
