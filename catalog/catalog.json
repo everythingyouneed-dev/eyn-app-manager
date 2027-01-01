@@ -364,6 +364,21 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.22.0",
+          "code": 2200,
+          "tag": "discipline-v0.22.0",
+          "from": 1798805612587,
+          "published": 1798805617606,
+          "notes": "New menus: Today starts with one thing to do now, You shows six sides of you, and you can search everything. Food is made again from the start: a plate instead of numbers, say what you ate, recipes with what you have at home, a week plan and a shopping list. Also new: skills, sleep, mood, a look back on Sunday and three widgets. A hard day? A smaller one keeps your streak. Shares one notification with your other EYN apps. Update EYN Pass too.",
+          "minSdk": 26,
+          "file": {
+            "name": "Discipline-0.22.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.22.0/Discipline-0.22.0.apk",
+            "size": 23976147,
+            "sha256": "e8b02d661c61b31d909dff600716c8df4f5692bfaa3556f302e67afec1889fb9"
+          }
+        },
+        {
           "version": "0.21.0",
           "code": 2100,
           "tag": "discipline-v0.21.0",
