@@ -364,6 +364,22 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.25.0",
+          "code": 2500,
+          "tag": "discipline-v0.25.0",
+          "from": 1798840518872,
+          "published": 1798840523526,
+          "notes": "Steps and sleep are counted by your phone itself. No phone in bed really locks your apps at night. A limit on your phone now counts on your computer too. Something wrong with the lock? First a warning and ten minutes to put it back, and everybody starts with a whole house. Short films, a metronome, voting that works at once, and running schedules with warm-up and rests.",
+          "minSdk": 26,
+          "forced": true,
+          "file": {
+            "name": "Discipline-0.25.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.25.0/Discipline-0.25.0.apk",
+            "size": 24287613,
+            "sha256": "5d74ccfa2ae4dddeb096b34cbee0764faab7213022e60d9a1b25e99b0f84c484"
+          }
+        },
+        {
           "version": "0.24.1",
           "code": 2401,
           "tag": "discipline-v0.24.1",
