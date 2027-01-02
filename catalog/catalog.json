@@ -364,6 +364,22 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.28.0",
+          "code": 2800,
+          "tag": "discipline-v0.28.0",
+          "from": 1798905884932,
+          "published": 1798905889557,
+          "notes": "Steps and sleep now show two numbers: what your phone knows and what Health Connect says. When Health Connect does not answer you see why, with a button to fix it. If your phone counts your steps, tap the habit once and the steps of your watch count along.",
+          "minSdk": 26,
+          "forced": true,
+          "file": {
+            "name": "Discipline-0.28.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.28.0/Discipline-0.28.0.apk",
+            "size": 24320693,
+            "sha256": "a0ebcdc62ad247efab194b71d370862a1742ef7e0069c826876ae8336d352ff3"
+          }
+        },
+        {
           "version": "0.27.0",
           "code": 2700,
           "tag": "discipline-v0.27.0",
