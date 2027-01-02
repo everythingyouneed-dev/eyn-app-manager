@@ -364,6 +364,22 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.29.0",
+          "code": 2900,
+          "tag": "discipline-v0.29.0",
+          "from": 1798907515021,
+          "published": 1798907519394,
+          "notes": "Steps, sleep and workouts from Health Connect now really come in. So do calls and the checks of which apps you used. Two apps that count your steps are no longer added up: the one that counted most counts. The film in World no longer slides out of view after scrolling.",
+          "minSdk": 26,
+          "forced": true,
+          "file": {
+            "name": "Discipline-0.29.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.29.0/Discipline-0.29.0.apk",
+            "size": 24320693,
+            "sha256": "985e2fccb6e65b55b80a4fcff7f7f2dacb943e17166c777c431069825e3f8149"
+          }
+        },
+        {
           "version": "0.28.0",
           "code": 2800,
           "tag": "discipline-v0.28.0",
