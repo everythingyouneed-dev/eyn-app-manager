@@ -364,6 +364,22 @@
       "cert": "f44cd83364cd45a6d631ff7f3d3ca10373e03ee4296a6f5cdf73573628b5c7fb",
       "releases": [
         {
+          "version": "0.27.0",
+          "code": 2700,
+          "tag": "discipline-v0.27.0",
+          "from": 1798889921061,
+          "published": 1798889924712,
+          "notes": "Choose which notifications you get, in Settings, Notifications. Fruit, water, floss and a day without sweets, soft drinks or smoking are now one tap, without a photo or a vote. Sleep no longer stays at 0 when Health Connect or EYN Pass does not answer: then your phone makes a guess. Steps in World come in faster, and the 3D world flickers less.",
+          "minSdk": 26,
+          "forced": true,
+          "file": {
+            "name": "Discipline-0.27.0.apk",
+            "url": "https://github.com/everythingyouneed-dev/eyn-app-manager/releases/download/discipline-v0.27.0/Discipline-0.27.0.apk",
+            "size": 24316597,
+            "sha256": "31eec518983912a84c50b111b644e97e65cc92535a60688921ede6d670932962"
+          }
+        },
+        {
           "version": "0.26.0",
           "code": 2600,
           "tag": "discipline-v0.26.0",
